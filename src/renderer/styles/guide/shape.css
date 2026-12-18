@@ -1,0 +1,102 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file guide/shape.css
+ * @description 引导配置窗口 — 灵动岛形态设置步骤样式
+ * @author 鸡哥
+ */
+
+.guide-shape-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+}
+
+/* ===== Shape Card List ===== */
+
+.guide-shape-card-list {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+
+}
+
+.guide-shape-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 220px;
+  padding: 24px 20px 20px;
+  cursor: pointer;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+
+}
+
+.guide-shape-card:hover {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(255 255 255 / 20%);
+
+}
+
+.guide-shape-card.selected {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 60%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 30%);
+
+}
+
+/* ===== Shape Preview ===== */
+
+.guide-shape-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+}
+
+.guide-shape-preview-svg {
+  width: 150px;
+  height: 100px;
+
+}
+
+/* ===== Card Text ===== */
+
+.guide-shape-card-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 85%);
+
+}
+
+.guide-shape-card-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 40%);
+  text-align: center;
+
+}

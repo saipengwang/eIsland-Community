@@ -1,0 +1,71 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file action-buttons.css
+ * @description 隐藏/退出操作按钮样式
+ */
+
+/** 操作按钮容器 */
+.action-buttons {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  padding: 0;
+  margin-right: 0;
+
+}
+
+/** 操作按钮 */
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: auto;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: transform .2s cubic-bezier(.34, 1.56, .64, 1);
+
+}
+
+.action-btn:hover {
+  transform: scale(1.15);
+
+}
+
+.action-btn:active {
+  transform: scale(.95);
+
+}
+
+.action-btn-icon {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}

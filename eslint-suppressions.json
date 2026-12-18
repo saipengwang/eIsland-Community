@@ -1,0 +1,4416 @@
+{
+  "scripts/check-comment-standards.ts": {
+    "no-param-reassign": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 5
+    }
+  },
+  "scripts/check-i18n-completeness.ts": {
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 11
+    },
+    "no-useless-escape": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "scripts/esa/esa-env.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "scripts/esa/purge-esa-cache.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    },
+    "import-x/extensions": {
+      "count": 1
+    }
+  },
+  "scripts/esa/purge-esa-hostname.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    },
+    "import-x/extensions": {
+      "count": 1
+    }
+  },
+  "scripts/fixtures/island-content-transition.tsx": {
+    "no-restricted-syntax": {
+      "count": 4
+    }
+  },
+  "scripts/generate-changelog.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    }
+  },
+  "scripts/generate-incremental-release-notes.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "scripts/native/native-coverage.test.mjs": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "sdk/src/manifest.ts": {
+    "no-restricted-syntax": {
+      "count": 2
+    }
+  },
+  "sdk/templates/hello-plugin/index.ts": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "sdk/templates/settings-watcher-plugin/index.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/ai/customDirectAgent.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/ai/mihtnelisAgentStream.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/ai/ollamaLocalAgent.ts": {
+    "@typescript-eslint/return-await": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/ai/tencentDirectStt.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/ai/test/customDirectAgent.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 12
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/ai/test/customDirectAgentRuntime.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/ai/test/mihtnelisAgentStream.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 10
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 75
+    },
+    "@typescript-eslint/require-await": {
+      "count": 13
+    },
+    "prefer-destructuring": {
+      "count": 15
+    }
+  },
+  "src/renderer/api/ai/test/ollamaLocalAgent.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "@typescript-eslint/require-await": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/ai/test/ollamaLocalAgentRuntime.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/announcement/announcementApi.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/announcement/test/announcementApi.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 10
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/index.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    },
+    "@typescript-eslint/return-await": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/decrypt/inflate.ts": {
+    "@typescript-eslint/only-throw-error": {
+      "count": 1
+    },
+    "@typescript-eslint/return-await": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/decrypt/qrc.ts": {
+    "preserve-caught-error": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/decrypt/qrcDes.ts": {
+    "no-param-reassign": {
+      "count": 8
+    },
+    "prefer-destructuring": {
+      "count": 3
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/decrypt/test/inflate.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "max-classes-per-file": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/decrypt/test/krc.test.ts": {
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/index.ts": {
+    "@typescript-eslint/return-await": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/providers/kugou.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/providers/moeKoe.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/providers/netease.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/providers/sodaMusic.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/providers/test/providers.test.ts": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
+    "import-x/first": {
+      "count": 4
+    },
+    "import-x/order": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 5
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/karaoke/test/index.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/appleMusic.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/kugou.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/moeKoe.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/netease.ts": {
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/qqmusic.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/sodaMusic.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/spotifyTotp.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    },
+    "no-param-reassign": {
+      "count": 5
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/normal/providers/test/providers.test.ts": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
+    "import-x/first": {
+      "count": 5
+    },
+    "import-x/order": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 6
+    }
+  },
+  "src/renderer/api/lyrics/lrcs/test/lyrics.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/require-await": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/miniGame/miniGameScoreApi.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    },
+    "no-await-in-loop": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/miniGame/test/miniGameScoreApi.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/questionnaire/questionnaireApi.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/tools/test/toolboxApi.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 3
+    }
+  },
+  "src/renderer/api/tools/toolboxTranslateApi.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/update/test/versionApi.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/user/test/userAccountApi.client.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 8
+    },
+    "prefer-destructuring": {
+      "count": 7
+    }
+  },
+  "src/renderer/api/user/userAccountApi.client.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/user/userAccountApi.feedback.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/user/userAccountApi.profile.ts": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/wallpaper/openWallpaperApi.ts": {
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/wallpaper/test/openWallpaperApi.test.ts": {
+    "prefer-destructuring": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/weather/adcodeApi.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 2
+    }
+  },
+  "src/renderer/api/weather/test/adcodeApi.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 8
+    },
+    "prefer-destructuring": {
+      "count": 8
+    }
+  },
+  "src/renderer/api/weather/test/locationApi.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/weather/test/weatherApi.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/api/weather/weatherApi.ts": {
+    "@typescript-eslint/return-await": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandAgentInputBall/hooks/test/useWebGPURendererRuntime.test.ts": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    },
+    "no-await-in-loop": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandAgentInputBall/hooks/useWebGPURenderer.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandAgentInputBall/types/index.ts": {
+    "eslint-comments/disable-enable-pair": {
+      "count": 2
+    },
+    "no-any": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandAgentInputBall/utils/webgpu.ts": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 25
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 30
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 36
+    },
+    "eslint-comments/disable-enable-pair": {
+      "count": 2
+    },
+    "no-any": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/components/DynamicIslandAgentProcessComponents/todo/components/todoList.tsx": {
+    "no-nested-ternary": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandAgentProcessComponents/todo/utils/todoIcons.tsx": {
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/github/components/githubStep.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/language/components/languageStep.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/language/hooks/useLanguageSelect.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/lyric-mode/components/lyricModeStep.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/lyric-mode/hooks/useLyricModeSetting.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/shape/components/shapeStep.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/shape/hooks/useShapeSetting.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/components/smtcStep.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/utils/smtcActions.ts": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/smtc-white-list/components/whitelistStep.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/smtc-white-list/hooks/useWhitelistSelect.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/theme/components/themeStep.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/theme/hooks/useThemeSetting.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/update/components/updateStep.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandGuidePages/update/hooks/useUpdateSourceSelect.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandProcessIndicator/components/processIndicator.tsx": {
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandProcessIndicator/utils/processIndicatorSegments.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandQuestionnaireBanner/hooks/useAnnouncementQuestionnaire.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandSharedWaveEffect/components/waveEffect.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandSharedWaveEffect/utils/drawWave.ts": {
+    "no-param-reassign": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandTrayMenu/components/test/trayMenuComponents.test.tsx": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 3
+    },
+    "@typescript-eslint/require-await": {
+      "count": 5
+    },
+    "prefer-destructuring": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/components/DynamicIslandTrayMenu/components/trayMenu.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/DynamicIslandTrayMenu/hooks/test/trayNowPlaying.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/components/DynamicIslandTrayMenu/hooks/useTrayNowPlaying.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/components/dynamicIslandBackground.tsx": {
+    "jsx-a11y/media-has-caption": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/islandClockContent.tsx": {
+    "react/destructuring-assignment": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/components/standaloneWindowBackground.tsx": {
+    "jsx-a11y/media-has-caption": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/components/standaloneWindowChrome.tsx": {
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/components/standaloneWindowViewport.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/config/dynamicIslandBackgroundMedia.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/dynamicIsland.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/dynamicIslandMain.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/dynamicIslandStandaloneMain.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/dynamicIslandTrayMenuMain.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/test/useIslandNotificationSubscriptions.test.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/test/useIslandTimerAndAlarm.test.ts": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/test/useMailVerificationCodeWatcher.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/require-await": {
+      "count": 4
+    },
+    "project/shorthand-first": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/hooks/useDynamicIslandShell.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/hooks/useIslandAutoDim.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/useIslandBackgroundMediaController.ts": {
+    "no-param-reassign": {
+      "count": 6
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/useIslandBackgroundVideoSync.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/hooks/useIslandBreakReminder.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/hooks/useIslandHoverInteraction.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/hooks/useIslandNotificationSubscriptions.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 8
+    }
+  },
+  "src/renderer/components/hooks/useIslandNowPlayingSync.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/hooks/useIslandSettingsSync.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    },
+    "promise/prefer-await-to-then": {
+      "count": 24
+    }
+  },
+  "src/renderer/components/hooks/useIslandStartupAnnouncements.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/useIslandStateBridges.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/hooks/useIslandTimerAndAlarm.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/hooks/useMailVerificationCodeWatcher.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 3
+    },
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 4
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/hooks/useSplashVideo.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/useStandaloneWindowBackgroundSettingsSync.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/hooks/useStandaloneWindowBackgroundVideoSync.ts": {
+    "no-param-reassign": {
+      "count": 6
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/hooks/useStandaloneWindowShell.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/hooks/useStandaloneWindowTabSync.ts": {
+    "promise/no-nesting": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/splashScreen.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/agent/agentContent.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/agent/components/agentContentView.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/agent/hooks/test/useAgentRunnerRuntime.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/agent/hooks/useAgentDisplayState.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/agent/hooks/useAgentRunner.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/agent/utils/agentRunnerEventHandler.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/agent/utils/renderInlineMarkdown.tsx": {
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/agent/utils/test/agentMode.test.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/agent/utils/test/agentRunnerEventHandler.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 5
+    },
+    "@typescript-eslint/require-await": {
+      "count": 5
+    },
+    "prefer-destructuring": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/agent/utils/test/agentRunnerPreparation.test.ts": {
+    "import-x/first": {
+      "count": 1
+    },
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/agentVoiceInput/components/agentVoiceInputView.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/agentVoiceInput/hooks/useAgentVoiceInputRuntime.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/agentVoiceInput/utils/test/agentVoiceInputPcm.test.ts": {
+    "prefer-destructuring": {
+      "count": 13
+    }
+  },
+  "src/renderer/components/states/announcement/announcementContent.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 2
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/announcement/components/announcementBody.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 2
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    },
+    "react/no-danger": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/announcement/components/announcementHeader.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/announcement/hooks/useAdSlides.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/announcement/hooks/useAnnouncementData.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/announcement/hooks/useAnnouncementToc.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/announcement/test/announcementContent.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/cli/components/cliPermissionActions.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/cli/hooks/useCliContent.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/components/expandedNavDots.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/expand/components/expandedTabContent.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/hooks/useExpandNavLayout.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/expand/hooks/useExpandTabAnimation.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/expand/hooks/useExpandedContent.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/overviewTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/alarmWidget.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/albumCarouselWidget.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 3
+    },
+    "jsx-a11y/media-has-caption": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 8
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/breakReminderWidget.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/countdownWidget.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/mokugyoWidget.tsx": {
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/pomodoroWidget.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/shortcutsWidget.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 2
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/songWidget.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 4
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/todoWidget.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 2
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/urlFavoritesWidget.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 3
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 3
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/components/widgets/worldClockWidget.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/hooks/useOverviewTab.ts": {
+    "no-param-reassign": {
+      "count": 2
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 13
+    }
+  },
+  "src/renderer/components/states/expand/pages/overviewTab/utils/pomodoro.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/performanceMonitorTab/components/performanceMonitorTab.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/performanceMonitorTab/hooks/usePerformanceMonitorTab.ts": {
+    "prefer-const": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 19
+    }
+  },
+  "src/renderer/components/states/expand/pages/performanceMonitorTab/utils/performanceMonitorUtils.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/songTab/components/karaokeSyllableLine.tsx": {
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/songTab/components/songTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/expand/pages/songTab/hooks/useSongTab.ts": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/expand/pages/toolsTab/components/toolsTab.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/expand/pages/toolsTab/hooks/useToolsTab.ts": {
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/expand/pages/translationTab/components/translationLangSelect.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/expand/pages/translationTab/components/translationTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/expand/utils/test/getNavLabel.test.ts": {
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/fileTransfer/components/fileTransferContent.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/fileTransfer/components/fileTransferItemCard.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/fileTransfer/hooks/useFileTransferItem.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/fileTransfer/hooks/useFileTransferPanel.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/guide/components/guideFooter.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/guide/components/guideInteractivePage.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/guide/components/guideStaticPage.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/guide/components/miniIsland.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/guide/components/miniMusicIsland.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/guide/components/miniSettingIsland.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 9
+    },
+    "react/jsx-no-bind": {
+      "count": 11
+    }
+  },
+  "src/renderer/components/states/guide/components/miniToolIsland.tsx": {
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/guide/guideContent.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/guide/hooks/useGuideCardScroll.ts": {
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/guide/utils/test/guideContentUtils.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/hover/components/hoverForm.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/hover/hooks/useHover.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/hover/pages/lyric/components/lyricsTab.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/hover/pages/lyric/utils/lyricUtils.ts": {
+    "no-irregular-whitespace": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/components/countdownEdit.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/components/mediaButtons.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/components/timeTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/components/toolButtons.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/hooks/test/hoverTimeControlsRuntime.test.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/hooks/useBrightness.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/hooks/useCountdownEdit.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/hooks/useToolButtons.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/hover/pages/time/hooks/useVolume.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/hover/pages/weather/components/weatherTab.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-noninteractive-element-interactions": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/idle/hooks/test/useIdleRuntime.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/idle/hooks/useIdle.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/lyrics/components/karaokeSyllableLine.tsx": {
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/lyrics/hooks/useLyricsSettings.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 12
+    }
+  },
+  "src/renderer/components/states/lyrics/lyricsContent.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/lyrics/test/lyricsContentLifecycle.test.tsx": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/lyricsTranslation/components/lyricsWithTranslation.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/aiChatTab.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/assistantMarkdown.tsx": {
+    "react/display-name": {
+      "count": 1
+    },
+    "react/no-children-prop": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/chatInputBar.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 4
+    },
+    "react/jsx-no-bind": {
+      "count": 27
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/markdownCodeBlock.tsx": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/destructuring-assignment": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/markdownSiteLink.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/destructuring-assignment": {
+      "count": 11
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/messageTimeline.tsx": {
+    "no-nested-ternary": {
+      "count": 6
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/test/aiChatTab.test.tsx": {
+    "prefer-destructuring": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/test/aiChatTabLifecycleRuntime.test.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-floating-promises": {
+      "count": 10
+    },
+    "@typescript-eslint/require-await": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/test/chatInputBarRuntime.test.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/components/webAccessPanel.tsx": {
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/hooks/test/useChatSendBoundaries.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/hooks/test/useChatSendStreams.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/hooks/test/useChatStateRuntime.test.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/hooks/useChatSend.ts": {
+    "@typescript-eslint/restrict-template-expressions": {
+      "count": 3
+    },
+    "no-nested-ternary": {
+      "count": 3
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "no-unsafe-finally": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 6
+    },
+    "promise/prefer-await-to-then": {
+      "count": 15
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/hooks/useChatState.ts": {
+    "no-nested-ternary": {
+      "count": 3
+    },
+    "no-param-reassign": {
+      "count": 5
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/utils/chatUtils.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    },
+    "no-await-in-loop": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/agent/utils/test/chatUtils.test.ts": {
+    "@typescript-eslint/no-base-to-string": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    },
+    "@typescript-eslint/require-await": {
+      "count": 4
+    },
+    "prefer-destructuring": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/components/alarmCard.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/components/alarmEditor.tsx": {
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/components/alarmSidebar.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/components/wheelPicker.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 3
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/hooks/test/useWheelPicker.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/hooks/useAlarmState.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/hooks/useOverviewAlarmConfig.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/hooks/useWheelPicker.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/alarm/utils/alarmUtils.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/components/albumGridItem.tsx": {
+    "no-nested-ternary": {
+      "count": 3
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/components/albumHeader.tsx": {
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/components/albumMetaPanel.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/components/albumOverview.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/components/albumTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/components/albumViewer.tsx": {
+    "jsx-a11y/media-has-caption": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/test/albumVirtualGrid.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/test/useAlbumItemsRuntime.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 3
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumGridConfig.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumItems.ts": {
+    "no-param-reassign": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 20
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumViewer.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumViewerActions.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 8
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumVirtualGrid.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/album/utils/albumUtils.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 8
+    },
+    "no-param-reassign": {
+      "count": 8
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/app/components/test/maxExpandAppLauncherRuntime.test.tsx": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/calcDisplay.tsx": {
+    "jsx-a11y/role-supports-aria-props": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/calculatorHistory.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/calculatorSidebar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/calculatorTab.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 4
+    },
+    "react/jsx-no-bind": {
+      "count": 18
+    },
+    "react/no-danger": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/complexCalculator.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/coordinateGraph.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 8
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 10
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/equationSolver.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/formulaExpression.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    },
+    "react/no-danger": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/historyMath.tsx": {
+    "react/no-danger": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/matrixCalculator.tsx": {
+    "no-nested-ternary": {
+      "count": 5
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 9
+    },
+    "react/no-array-index-key": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/matrixCell.tsx": {
+    "no-param-reassign": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/matrixEditor.tsx": {
+    "react/jsx-no-bind": {
+      "count": 4
+    },
+    "react/no-array-index-key": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/test/coordinateGraph.test.tsx": {
+    "no-param-reassign": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/components/unitConversion.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/hooks/useCalculatorHistory.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/hooks/useGraphTangent.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/calculatorUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 9
+    },
+    "no-fallthrough": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/equationUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/formulaDocumentUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "array-callback-return": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/fullWidthChart.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/graphSetUtils.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/only-throw-error": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 12
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/historyMathUtils.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 3
+    },
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/historyUtils.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 27
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/matrixEditorUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/matrixUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/numericRoots.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/test/expressionUtils.test.ts": {
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/test/fullWidthChart.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calculator/utils/test/historyUtils.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarDetailPanel.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarEventBars.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarGrid.tsx": {
+    "jsx-a11y/no-noninteractive-element-interactions": {
+      "count": 1
+    },
+    "jsx-a11y/no-noninteractive-tabindex": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarHolidayDetails.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarMonthGrid.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/display-name": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarOverviewMonths.tsx": {
+    "react/display-name": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarTab.tsx": {
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarViewActions.tsx": {
+    "react/destructuring-assignment": {
+      "count": 10
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/components/calendarYearOverview.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "jsx-a11y/no-noninteractive-element-interactions": {
+      "count": 1
+    },
+    "jsx-a11y/no-noninteractive-tabindex": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    },
+    "react/destructuring-assignment": {
+      "count": 38
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/hooks/useCalendarHolidays.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/hooks/useCalendarScroll.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/hooks/useCalendarTodos.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/utils/calendarHolidayApi.ts": {
+    "max-classes-per-file": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/utils/calendarScrollDamping.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 4
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/utils/calendarTimelineUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/utils/calendarUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/calendar/utils/calendarYearUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/activityHeatmap.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/cliDetailsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/cliProviderSwitch.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/cliTab.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/eventRow.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-noninteractive-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/eventStreamPanel.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/components/sessionSidebar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/hooks/test/useCliStatusRuntime.test.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/hooks/test/useSessionPagination.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/hooks/useBulkSelect.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/cli/hooks/useCliStatus.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryBulkBar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryHeader.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryItemRow.tsx": {
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryTab.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/clipBoardHistory/hooks/useClipboardHistoryItems.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/clipBoardHistory/utils/clipboardHistoryUtils.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/components/countdownCalendar.tsx": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "import-x/order": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/components/countdownCard.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/components/countdownCardList.tsx": {
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/components/countdownDrawer.tsx": {
+    "jsx-a11y/no-noninteractive-element-interactions": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/components/countdownForm.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 14
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/components/countdownTab.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 4
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 12
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/countdown/hooks/useCountdownItems.ts": {
+    "no-await-in-loop": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/2048/components/game2048.tsx": {
+    "react/display-name": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/2048/components/game2048Board.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "jsx-a11y/no-noninteractive-tabindex": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/2048/hooks/useGame2048Engine.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/2048/utils/test/board.test.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/2048/utils/test/storage.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/gomoku/components/gameGomoku.tsx": {
+    "react/display-name": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/gomoku/components/gameGomokuBoard.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    },
+    "react/no-array-index-key": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/gomoku/hooks/useGameGomokuEngine.ts": {
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/gomoku/utils/ai.ts": {
+    "no-param-reassign": {
+      "count": 6
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/games/gomoku/utils/test/ai.test.ts": {
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchConfigPanel.tsx": {
+    "react/jsx-no-bind": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchQueryRow.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchResults.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchRootRow.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/localFileSearch/hooks/useLocalFileSearch.ts": {
+    "promise/catch-or-return": {
+      "count": 2
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 11
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/mail/components/emptyMailGuide.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/mail/components/mailAccountTabs.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/mail/components/mailInboxList.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/mail/components/mailTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/mail/hooks/useMail.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 3
+    },
+    "@typescript-eslint/no-unsafe-argument": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/mail/utils/mailUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/memo/components/memoEditor.tsx": {
+    "react/jsx-no-bind": {
+      "count": 12
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/memo/components/memoSidebar.tsx": {
+    "no-param-reassign": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/memo/config/memoConfig.ts": {
+    "no-useless-escape": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/memo/hooks/useMemoTab.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/memo/utils/memoUtils.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/components/gomokuInformation.tsx": {
+    "no-nested-ternary": {
+      "count": 7
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/components/miniGameGamePanel.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/components/miniGameIndex.tsx": {
+    "no-param-reassign": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 12
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/components/miniGameSidebar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/components/miniGameTab.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/hooks/useMiniGameGomoku.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/hooks/useMiniGameLeaderboard.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/hooks/useMiniGameNavigation.ts": {
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/miniGame/utils/leaderboardIdentity.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/about/aboutSettingsSection.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 7
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    },
+    "react/jsx-no-bind": {
+      "count": 15
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/ai/aiSettingsSection.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 4
+    },
+    "jsdoc/require-returns": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 33
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/appSettingsSection.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/alarmSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 12
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/albumSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 13
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/animationSettingsPage.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 18
+    },
+    "react/jsx-no-bind": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/autostartSettingsPage.tsx": {
+    "@typescript-eslint/no-redundant-type-constituents": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/behaviorSettingsPage.tsx": {
+    "promise/no-nesting": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 20
+    },
+    "react/jsx-no-bind": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/breakReminderSettingsPage.tsx": {
+    "jsx-a11y/label-has-associated-control": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    },
+    "react/jsx-no-bind": {
+      "count": 8
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/clipboardHistorySettingsSection.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 11
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/expandLayoutSettingsPage.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/hideProcessSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/languageSettingsPage.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/layoutPreviewSettingsPage.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 2
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/maxExpandLayoutSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    },
+    "react/jsx-no-bind": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/notificationSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 15
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/performanceMonitorSettingsPage.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 14
+    },
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/performanceSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 8
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/positionSettingsPage.tsx": {
+    "react/jsx-no-bind": {
+      "count": 11
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/screenshotSettingsPage.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 8
+    },
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/soundSettingsPage.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/themeSettingsPage.tsx": {
+    "jsx-a11y/media-has-caption": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 15
+    },
+    "prefer-destructuring": {
+      "count": 2
+    },
+    "promise/no-nesting": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 48
+    },
+    "react/jsx-no-bind": {
+      "count": 33
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/components/urlParserSettingsPage.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 5
+    },
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/app/preview/overviewPreview.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/index/indexSettingsSearch.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/index/indexSettingsSection.tsx": {
+    "no-param-reassign": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/mail/mailSettingsSection.tsx": {
+    "react/jsx-no-bind": {
+      "count": 14
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/music/musicSettingsSection.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 20
+    },
+    "react/jsx-no-bind": {
+      "count": 21
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/network/networkSettingsSection.tsx": {
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/tagInput.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 8
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperContributionSection.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/unbound-method": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 2
+    },
+    "prefer-destructuring": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperEditSection.tsx": {
+    "no-nested-ternary": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 7
+    },
+    "react/jsx-no-bind": {
+      "count": 14
+    },
+    "react/no-array-index-key": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperMarketSection.tsx": {
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 6
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/settingsField.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/settingsPageNavigation.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/settingsTab.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 4
+    },
+    "react/jsx-no-bind": {
+      "count": 15
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/shortcut/shortcutSettingsSection.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 52
+    },
+    "react/jsx-no-bind": {
+      "count": 53
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/update/updateSettingsSection.tsx": {
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/video/videoSettingsSection.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 8
+    },
+    "react/jsx-no-bind": {
+      "count": 8
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/components/weather/weatherSettingsSection.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/config/settingsTabConfig.ts": {
+    "no-nested-ternary": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useBackgroundMediaSettingsState.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 16
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsAppearance.ts": {
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 19
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsAppearanceEffects.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 18
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsBehavior.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsBehaviorEffects.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsConfigurationEffects.ts": {
+    "promise/no-nesting": {
+      "count": 6
+    },
+    "promise/prefer-await-to-then": {
+      "count": 81
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsInitialEffects.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsMusic.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsPageEffects.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsShortcuts.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 26
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsStore.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsSyncEffects.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsVideo.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsWeather.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/hooks/useUpdateSettingsState.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/utils/createGradientColors.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/utils/performanceSettings.ts": {
+    "no-empty": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/utils/test/performanceSettings.test.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 6
+    },
+    "prefer-destructuring": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/setting/utils/test/settingsConfig.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/stock/components/stockSearchPanel.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 6
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/stock/components/stockSidebar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 10
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/stock/components/stockTab.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/stock/hooks/useKlineRange.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-return": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/stock/hooks/useStockMarketData.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 5
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/stock/utils/favoriteStorage.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/components/todoInputBar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/components/todoItem.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 11
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/components/todoScheduleEditor.tsx": {
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/components/todoSubItem.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/components/todoTitleInput.tsx": {
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/hooks/useTodos.ts": {
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/utils/todoCalendarUtils.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/todo/utils/todoUtils.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/toolbox/components/toolboxIndex.tsx": {
+    "react/jsx-no-bind": {
+      "count": 9
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/toolbox/components/toolboxSidebar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/toolbox/hooks/useToolboxNavigation.ts": {
+    "no-param-reassign": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/downloadToolSection.tsx": {
+    "jsx-a11y/label-has-associated-control": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 15
+    },
+    "react/jsx-no-bind": {
+      "count": 11
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/encodingServiceToolSection.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/fileCompressionToolSection.tsx": {
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 12
+    },
+    "react/jsx-no-bind": {
+      "count": 8
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/fileServiceToolSection.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/formatFactoryToolSection.tsx": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 4
+    },
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/networkServiceToolSection.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/softwareToolSection.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/test/toolServiceNativeBoundaries.test.tsx": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/components/translateToolSection.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/hooks/useDownloadTasks.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/tools/hooks/useTranslateTool.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesFolderPanel.tsx": {
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesImportExportPanel.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesInputBar.tsx": {
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesItem.tsx": {
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 13
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesTab.tsx": {
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/hooks/useUrlFavorites.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/hooks/useUrlFavoritesDnd.ts": {
+    "no-param-reassign": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/hooks/useUrlFavoritesImportExport.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/hooks/useUrlFavoritesPersistence.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/urlFavorites/utils/urlFavoritesUtils.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/components/test/worldClockLifecycle.test.tsx": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/components/worldClockCard.tsx": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/components/worldClockCityPicker.tsx": {
+    "react/display-name": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/components/worldClockFlag.tsx": {
+    "react/display-name": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/components/worldClockTab.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react-hooks/exhaustive-deps": {
+      "count": 2
+    },
+    "react/jsx-no-bind": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/hooks/useCitiesPersistence.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/hooks/useOverviewWorldClockConfig.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/components/worldClock/utils/worldClockUtils.ts": {
+    "@typescript-eslint/no-use-before-define": {
+      "count": 9
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/config/shellConstants.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 3
+    },
+    "promise/no-nesting": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/hooks/useAppMode.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/hooks/useEagerContentLoader.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/maxExpand/hooks/useNavLayout.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/hooks/usePerformanceMode.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/hooks/useTabAnimation.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/maxExpand/hooks/useWheelNavigation.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/maxExpand/maxExpandContentEagerLoader.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/maxExpandContentLazy.tsx": {
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/maxExpandContentShell.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 2
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 2
+    },
+    "promise/catch-or-return": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/maxExpand/test/maxExpandShellRuntime.test.tsx": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/maxExpand/utils/renderEagerLoadingTab.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/musicProvidersLogin/components/musicProvidersLoginContent.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 3
+    }
+  },
+  "src/renderer/components/states/musicProvidersLogin/hooks/useMusicProviderQrLogin.ts": {
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/notification/hooks/useNotificationFavorites.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/components/states/notification/notificationContent.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "@typescript-eslint/no-floating-promises": {
+      "count": 15
+    },
+    "@typescript-eslint/no-misused-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-unused-vars": {
+      "count": 2
+    },
+    "eqeqeq": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 11
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 4
+    },
+    "promise/prefer-await-to-then": {
+      "count": 14
+    },
+    "react/jsx-no-bind": {
+      "count": 32
+    }
+  },
+  "src/renderer/components/states/notification/utils/notificationHelpers.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/notification/utils/verificationCodeHelpers.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "no-restricted-syntax": {
+      "count": 3
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/questionnaire/components/questionnaireQuestion.tsx": {
+    "@typescript-eslint/naming-convention": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 4
+    }
+  },
+  "src/renderer/components/states/questionnaire/hooks/test/useQuestionnaireNavigation.test.ts": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/questionnaire/hooks/useQuestionnaire.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/questionnaire/questionnaireContent.tsx": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 5
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 3
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 3
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    },
+    "react/jsx-no-bind": {
+      "count": 15
+    }
+  },
+  "src/renderer/components/states/sliderCaptcha/sliderCaptchaContent.tsx": {
+    "import-x/order": {
+      "count": 1
+    },
+    "jsx-a11y/click-events-have-key-events": {
+      "count": 1
+    },
+    "jsx-a11y/no-static-element-interactions": {
+      "count": 1
+    },
+    "react/jsx-no-bind": {
+      "count": 5
+    }
+  },
+  "src/renderer/components/states/stt/hooks/useSttTextSync.ts": {
+    "no-param-reassign": {
+      "count": 1
+    }
+  },
+  "src/renderer/components/states/stt/sttContent.tsx": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 8
+    },
+    "react/jsx-no-bind": {
+      "count": 7
+    }
+  },
+  "src/renderer/html/DynamicIslandAibackground/js/utils/test/animationUtils.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 14
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 9
+    }
+  },
+  "src/renderer/html/DynamicIslandAibackground/js/utils/test/canvasUtils.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 4
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 9
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "src/renderer/i18n/test/index.test.ts": {
+    "import-x/first": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/lyricsDisplayStore.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/store/slices/aiSlice.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 5
+    },
+    "no-await-in-loop": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 5
+    }
+  },
+  "src/renderer/store/slices/islandSlice.ts": {
+    "no-nested-ternary": {
+      "count": 6
+    }
+  },
+  "src/renderer/store/slices/test/aiChatPersistence.test.ts": {
+    "no-await-in-loop": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/slices/test/aiChatStorageFixture.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 5
+    }
+  },
+  "src/renderer/store/slices/test/index.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 6
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/slices/test/islandSlice.test.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/slices/test/weatherSlice.test.ts": {
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 2
+    }
+  },
+  "src/renderer/store/slices/weatherSlice.ts": {
+    "@typescript-eslint/return-await": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/utils/aiChatStorage.ts": {
+    "@typescript-eslint/prefer-promise-reject-errors": {
+      "count": 2
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/utils/storage.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "@typescript-eslint/no-use-before-define": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/store/utils/test/storage.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 6
+    }
+  },
+  "src/renderer/utils/audio/alarmSound.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 2
+    },
+    "promise/prefer-await-to-then": {
+      "count": 4
+    }
+  },
+  "src/renderer/utils/audio/notificationSound.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/no-nesting": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/utils/audio/test/alarmSound.test.ts": {
+    "@typescript-eslint/require-await": {
+      "count": 1
+    }
+  },
+  "src/renderer/utils/authSession/index.ts": {
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "src/renderer/utils/backgroundVideoPlayback.ts": {
+    "no-param-reassign": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 1
+    }
+  },
+  "src/renderer/utils/font/index.ts": {
+    "no-inner-declarations": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    }
+  },
+  "src/renderer/utils/logger/test/index.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/utils/lrcParser/index.ts": {
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "no-restricted-globals": {
+      "count": 5
+    },
+    "no-useless-escape": {
+      "count": 2
+    }
+  },
+  "src/renderer/utils/oauthWindow.ts": {
+    "no-await-in-loop": {
+      "count": 3
+    }
+  },
+  "src/renderer/utils/scheduleDeadline.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 3
+    }
+  },
+  "src/renderer/utils/security/totp/test/index.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 2
+    }
+  },
+  "src/renderer/utils/test/oauthWindow.test.ts": {
+    "@typescript-eslint/no-floating-promises": {
+      "count": 2
+    }
+  },
+  "src/renderer/utils/test/scheduleDeadline.test.ts": {
+    "@typescript-eslint/naming-convention": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 1
+    },
+    "prefer-destructuring": {
+      "count": 1
+    }
+  },
+  "src/renderer/utils/theme/index.ts": {
+    "@typescript-eslint/unbound-method": {
+      "count": 1
+    },
+    "no-nested-ternary": {
+      "count": 1
+    },
+    "promise/prefer-await-to-then": {
+      "count": 2
+    }
+  },
+  "src/renderer/utils/theme/test/index.test.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 5
+    },
+    "prefer-destructuring": {
+      "count": 5
+    }
+  },
+  "src/renderer/utils/timeUtils/index.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 5
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 7
+    },
+    "@typescript-eslint/no-unsafe-member-access": {
+      "count": 7
+    }
+  },
+  "src/renderer/utils/userAccount/index.ts": {
+    "promise/prefer-await-to-then": {
+      "count": 6
+    }
+  },
+  "test/getWindowsSoftwares.ts": {
+    "@typescript-eslint/no-require-imports": {
+      "count": 1
+    },
+    "import-x/no-commonjs": {
+      "count": 1
+    }
+  },
+  "test/qweatherTest.ts": {
+    "no-restricted-syntax": {
+      "count": 1
+    },
+    "no-useless-assignment": {
+      "count": 1
+    }
+  },
+  "web/eisland-web-docs/src/.vuepress/client.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "web/eisland-web-docs/src/.vuepress/config.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 2
+    },
+    "import-x/extensions": {
+      "count": 1
+    }
+  },
+  "web/eisland-web-docs/src/.vuepress/navbar.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "web/eisland-web-docs/src/.vuepress/sidebar.ts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "web/eisland-web-docs/src/.vuepress/theme.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    },
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    },
+    "import-x/extensions": {
+      "count": 2
+    }
+  },
+  "web/eisland-web-docs/src/.vuepress/utils/simplexFlow.ts": {
+    "import-x/extensions": {
+      "count": 1
+    },
+    "no-param-reassign": {
+      "count": 7
+    }
+  },
+  "web/eisland-web-guide/.vitepress/config.mts": {
+    "@typescript-eslint/no-unsafe-call": {
+      "count": 1
+    }
+  },
+  "web/eisland-web-guide/.vitepress/theme/index.ts": {
+    "@typescript-eslint/no-unsafe-assignment": {
+      "count": 2
+    }
+  }
+}

@@ -1,0 +1,211 @@
+/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file userAccountApi.auth.ts
+* @description 用户账号认证相关接口（登录、注册、邮箱验证码、滑块配置）。
+* @author 鸡哥
+*/
+import { request } from "/api/user/userAccountApi.client.ts";
+/**
+* 用户账户登录（用户名）。
+* @param username - 用户名。
+* @param password - 密码。
+* @param emailCode - 邮箱验证码（可选）。
+* @returns 登录结果。
+*/
+export function loginUserByAccount(username, password, emailCode) {
+	return request("/auth/user/login/account", {
+		method: "POST",
+		body: {
+			username,
+			password,
+			emailCode: emailCode?.trim() ? emailCode.trim() : undefined
+		}
+	});
+}
+/**
+* 用户邮箱登录。
+* @param email - 邮箱。
+* @param password - 密码。
+* @returns 登录结果。
+*/
+export function loginUserByEmail(email, password) {
+	return request("/auth/user/login/email", {
+		method: "POST",
+		body: {
+			email,
+			password,
+			emailCode: ""
+		}
+	});
+}
+/**
+* 用户邮箱登录（带验证码）。
+* @param email - 邮箱。
+* @param password - 密码。
+* @param emailCode - 邮箱验证码。
+* @returns 登录结果。
+*/
+export function loginUserByEmailWithCode(email, password, emailCode) {
+	return request("/auth/user/login/email", {
+		method: "POST",
+		body: {
+			email,
+			password,
+			emailCode
+		}
+	});
+}
+/**
+* 用户登录兼容入口。
+* @param account - 账号（用户名或邮箱）。
+* @param password - 密码。
+* @returns 登录结果。
+*/
+export function loginUser(account, password) {
+	return account.includes("@") ? loginUserByEmailWithCode(account, password, "") : loginUserByAccount(account, password);
+}
+/**
+* 刷新当前登录用户 JWT。
+* @param token - 当前会话 token。
+* @returns 刷新结果。
+*/
+export function refreshUserToken(token) {
+	return request("/auth/user/token/refresh", {
+		method: "POST",
+		auth: token
+	});
+}
+/**
+* 用户注册。
+* @param username - 用户名。
+* @param email - 邮箱。
+* @param password - 密码。
+* @returns 注册结果。
+*/
+export function registerUser(username, email, password) {
+	return request("/auth/user/register", {
+		method: "POST",
+		body: {
+			username,
+			email,
+			password,
+			emailCode: ""
+		}
+	});
+}
+/**
+* 用户注册（带邮箱验证码）。
+* @param username - 用户名。
+* @param email - 邮箱。
+* @param password - 密码。
+* @param emailCode - 邮箱验证码。
+* @returns 注册结果。
+*/
+export function registerUserWithCode(username, email, password, emailCode) {
+	return request("/auth/user/register", {
+		method: "POST",
+		body: {
+			username,
+			email,
+			password,
+			emailCode
+		}
+	});
+}
+/**
+* 获取邮箱验证码滑块配置。
+* @returns 滑块配置结果。
+*/
+export function fetchUserCaptchaConfig() {
+	return request("/auth/user/email-code/captcha-config", { method: "GET" });
+}
+/**
+* 创建邮箱验证码滑块挑战。
+* @param account - 账户标识。
+* @returns 挑战参数。
+*/
+export function createUserCaptchaChallenge(account) {
+	return request("/auth/user/email-code/captcha-challenge", {
+		method: "POST",
+		body: { account }
+	});
+}
+/**
+* 发送邮箱验证码。
+* @param email - 邮箱。
+* @param scene - 验证码使用场景。
+* @param captcha - 滑块验证票据。
+* @returns 发送结果。
+*/
+export function sendUserEmailCode(email, scene, captcha) {
+	return request("/auth/user/email-code/send", {
+		method: "POST",
+		body: {
+			email,
+			scene,
+			captchaTicket: captcha.ticket,
+			captchaRandstr: captcha.randstr,
+			captchaSign: captcha.sign
+		}
+	});
+}
+/**
+* 忘记密码重置（未登录）。
+* @param email - 邮箱。
+* @param emailCode - 邮箱验证码（RESET_PASSWORD 场景）。
+* @param password - 新密码。
+* @returns 重置结果。
+*/
+export function resetUserPassword(email, emailCode, password) {
+	return request("/auth/user/password/reset", {
+		method: "POST",
+		body: {
+			email,
+			emailCode,
+			password
+		}
+	});
+}
+/**
+* 校验邮箱验证码。
+* @param email - 邮箱。
+* @param scene - 验证码使用场景。
+* @param code - 邮箱验证码。
+* @param captcha - 滑块验证票据。
+* @param consume - 是否消费验证码。
+* @returns 校验结果。
+*/
+export function verifyUserEmailCode(email, scene, code, captcha, consume = true) {
+	return request("/auth/user/email-code/verify", {
+		method: "POST",
+		body: {
+			email,
+			scene,
+			code,
+			consume,
+			captchaTicket: captcha.ticket,
+			captchaRandstr: captcha.randstr,
+			captchaSign: captcha.sign
+		}
+	});
+}
+
+//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBMEJBLFNBQVMsZUFBZTs7Ozs7Ozs7QUFpQnhCLE9BQU8sU0FBUyxtQkFDZCxVQUNBLFVBQ0EsV0FDa0Q7Q0FDbEQsT0FBTyxRQUE4Qiw0QkFBNEI7RUFDL0QsUUFBUTtFQUNSLE1BQU07R0FDSjtHQUNBO0dBQ0EsV0FBVyxXQUFXLEtBQUssSUFBSSxVQUFVLEtBQUssSUFBSTtFQUNwRDtDQUNGLENBQUM7QUFDSDs7Ozs7OztBQVFBLE9BQU8sU0FBUyxpQkFBaUIsT0FBZSxVQUFvRTtDQUNsSCxPQUFPLFFBQThCLDBCQUEwQjtFQUM3RCxRQUFRO0VBQ1IsTUFBTTtHQUFFO0dBQU87R0FBVSxXQUFXO0VBQUc7Q0FDekMsQ0FBQztBQUNIOzs7Ozs7OztBQVNBLE9BQU8sU0FBUyx5QkFDZCxPQUNBLFVBQ0EsV0FDa0Q7Q0FDbEQsT0FBTyxRQUE4QiwwQkFBMEI7RUFDN0QsUUFBUTtFQUNSLE1BQU07R0FBRTtHQUFPO0dBQVU7RUFBVTtDQUNyQyxDQUFDO0FBQ0g7Ozs7Ozs7QUFRQSxPQUFPLFNBQVMsVUFBVSxTQUFpQixVQUFvRTtDQUM3RyxPQUFPLFFBQVEsU0FBUyxHQUFHLElBQ3ZCLHlCQUF5QixTQUFTLFVBQVUsRUFBRSxJQUM5QyxtQkFBbUIsU0FBUyxRQUFRO0FBQzFDOzs7Ozs7QUFPQSxPQUFPLFNBQVMsaUJBQWlCLE9BQWlFO0NBQ2hHLE9BQU8sUUFBOEIsNEJBQTRCO0VBQy9ELFFBQVE7RUFDUixNQUFNO0NBQ1IsQ0FBQztBQUNIOzs7Ozs7OztBQVNBLE9BQU8sU0FBUyxhQUFhLFVBQWtCLE9BQWUsVUFBb0U7Q0FDaEksT0FBTyxRQUE4Qix1QkFBdUI7RUFDMUQsUUFBUTtFQUNSLE1BQU07R0FBRTtHQUFVO0dBQU87R0FBVSxXQUFXO0VBQUc7Q0FDbkQsQ0FBQztBQUNIOzs7Ozs7Ozs7QUFVQSxPQUFPLFNBQVMscUJBQ2QsVUFDQSxPQUNBLFVBQ0EsV0FDa0Q7Q0FDbEQsT0FBTyxRQUE4Qix1QkFBdUI7RUFDMUQsUUFBUTtFQUNSLE1BQU07R0FBRTtHQUFVO0dBQU87R0FBVTtFQUFVO0NBQy9DLENBQUM7QUFDSDs7Ozs7QUFNQSxPQUFPLFNBQVMseUJBQXdFO0NBQ3RGLE9BQU8sUUFBMkIsd0NBQXdDLEVBQ3hFLFFBQVEsTUFDVixDQUFDO0FBQ0g7Ozs7OztBQU9BLE9BQU8sU0FBUywyQkFBMkIsU0FBbUU7Q0FDNUcsT0FBTyxRQUE4QiwyQ0FBMkM7RUFDOUUsUUFBUTtFQUNSLE1BQU0sRUFBRSxRQUFRO0NBQ2xCLENBQUM7QUFDSDs7Ozs7Ozs7QUFTQSxPQUFPLFNBQVMsa0JBQ2QsT0FDQSxPQUNBLFNBQzREO0NBQzVELE9BQU8sUUFBd0MsOEJBQThCO0VBQzNFLFFBQVE7RUFDUixNQUFNO0dBQ0o7R0FDQTtHQUNBLGVBQWUsUUFBUTtHQUN2QixnQkFBZ0IsUUFBUTtHQUN4QixhQUFhLFFBQVE7RUFDdkI7Q0FDRixDQUFDO0FBQ0g7Ozs7Ozs7O0FBU0EsT0FBTyxTQUFTLGtCQUNkLE9BQ0EsV0FDQSxVQUNxQztDQUNyQyxPQUFPLFFBQVEsNkJBQTZCO0VBQzFDLFFBQVE7RUFDUixNQUFNO0dBQ0o7R0FDQTtHQUNBO0VBQ0Y7Q0FDRixDQUFDO0FBQ0g7Ozs7Ozs7Ozs7QUFXQSxPQUFPLFNBQVMsb0JBQ2QsT0FDQSxPQUNBLE1BQ0EsU0FDQSxVQUFVLE1BQzJCO0NBQ3JDLE9BQU8sUUFBUSxnQ0FBZ0M7RUFDN0MsUUFBUTtFQUNSLE1BQU07R0FDSjtHQUNBO0dBQ0E7R0FDQTtHQUNBLGVBQWUsUUFBUTtHQUN2QixnQkFBZ0IsUUFBUTtHQUN4QixhQUFhLFFBQVE7RUFDdkI7Q0FDRixDQUFDO0FBQ0giLCJuYW1lcyI6W10sInNvdXJjZXMiOlsidXNlckFjY291bnRBcGkuYXV0aC50cyJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyIvKlxuICogZUlzbGFuZCAtIEEgc2xlZWssIEFwcGxlIER5bmFtaWMgSXNsYW5kIGluc3BpcmVkIGZsb2F0aW5nIHdpZGdldCBmb3IgV2luZG93cywgYnVpbHQgd2l0aCBFbGVjdHJvbi5cbiAqIGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTS9lSXNsYW5kXG4gKlxuICogQ29weXJpZ2h0IChDKSAyMDI2IEpOVE1UTVRNXG4gKiBDb3B5cmlnaHQgKEMpIDIwMjYgcHlpc2xhbmQuY29tXG4gKlxuICogT3JpZ2luYWwgYXV0aG9yOiBKTlRNVE1UTVtdKGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTSlcbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeVxuICogaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnlcbiAqIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yXG4gKiAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLlxuICpcbiAqIFRoaXMgcHJvZ3JhbSBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLFxuICogYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2ZcbiAqIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGVcbiAqIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuXG4gKi9cblxuLyoqXG4gKiBAZmlsZSB1c2VyQWNjb3VudEFwaS5hdXRoLnRzXG4gKiBAZGVzY3JpcHRpb24g55So5oi36LSm5Y+36K6k6K+B55u45YWz5o6l5Y+j77yI55m75b2V44CB5rOo5YaM44CB6YKu566x6aqM6K+B56CB44CB5ruR5Z2X6YWN572u77yJ44CCXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IHJlcXVlc3QgfSBmcm9tICcuL3VzZXJBY2NvdW50QXBpLmNsaWVudCc7XG5pbXBvcnQgdHlwZSB7XG4gIFVzZXJBY2NvdW50TG9naW5EYXRhLFxuICBVc2VyQWNjb3VudFJlc3VsdCxcbiAgVXNlckNhcHRjaGFDaGFsbGVuZ2UsXG4gIFVzZXJDYXB0Y2hhQ29uZmlnLFxuICBVc2VyQ2FwdGNoYVBheWxvYWQsXG4gIFVzZXJFbWFpbENvZGVTY2VuZSxcbn0gZnJvbSAnLi91c2VyQWNjb3VudEFwaS50eXBlcyc7XG5cbi8qKlxuICog55So5oi36LSm5oi355m75b2V77yI55So5oi35ZCN77yJ44CCXG4gKiBAcGFyYW0gdXNlcm5hbWUgLSDnlKjmiLflkI3jgIJcbiAqIEBwYXJhbSBwYXNzd29yZCAtIOWvhueggeOAglxuICogQHBhcmFtIGVtYWlsQ29kZSAtIOmCrueusemqjOivgeegge+8iOWPr+mAie+8ieOAglxuICogQHJldHVybnMg55m75b2V57uT5p6c44CCXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBsb2dpblVzZXJCeUFjY291bnQoXG4gIHVzZXJuYW1lOiBzdHJpbmcsXG4gIHBhc3N3b3JkOiBzdHJpbmcsXG4gIGVtYWlsQ29kZT86IHN0cmluZyxcbik6IFByb21pc2U8VXNlckFjY291bnRSZXN1bHQ8VXNlckFjY291bnRMb2dpbkRhdGE+PiB7XG4gIHJldHVybiByZXF1ZXN0PFVzZXJBY2NvdW50TG9naW5EYXRhPignL2F1dGgvdXNlci9sb2dpbi9hY2NvdW50Jywge1xuICAgIG1ldGhvZDogJ1BPU1QnLFxuICAgIGJvZHk6IHtcbiAgICAgIHVzZXJuYW1lLFxuICAgICAgcGFzc3dvcmQsXG4gICAgICBlbWFpbENvZGU6IGVtYWlsQ29kZT8udHJpbSgpID8gZW1haWxDb2RlLnRyaW0oKSA6IHVuZGVmaW5lZCxcbiAgICB9LFxuICB9KTtcbn1cblxuLyoqXG4gKiDnlKjmiLfpgq7nrrHnmbvlvZXjgIJcbiAqIEBwYXJhbSBlbWFpbCAtIOmCrueuseOAglxuICogQHBhcmFtIHBhc3N3b3JkIC0g5a+G56CB44CCXG4gKiBAcmV0dXJucyDnmbvlvZXnu5PmnpzjgIJcbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIGxvZ2luVXNlckJ5RW1haWwoZW1haWw6IHN0cmluZywgcGFzc3dvcmQ6IHN0cmluZyk6IFByb21pc2U8VXNlckFjY291bnRSZXN1bHQ8VXNlckFjY291bnRMb2dpbkRhdGE+PiB7XG4gIHJldHVybiByZXF1ZXN0PFVzZXJBY2NvdW50TG9naW5EYXRhPignL2F1dGgvdXNlci9sb2dpbi9lbWFpbCcsIHtcbiAgICBtZXRob2Q6ICdQT1NUJyxcbiAgICBib2R5OiB7IGVtYWlsLCBwYXNzd29yZCwgZW1haWxDb2RlOiAnJyB9LFxuICB9KTtcbn1cblxuLyoqXG4gKiDnlKjmiLfpgq7nrrHnmbvlvZXvvIjluKbpqozor4HnoIHvvInjgIJcbiAqIEBwYXJhbSBlbWFpbCAtIOmCrueuseOAglxuICogQHBhcmFtIHBhc3N3b3JkIC0g5a+G56CB44CCXG4gKiBAcGFyYW0gZW1haWxDb2RlIC0g6YKu566x6aqM6K+B56CB44CCXG4gKiBAcmV0dXJucyDnmbvlvZXnu5PmnpzjgIJcbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIGxvZ2luVXNlckJ5RW1haWxXaXRoQ29kZShcbiAgZW1haWw6IHN0cmluZyxcbiAgcGFzc3dvcmQ6IHN0cmluZyxcbiAgZW1haWxDb2RlOiBzdHJpbmcsXG4pOiBQcm9taXNlPFVzZXJBY2NvdW50UmVzdWx0PFVzZXJBY2NvdW50TG9naW5EYXRhPj4ge1xuICByZXR1cm4gcmVxdWVzdDxVc2VyQWNjb3VudExvZ2luRGF0YT4oJy9hdXRoL3VzZXIvbG9naW4vZW1haWwnLCB7XG4gICAgbWV0aG9kOiAnUE9TVCcsXG4gICAgYm9keTogeyBlbWFpbCwgcGFzc3dvcmQsIGVtYWlsQ29kZSB9LFxuICB9KTtcbn1cblxuLyoqXG4gKiDnlKjmiLfnmbvlvZXlhbzlrrnlhaXlj6PjgIJcbiAqIEBwYXJhbSBhY2NvdW50IC0g6LSm5Y+377yI55So5oi35ZCN5oiW6YKu566x77yJ44CCXG4gKiBAcGFyYW0gcGFzc3dvcmQgLSDlr4bnoIHjgIJcbiAqIEByZXR1cm5zIOeZu+W9lee7k+aenOOAglxuICovXG5leHBvcnQgZnVuY3Rpb24gbG9naW5Vc2VyKGFjY291bnQ6IHN0cmluZywgcGFzc3dvcmQ6IHN0cmluZyk6IFByb21pc2U8VXNlckFjY291bnRSZXN1bHQ8VXNlckFjY291bnRMb2dpbkRhdGE+PiB7XG4gIHJldHVybiBhY2NvdW50LmluY2x1ZGVzKCdAJylcbiAgICA/IGxvZ2luVXNlckJ5RW1haWxXaXRoQ29kZShhY2NvdW50LCBwYXNzd29yZCwgJycpXG4gICAgOiBsb2dpblVzZXJCeUFjY291bnQoYWNjb3VudCwgcGFzc3dvcmQpO1xufVxuXG4vKipcbiAqIOWIt+aWsOW9k+WJjeeZu+W9leeUqOaItyBKV1TjgIJcbiAqIEBwYXJhbSB0b2tlbiAtIOW9k+WJjeS8muivnSB0b2tlbuOAglxuICogQHJldHVybnMg5Yi35paw57uT5p6c44CCXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiByZWZyZXNoVXNlclRva2VuKHRva2VuOiBzdHJpbmcpOiBQcm9taXNlPFVzZXJBY2NvdW50UmVzdWx0PFVzZXJBY2NvdW50TG9naW5EYXRhPj4ge1xuICByZXR1cm4gcmVxdWVzdDxVc2VyQWNjb3VudExvZ2luRGF0YT4oJy9hdXRoL3VzZXIvdG9rZW4vcmVmcmVzaCcsIHtcbiAgICBtZXRob2Q6ICdQT1NUJyxcbiAgICBhdXRoOiB0b2tlbixcbiAgfSk7XG59XG5cbi8qKlxuICog55So5oi35rOo5YaM44CCXG4gKiBAcGFyYW0gdXNlcm5hbWUgLSDnlKjmiLflkI3jgIJcbiAqIEBwYXJhbSBlbWFpbCAtIOmCrueuseOAglxuICogQHBhcmFtIHBhc3N3b3JkIC0g5a+G56CB44CCXG4gKiBAcmV0dXJucyDms6jlhoznu5PmnpzjgIJcbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHJlZ2lzdGVyVXNlcih1c2VybmFtZTogc3RyaW5nLCBlbWFpbDogc3RyaW5nLCBwYXNzd29yZDogc3RyaW5nKTogUHJvbWlzZTxVc2VyQWNjb3VudFJlc3VsdDxVc2VyQWNjb3VudExvZ2luRGF0YT4+IHtcbiAgcmV0dXJuIHJlcXVlc3Q8VXNlckFjY291bnRMb2dpbkRhdGE+KCcvYXV0aC91c2VyL3JlZ2lzdGVyJywge1xuICAgIG1ldGhvZDogJ1BPU1QnLFxuICAgIGJvZHk6IHsgdXNlcm5hbWUsIGVtYWlsLCBwYXNzd29yZCwgZW1haWxDb2RlOiAnJyB9LFxuICB9KTtcbn1cblxuLyoqXG4gKiDnlKjmiLfms6jlhozvvIjluKbpgq7nrrHpqozor4HnoIHvvInjgIJcbiAqIEBwYXJhbSB1c2VybmFtZSAtIOeUqOaIt+WQjeOAglxuICogQHBhcmFtIGVtYWlsIC0g6YKu566x44CCXG4gKiBAcGFyYW0gcGFzc3dvcmQgLSDlr4bnoIHjgIJcbiAqIEBwYXJhbSBlbWFpbENvZGUgLSDpgq7nrrHpqozor4HnoIHjgIJcbiAqIEByZXR1cm5zIOazqOWGjOe7k+aenOOAglxuICovXG5leHBvcnQgZnVuY3Rpb24gcmVnaXN0ZXJVc2VyV2l0aENvZGUoXG4gIHVzZXJuYW1lOiBzdHJpbmcsXG4gIGVtYWlsOiBzdHJpbmcsXG4gIHBhc3N3b3JkOiBzdHJpbmcsXG4gIGVtYWlsQ29kZTogc3RyaW5nLFxuKTogUHJvbWlzZTxVc2VyQWNjb3VudFJlc3VsdDxVc2VyQWNjb3VudExvZ2luRGF0YT4+IHtcbiAgcmV0dXJuIHJlcXVlc3Q8VXNlckFjY291bnRMb2dpbkRhdGE+KCcvYXV0aC91c2VyL3JlZ2lzdGVyJywge1xuICAgIG1ldGhvZDogJ1BPU1QnLFxuICAgIGJvZHk6IHsgdXNlcm5hbWUsIGVtYWlsLCBwYXNzd29yZCwgZW1haWxDb2RlIH0sXG4gIH0pO1xufVxuXG4vKipcbiAqIOiOt+WPlumCrueusemqjOivgeeggea7keWdl+mFjee9ruOAglxuICogQHJldHVybnMg5ruR5Z2X6YWN572u57uT5p6c44CCXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBmZXRjaFVzZXJDYXB0Y2hhQ29uZmlnKCk6IFByb21pc2U8VXNlckFjY291bnRSZXN1bHQ8VXNlckNhcHRjaGFDb25maWc+PiB7XG4gIHJldHVybiByZXF1ZXN0PFVzZXJDYXB0Y2hhQ29uZmlnPignL2F1dGgvdXNlci9lbWFpbC1jb2RlL2NhcHRjaGEtY29uZmlnJywge1xuICAgIG1ldGhvZDogJ0dFVCcsXG4gIH0pO1xufVxuXG4vKipcbiAqIOWIm+W7uumCrueusemqjOivgeeggea7keWdl+aMkeaImOOAglxuICogQHBhcmFtIGFjY291bnQgLSDotKbmiLfmoIfor4bjgIJcbiAqIEByZXR1cm5zIOaMkeaImOWPguaVsOOAglxuICovXG5leHBvcnQgZnVuY3Rpb24gY3JlYXRlVXNlckNhcHRjaGFDaGFsbGVuZ2UoYWNjb3VudDogc3RyaW5nKTogUHJvbWlzZTxVc2VyQWNjb3VudFJlc3VsdDxVc2VyQ2FwdGNoYUNoYWxsZW5nZT4+IHtcbiAgcmV0dXJuIHJlcXVlc3Q8VXNlckNhcHRjaGFDaGFsbGVuZ2U+KCcvYXV0aC91c2VyL2VtYWlsLWNvZGUvY2FwdGNoYS1jaGFsbGVuZ2UnLCB7XG4gICAgbWV0aG9kOiAnUE9TVCcsXG4gICAgYm9keTogeyBhY2NvdW50IH0sXG4gIH0pO1xufVxuXG4vKipcbiAqIOWPkemAgemCrueusemqjOivgeeggeOAglxuICogQHBhcmFtIGVtYWlsIC0g6YKu566x44CCXG4gKiBAcGFyYW0gc2NlbmUgLSDpqozor4HnoIHkvb/nlKjlnLrmma/jgIJcbiAqIEBwYXJhbSBjYXB0Y2hhIC0g5ruR5Z2X6aqM6K+B56Wo5o2u44CCXG4gKiBAcmV0dXJucyDlj5HpgIHnu5PmnpzjgIJcbiAqL1xuZXhwb3J0IGZ1bmN0aW9uIHNlbmRVc2VyRW1haWxDb2RlKFxuICBlbWFpbDogc3RyaW5nLFxuICBzY2VuZTogVXNlckVtYWlsQ29kZVNjZW5lLFxuICBjYXB0Y2hhOiBVc2VyQ2FwdGNoYVBheWxvYWQsXG4pOiBQcm9taXNlPFVzZXJBY2NvdW50UmVzdWx0PHsgcmV0cnlBZnRlclNlY29uZHM/OiBudW1iZXIgfT4+IHtcbiAgcmV0dXJuIHJlcXVlc3Q8eyByZXRyeUFmdGVyU2Vjb25kcz86IG51bWJlciB9PignL2F1dGgvdXNlci9lbWFpbC1jb2RlL3NlbmQnLCB7XG4gICAgbWV0aG9kOiAnUE9TVCcsXG4gICAgYm9keToge1xuICAgICAgZW1haWwsXG4gICAgICBzY2VuZSxcbiAgICAgIGNhcHRjaGFUaWNrZXQ6IGNhcHRjaGEudGlja2V0LFxuICAgICAgY2FwdGNoYVJhbmRzdHI6IGNhcHRjaGEucmFuZHN0cixcbiAgICAgIGNhcHRjaGFTaWduOiBjYXB0Y2hhLnNpZ24sXG4gICAgfSxcbiAgfSk7XG59XG5cbi8qKlxuICog5b+Y6K6w5a+G56CB6YeN572u77yI5pyq55m75b2V77yJ44CCXG4gKiBAcGFyYW0gZW1haWwgLSDpgq7nrrHjgIJcbiAqIEBwYXJhbSBlbWFpbENvZGUgLSDpgq7nrrHpqozor4HnoIHvvIhSRVNFVF9QQVNTV09SRCDlnLrmma/vvInjgIJcbiAqIEBwYXJhbSBwYXNzd29yZCAtIOaWsOWvhueggeOAglxuICogQHJldHVybnMg6YeN572u57uT5p6c44CCXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiByZXNldFVzZXJQYXNzd29yZChcbiAgZW1haWw6IHN0cmluZyxcbiAgZW1haWxDb2RlOiBzdHJpbmcsXG4gIHBhc3N3b3JkOiBzdHJpbmcsXG4pOiBQcm9taXNlPFVzZXJBY2NvdW50UmVzdWx0PHVua25vd24+PiB7XG4gIHJldHVybiByZXF1ZXN0KCcvYXV0aC91c2VyL3Bhc3N3b3JkL3Jlc2V0Jywge1xuICAgIG1ldGhvZDogJ1BPU1QnLFxuICAgIGJvZHk6IHtcbiAgICAgIGVtYWlsLFxuICAgICAgZW1haWxDb2RlLFxuICAgICAgcGFzc3dvcmQsXG4gICAgfSxcbiAgfSk7XG59XG5cbi8qKlxuICog5qCh6aqM6YKu566x6aqM6K+B56CB44CCXG4gKiBAcGFyYW0gZW1haWwgLSDpgq7nrrHjgIJcbiAqIEBwYXJhbSBzY2VuZSAtIOmqjOivgeeggeS9v+eUqOWcuuaZr+OAglxuICogQHBhcmFtIGNvZGUgLSDpgq7nrrHpqozor4HnoIHjgIJcbiAqIEBwYXJhbSBjYXB0Y2hhIC0g5ruR5Z2X6aqM6K+B56Wo5o2u44CCXG4gKiBAcGFyYW0gY29uc3VtZSAtIOaYr+WQpua2iOi0uemqjOivgeeggeOAglxuICogQHJldHVybnMg5qCh6aqM57uT5p6c44CCXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiB2ZXJpZnlVc2VyRW1haWxDb2RlKFxuICBlbWFpbDogc3RyaW5nLFxuICBzY2VuZTogVXNlckVtYWlsQ29kZVNjZW5lLFxuICBjb2RlOiBzdHJpbmcsXG4gIGNhcHRjaGE6IHsgdGlja2V0OiBzdHJpbmc7IHJhbmRzdHI6IHN0cmluZzsgc2lnbjogc3RyaW5nIH0sXG4gIGNvbnN1bWUgPSB0cnVlLFxuKTogUHJvbWlzZTxVc2VyQWNjb3VudFJlc3VsdDx1bmtub3duPj4ge1xuICByZXR1cm4gcmVxdWVzdCgnL2F1dGgvdXNlci9lbWFpbC1jb2RlL3ZlcmlmeScsIHtcbiAgICBtZXRob2Q6ICdQT1NUJyxcbiAgICBib2R5OiB7XG4gICAgICBlbWFpbCxcbiAgICAgIHNjZW5lLFxuICAgICAgY29kZSxcbiAgICAgIGNvbnN1bWUsXG4gICAgICBjYXB0Y2hhVGlja2V0OiBjYXB0Y2hhLnRpY2tldCxcbiAgICAgIGNhcHRjaGFSYW5kc3RyOiBjYXB0Y2hhLnJhbmRzdHIsXG4gICAgICBjYXB0Y2hhU2lnbjogY2FwdGNoYS5zaWduLFxuICAgIH0sXG4gIH0pO1xufVxuIl19

@@ -1,0 +1,634 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file expanded-overview-panel.css
+ * @description Expanded 总览三栏面板样式
+ */
+
+/** ========== 总览三栏布局 ========== */
+
+.ov-panel {
+  position: relative;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+
+}
+
+/* ---- 左栏：封面 + 信息 + 控制 ---- */
+.ov-left {
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+
+}
+
+/** 圆形碟片封面 */
+.ov-disc {
+  position: relative;
+  flex-shrink: 0;
+  width: 70px;
+  height: 70px;
+  overflow: hidden;
+  background: #1a1a1a;
+  border-radius: 50%;
+  box-shadow: 0 0 18px 6px var(--disc-glow, rgb(0 0 0 / 40%)),
+    0 0 36px 12px var(--disc-glow, rgb(0 0 0 / 20%));
+  transition: box-shadow .6s ease;
+  animation: disc-spin 8s linear infinite;
+  animation-play-state: paused;
+
+}
+
+.ov-disc::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 14px 6px rgb(0 0 0 / 60%);
+  content: "";
+
+}
+
+.ov-disc-cover {
+  position: absolute;
+  inset: 5px;
+  background: #333;
+  background-position: center;
+  background-size: cover;
+  border-radius: 50%;
+
+}
+
+.ov-disc.spinning {
+  animation-play-state: running;
+
+}
+
+@keyframes disc-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+
+}
+
+/** 元数据 + 控制按钮 */
+.ov-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  justify-content: center;
+  min-width: 0;
+  max-width: 120px;
+
+}
+
+.ov-meta-title {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .88);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-meta-artist {
+  overflow: hidden;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .5);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-meta-album {
+  overflow: hidden;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+/** 控制按钮 */
+.ov-controls {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin-top: 3px;
+
+}
+
+.ov-ctrl-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: none;
+  border-radius: 50%;
+  transition: background .15s, transform .1s;
+
+}
+
+.ov-ctrl-btn:hover { background: rgb(var(--color-text-rgb), .15); }
+.ov-ctrl-btn:active { transform: scale(.9); }
+
+.ov-ctrl-btn:disabled {
+  cursor: not-allowed;
+  pointer-events: none;
+  opacity: .3;
+
+}
+
+.ov-ctrl-play {
+  width: 24px;
+  height: 24px;
+  background: rgb(var(--color-text-rgb), .1);
+
+}
+
+.ov-ctrl-icon {
+  width: 12px;
+  height: 12px;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+  opacity: .85;
+
+}
+
+.ov-ctrl-icon--sm {
+  width: 10px;
+  height: 10px;
+
+}
+
+/* ---- 中栏：歌词 ---- */
+.ov-center {
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  max-width: 340px;
+  overflow: hidden;
+
+}
+
+.ov-wave-canvas {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .8;
+
+}
+
+@keyframes ov-lrc-dot-bounce {
+  0%, 80%, 100% {
+    opacity: .25;
+    transform: translateY(0);
+
+  }
+
+  40% {
+    opacity: .8;
+    transform: translateY(-5px);
+
+  }
+
+}
+
+.ov-lrc-loading {
+  z-index: 1;
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+
+}
+
+.ov-lrc-loading-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: rgb(var(--color-text-rgb), .6);
+  border-radius: 50%;
+  animation: ov-lrc-dot-bounce 1.2s ease-in-out infinite;
+
+}
+
+.ov-lrc-loading-dot:nth-child(1) { animation-delay: 0ms; }
+.ov-lrc-loading-dot:nth-child(2) { animation-delay: 160ms; }
+.ov-lrc-loading-dot:nth-child(3) { animation-delay: 320ms; }
+
+.ov-lrc-loading-label {
+  margin-left: 4px;
+  font-size: 10px;
+  letter-spacing: .02em;
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+.ov-lrc-hint {
+  z-index: 1;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .18);
+
+}
+
+/** ========== 音乐总览引导 ========== */
+.ov-onboarding {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  animation: ov-onboard-fade-in .6s ease both;
+
+}
+
+@keyframes ov-onboard-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+.ov-onboarding-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+
+}
+
+.ov-onboarding-note {
+  z-index: 1;
+  font-size: 13px;
+  color: rgb(var(--color-text-rgb), .35);
+  animation: ov-note-float 2.5s ease-in-out infinite;
+
+}
+
+@keyframes ov-note-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+
+}
+
+.ov-onboarding-ring {
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 50%;
+  animation: ov-ring-pulse 2.5s ease-in-out infinite;
+
+}
+
+@keyframes ov-ring-pulse {
+  0%, 100% {
+    opacity: .4;
+    transform: scale(1);
+
+  }
+
+  50% {
+    opacity: .8;
+    transform: scale(1.15);
+
+  }
+
+}
+
+.ov-onboarding-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .65);
+
+}
+
+.ov-onboarding-desc {
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .38);
+
+}
+
+.ov-onboarding-features {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-top: 1px;
+
+}
+
+.ov-onboarding-feat {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .32);
+
+}
+
+.ov-onboarding-dot {
+  flex-shrink: 0;
+  width: 3px;
+  height: 3px;
+  background: rgb(var(--color-text-rgb), .2);
+  border-radius: 50%;
+
+}
+
+.ov-onboarding-hint {
+  margin-top: 3px;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .25);
+
+}
+
+@keyframes ov-lrc-intro-pulse {
+  0%, 100% {
+    opacity: .3;
+    transform: scale(1);
+
+  }
+
+  50% {
+    opacity: .65;
+    transform: scale(1.1);
+
+  }
+
+}
+
+.ov-lrc-intro-icon {
+  width: 22px;
+  height: 22px;
+  margin-bottom: 6px;
+  animation: ov-lrc-intro-pulse 1.6s ease-in-out infinite;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+.ov-lrc-container {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+}
+
+.ov-lrc-line {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--color-text-rgb), .4);
+  text-align: center;
+  white-space: nowrap;
+  opacity: .75;
+  transition: color .3s ease, opacity .3s ease, transform .3s ease;
+  animation: ov-lrc-in .3s ease both;
+
+}
+
+.ov-lrc-line.current {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .95);
+  opacity: 1;
+  animation: ov-lrc-current-in .35s ease both;
+  transform: scale(1.02);
+
+}
+
+/* ---- 歌词行：逐字扫光 ---- */
+
+/* 保留 --lrc-prog 以兼容其它模块(例如 guide demo); 展开页真实数据改用 --syl-prog */
+@property --lrc-prog {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+
+}
+
+@property --syl-prog {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+
+}
+
+/* 每个音节: 按真实 start_offset_ms / duration_ms 驱动渐变进度 */
+.ov-lrc-syllable {
+  display: inline;
+  color: transparent;
+  background: linear-gradient(
+    to right,
+    rgb(var(--color-text-rgb), .95) var(--syl-prog),
+    rgb(var(--color-text-rgb), .28) var(--syl-prog)
+  );
+  transition: --syl-prog .08s linear;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+/* ---- 歌词行：轮播滚动 ---- */
+.ov-lrc-marquee-wrap {
+  box-sizing: border-box;
+  display: inline-block;
+  max-width: 100%;
+  padding: 0 5px;
+  overflow: hidden;
+  white-space: nowrap;
+  vertical-align: bottom;
+
+}
+
+.ov-lrc-marquee-inner {
+  display: inline-block;
+  white-space: nowrap;
+
+}
+
+.ov-lrc-marquee-inner.scrolling {
+  animation: ov-lrc-marquee var(--marquee-dur, 4s) linear .8s infinite;
+
+}
+
+@keyframes ov-lrc-marquee {
+  0% { transform: translateX(0); }
+  15% { transform: translateX(0); }
+  85% { transform: translateX(var(--marquee-dist, -50px)); }
+  100% { transform: translateX(var(--marquee-dist, -50px)); }
+
+}
+
+@keyframes ov-lrc-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+
+  }
+
+  to {
+    opacity: .75;
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes ov-lrc-current-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px) scale(1);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1.02);
+
+  }
+
+}
+
+/* ---- 右栏：时间/天气/倒计时/待办 ---- */
+.ov-right {
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: flex-end;
+  justify-content: center;
+  min-width: 70px;
+  max-width: 120px;
+
+}
+
+.ov-time {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+
+}
+
+.ov-time-clock {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .8);
+
+}
+
+.ov-time-day {
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-weather {
+  display: flex;
+  gap: 3px;
+  align-items: baseline;
+
+}
+
+.ov-weather-temp {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .65);
+
+}
+
+.ov-weather-desc {
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-countdown {
+  display: flex;
+  gap: 3px;
+  align-items: baseline;
+
+}
+
+.ov-countdown-label {
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.ov-countdown-value {
+  font-size: 10px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .55);
+
+}
+
+.ov-timer {
+  display: flex;
+  align-items: center;
+
+}
+
+.ov-timer-value {
+  font-size: 11px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .6);
+  font-variant-numeric: tabular-nums;
+
+}

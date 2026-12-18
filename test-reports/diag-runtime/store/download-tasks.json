@@ -1,0 +1,29 @@
+[
+  {
+    "_etag": "\"3c54-5f555bcf8cac0\"",
+    "_finalizing": false,
+    "_parts": [
+      {
+        "downloaded": 15444,
+        "end": 15443,
+        "path": "C:\\Users\\saipeng\\Downloads\\.PCtm_d9c8750bed0b3c7d089fa7d55720d6cf.png.eisland-23c0fb42-730f-405f-b173-32aac0c3c748-0.part",
+        "start": 0
+      }
+    ],
+    "_range": true,
+    "createdAt": 1796986929056,
+    "downloadedBytes": 15444,
+    "errorMessage": null,
+    "estimatedFinishAt": null,
+    "fileName": "PCtm_d9c8750bed0b3c7d089fa7d55720d6cf.png",
+    "id": "23c0fb42-730f-405f-b173-32aac0c3c748",
+    "progress": 1,
+    "savePath": "C:\\Users\\saipeng\\Downloads\\PCtm_d9c8750bed0b3c7d089fa7d55720d6cf.png",
+    "speedBytesPerSecond": 0,
+    "status": "completed",
+    "threads": 1,
+    "totalBytes": 15444,
+    "updatedAt": 1796986929154,
+    "url": "https://www.baidu.com/img/PCtm_d9c8750bed0b3c7d089fa7d55720d6cf.png"
+  }
+]

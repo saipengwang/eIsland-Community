@@ -1,0 +1,542 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file notification-content.css
+ * @description Notification 整体内容容器过渡动画
+ */
+
+.notification-content {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: stretch;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  padding: 8px 12px;
+
+}
+
+.island-shell.shape-pill .notification-content {
+  /* content-box 下 height:100% + 上下 padding 会溢出岛体（实测 44px 岛中内容盒 52px），
+     使标题等所有内容整体偏下 4px；显式 border-box 让 100% 含内边距，恢复纵向居中 */
+  box-sizing: border-box;
+  padding-block: 4px;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+
+}
+
+.notification-main-row {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  animation: notif-row-enter .46s cubic-bezier(.22, 1, .36, 1) .06s both;
+
+}
+
+.notification-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: space-between;
+  min-width: 0;
+  animation: notif-actions-enter .42s cubic-bezier(.22, 1, .36, 1) .16s both;
+
+}
+
+.notification-actions--right {
+  justify-content: flex-end;
+
+}
+
+/* CLI 检测通知：按钮组上移一些 */
+.notification-actions--cli-detected {
+  margin-top: -5px;
+
+}
+
+.notification-actions--weather-alert-startup {
+  width: 100%;
+  margin-top: -8px;
+
+}
+
+.notification-actions--weather-alert-startup .notification-decision-actions {
+  justify-content: flex-end;
+  width: 100%;
+
+}
+
+.notification-actions--update-available {
+  align-items: center;
+  justify-content: space-between;
+
+}
+
+.notification-update-source {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .72);
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.notification-snooze-actions,
+.notification-decision-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+
+}
+
+.notification-actions--right .notification-decision-actions {
+  justify-content: flex-end;
+  width: 100%;
+
+}
+
+.notification-action-btn {
+  min-width: 0;
+  max-width: 100%;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1;
+  color: var(--color-island-text);
+  white-space: nowrap;
+  cursor: pointer;
+  border: none;
+  border-radius: 8px;
+  transition: transform .15s ease, background-color .2s ease, opacity .2s ease;
+
+}
+
+.notification-action-btn:hover {
+  transform: translateY(-1px);
+
+}
+
+.notification-action-btn:active {
+  transform: translateY(0);
+
+}
+
+.notification-action-snooze {
+  background: rgb(var(--color-text-rgb), .14);
+
+}
+
+.notification-action-snooze:hover {
+  background: rgb(var(--color-text-rgb), .22);
+
+}
+
+.notification-action-complete {
+  background: rgb(47 211 120 / 34%);
+
+}
+
+.notification-action-complete:hover {
+  background: rgb(47 211 120 / 50%);
+
+}
+
+.notification-action-ignore {
+  background: rgb(var(--color-text-rgb), .1);
+
+}
+
+.notification-action-ignore:hover {
+  background: rgb(var(--color-text-rgb), .18);
+
+}
+
+.notification-action-favorite {
+  background: rgb(59 130 246 / 24%);
+
+}
+
+.notification-action-favorite:hover {
+  background: rgb(59 130 246 / 38%);
+
+}
+
+.notification-favorited-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 9px;
+  font-size: 11px;
+  line-height: 1;
+  color: rgb(47 211 120 / 96%);
+  background: rgb(47 211 120 / 16%);
+  border: 1px solid rgb(47 211 120 / 30%);
+  border-radius: 999px;
+
+}
+
+/** ---- 剪贴板 URL 通知变体 ---- */
+.notification-actions--clipboard-url {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  animation: notif-actions-enter .42s cubic-bezier(.22, 1, .36, 1) .16s both;
+
+}
+
+.notification-url-nav {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+
+}
+
+.notification-url-nav-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+
+}
+
+.notification-url-nav-btn:disabled {
+  cursor: default;
+  opacity: .45;
+
+}
+
+.notification-url-nav-btn-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+
+}
+
+.notification-url-index {
+  min-width: 34px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .7);
+  text-align: center;
+
+}
+
+.notification-url-list {
+  display: flex;
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+
+}
+
+.notification-action-url {
+  display: inline-flex;
+  gap: 4px;
+  align-items: center;
+  width: 100%;
+  padding: 4px 8px;
+  overflow: hidden;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .9);
+  text-overflow: ellipsis;
+  background: rgb(59 130 246 / 18%);
+
+}
+
+.notification-url-favicon {
+  flex-shrink: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 2px;
+  object-fit: contain;
+
+}
+
+.notification-action-url:hover {
+  background: rgb(59 130 246 / 32%);
+
+}
+
+/** pill 形态通知卡 420×44 扁条：内容改为单行式（图标 + 两行文字靠左，操作区靠右两端分布） */
+.island-shell.shape-pill .notification-main-row {
+  flex: 1;
+  min-width: 0;
+
+}
+
+.island-shell.shape-pill .notification-actions {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  gap: 4px;
+
+}
+
+.island-shell.shape-pill .notification-icon {
+  /* 图标内容贴左缘，与右侧操作按钮形成对称的两端对齐 */
+  justify-content: flex-start;
+  width: 28px;
+  height: 28px;
+  margin-right: 8px;
+
+}
+
+.island-shell.shape-pill .notification-icon-img {
+  width: 20px;
+  height: 20px;
+
+}
+
+.island-shell.shape-pill .notification-info {
+  gap: 3px;
+
+}
+
+.island-shell.shape-pill .notification-title {
+  font-size: 13px;
+  line-height: 1.3;
+
+}
+
+.island-shell.shape-pill .notification-body {
+  font-size: 11px;
+  line-height: 1.3;
+  -webkit-line-clamp: 1;
+
+}
+
+/** 剪贴板 URL 卡的网页标题行与 URL 行信息重复，扁条下省略以容纳操作按钮 */
+.island-shell.shape-pill .notification-body--single-line {
+  display: none;
+
+}
+
+/* 隐藏单行正文后，空的 body-row 仍作为 flex 子项参与 gap（0 高 + 3px 间距），
+   使标题相对岛中心偏下约 2.5px（实测）；连同行一起隐藏恢复纵向居中 */
+.island-shell.shape-pill .notification-body-row:has(.notification-body--single-line) {
+  display: none;
+
+}
+
+/** 剪贴板 URL 卡的 URL 展开按钮与标题行（即 URL）完全重复，扁条下隐藏，避免挤压造成标题 0 宽、按钮与图标重叠 */
+.island-shell.shape-pill .notification-actions--clipboard-url .notification-url-list {
+  display: none;
+
+}
+
+/** 扁条下剪贴板 URL 卡恢复两端对齐：标题区 flex:1 吃掉剩余宽度并截断，操作区单行贴右 */
+.island-shell.shape-pill .notification-actions--clipboard-url {
+  flex-shrink: 0;
+  flex-wrap: nowrap;
+  max-width: 62%;
+
+}
+
+.island-shell.shape-pill .notification-actions--clipboard-url .notification-decision-actions {
+  flex-wrap: nowrap;
+  justify-content: flex-end;
+
+}
+
+.island-shell.shape-pill .notification-action-btn {
+  padding: 2px 6px;
+  font-size: 10px;
+  line-height: 1.35;
+
+}
+
+.island-shell.shape-pill .notification-decision-actions {
+  flex-wrap: nowrap;
+  gap: 4px;
+
+}
+
+/* ── 44px 扁条全类型防御：清除列布局遗留偏移、约束大图标与次要信息，防遮挡截断 ── */
+
+/* cli-session-detected 的 52px 大图标超出 36px 内容高，扁条下等比缩小 */
+.island-shell.shape-pill .notification-icon--lg {
+  width: 32px;
+  height: 32px;
+
+}
+
+.island-shell.shape-pill .notification-icon--lg .notification-icon-img {
+  width: 26px;
+  height: 26px;
+
+}
+
+/* 列布局时代的负 margin / width 100% 在单行式下会造成偏移或挤占标题宽度，统一清除 */
+.island-shell.shape-pill .notification-actions--cli-detected,
+.island-shell.shape-pill .notification-actions--weather-alert-startup {
+  width: auto;
+  margin-top: 0;
+
+}
+
+/* 预警时间侧栏挤占标题宽度导致标题消失，扁条下隐藏，保证主体信息完整 */
+.island-shell.shape-pill .notification-meta-right {
+  display: none;
+
+}
+
+/* 更新源与标题信息重复且挤占标题宽度，扁条下隐藏，保证标题与按钮完整 */
+.island-shell.shape-pill .notification-update-source {
+  display: none;
+
+}
+
+/** ---- IM 消息卡（微信 / QQ）专属排版：品牌色氛围 + 图标底 + 圆点引导 ---- */
+.notification-content--im-wechat {
+  --im-brand: 7, 193, 96;
+
+}
+
+.notification-content--im-qq {
+  --im-brand: 18, 183, 245;
+
+}
+
+/* 左端极淡的品牌色渐变，营造来源氛围 */
+.notification-content--im {
+  background: linear-gradient(90deg, rgb(var(--im-brand), .09), transparent 42%);
+
+}
+
+.notification-content--im .notification-icon {
+  background: rgb(var(--im-brand), .13);
+  border-radius: 9px;
+
+}
+
+.notification-content--im .notification-title {
+  font-weight: 600;
+  letter-spacing: .3px;
+
+}
+
+/* 副标题前的品牌色小圆点作为视线引导 */
+.notification-content--im .notification-body {
+  color: rgb(var(--color-text-rgb), .62);
+
+}
+
+.notification-content--im .notification-body::before {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  margin-right: 5px;
+  background: rgb(var(--im-brand), .85);
+  border-radius: 50%;
+  content: "";
+  vertical-align: 1px;
+
+}
+
+/** ---- 邮件验证码卡：右侧大字验证码 + 一键复制 ---- */
+.notification-code-value {
+  flex-shrink: 0;
+  padding: 4px 12px;
+  margin-left: 10px;
+  font-family: Consolas, "Cascadia Mono", ui-monospace, monospace;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--color-island-text);
+  white-space: nowrap;
+  cursor: pointer;
+  background: rgb(59 130 246 / 16%);
+  border: none;
+  border-radius: 10px;
+  transition: background-color .2s ease, transform .15s ease;
+
+  /* letter-spacing 在末尾多留一格空隙，用等量缩进补偿，保持视觉居中 */
+  text-indent: 3px;
+
+}
+
+.notification-code-value:hover {
+  background: rgb(59 130 246 / 32%);
+  transform: translateY(-1px);
+
+}
+
+.notification-code-value:active {
+  transform: translateY(0);
+
+}
+
+.notification-code-value--copied {
+  background: rgb(47 211 120 / 34%);
+
+}
+
+.island-shell.shape-pill .notification-code-value {
+  padding: 2px 9px;
+  margin-left: 8px;
+  font-size: 15px;
+  letter-spacing: 2px;
+  border-radius: 8px;
+  text-indent: 2px;
+
+}
+
+@keyframes notif-row-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(7px) scale(.97);
+
+  }
+  55% { opacity: 1; }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+
+  }
+
+}
+
+@keyframes notif-actions-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(5px);
+
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}

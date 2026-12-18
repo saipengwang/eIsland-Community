@@ -1,0 +1,323 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file settings-maxexpand-layout.css
+ * @description 全展开布局设置页面样式（导航预览 + 排序列表）
+ */
+
+/* ─── 导航预览区域 ─── */
+
+.maxexpand-layout-preview-wrap {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 16px 0 8px;
+
+}
+
+.maxexpand-layout-preview-dots {
+  box-sizing: border-box;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  width: min(100%, fit-content);
+  max-width: 100%;
+  padding: 8px 12px;
+  background: rgb(var(--color-text-rgb), .06);
+  border: 1px solid rgb(var(--color-text-rgb), .08);
+  border-radius: 20px;
+
+}
+
+.maxexpand-layout-preview-dot {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+
+}
+
+.maxexpand-layout-preview-dot::before {
+  width: 7px;
+  height: 7px;
+  background: rgb(var(--color-text-rgb), .55);
+  border-radius: 50%;
+  transition: background .2s ease, opacity .2s ease;
+  content: "";
+
+}
+
+.maxexpand-layout-preview-dot--hidden::before {
+  background: rgb(var(--color-text-rgb), .15);
+  opacity: .5;
+
+}
+
+.maxexpand-layout-preview-dot--fixed::before {
+  background: rgb(var(--color-text-rgb), .75);
+
+}
+
+.maxexpand-layout-dot-label {
+  max-width: 48px;
+  overflow: hidden;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .5);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.maxexpand-layout-preview-dot--hidden .maxexpand-layout-dot-label {
+  color: rgb(var(--color-text-rgb), .25);
+
+}
+
+.maxexpand-layout-preview-dot--fixed .maxexpand-layout-dot-label {
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .7);
+
+}
+
+/* ─── 标题行（含恢复默认按钮） ─── */
+
+.settings-card-title-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+
+}
+
+.maxexpand-layout-reset-btn {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 10px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .55);
+  white-space: nowrap;
+  appearance: none;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: none;
+  border-radius: 6px;
+  transition: background .15s ease, color .15s ease;
+
+}
+
+.maxexpand-layout-reset-btn:hover {
+  color: rgb(var(--color-text-rgb), .8);
+  background: rgb(var(--color-text-rgb), .12);
+
+}
+
+.maxexpand-layout-reset-btn-icon {
+  width: 12px;
+  height: 12px;
+  opacity: .6;
+
+}
+
+.maxexpand-layout-reset-btn-icon,
+.maxexpand-layout-item-handle-icon,
+.maxexpand-layout-item-btn-icon {
+  filter: brightness(0) invert(1);
+
+}
+
+[data-theme="light"] .maxexpand-layout-reset-btn-icon,
+[data-theme="light"] .maxexpand-layout-item-handle-icon,
+[data-theme="light"] .maxexpand-layout-item-btn-icon {
+  filter: brightness(0) invert(0);
+
+}
+
+.maxexpand-layout-reset-btn-icon.no-filter,
+.maxexpand-layout-item-handle-icon.no-filter,
+.maxexpand-layout-item-btn-icon.no-filter,
+[data-theme="light"] .maxexpand-layout-reset-btn-icon.no-filter,
+[data-theme="light"] .maxexpand-layout-item-handle-icon.no-filter,
+[data-theme="light"] .maxexpand-layout-item-btn-icon.no-filter {
+  filter: none;
+  opacity: 1;
+
+}
+
+/* ─── 排序列表 ─── */
+
+.maxexpand-layout-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 4px 0;
+
+}
+
+.maxexpand-layout-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 10px;
+  cursor: grab;
+  user-select: none;
+  background: rgb(var(--color-text-rgb), .03);
+  border: 1px solid rgb(var(--color-text-rgb), .06);
+  border-radius: 8px;
+  transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+
+}
+
+.maxexpand-layout-item:hover {
+  background: rgb(var(--color-text-rgb), .06);
+  border-color: rgb(var(--color-text-rgb), .1);
+
+}
+
+.maxexpand-layout-item:active {
+  cursor: grabbing;
+
+}
+
+.maxexpand-layout-item--drag-over {
+  background: rgb(var(--color-text-rgb), .08);
+  border-color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.maxexpand-layout-item--disabled {
+  opacity: .5;
+
+}
+
+.maxexpand-layout-item-handle-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  cursor: grab;
+  pointer-events: none;
+  opacity: .3;
+
+}
+
+.maxexpand-layout-item-index {
+  flex-shrink: 0;
+  min-width: 16px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .35);
+  text-align: center;
+
+}
+
+.maxexpand-layout-item-label {
+  flex: 1;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .85);
+
+}
+
+.maxexpand-layout-item--disabled .maxexpand-layout-item-label {
+  color: rgb(var(--color-text-rgb), .4);
+
+}
+
+.maxexpand-layout-item-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+
+}
+
+.maxexpand-layout-item-btn-icon {
+  width: 12px;
+  height: 12px;
+  pointer-events: none;
+  opacity: .5;
+
+}
+
+.maxexpand-layout-item-move-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  appearance: none;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: none;
+  border-radius: 4px;
+  transition: background .15s ease, opacity .15s ease;
+
+}
+
+.maxexpand-layout-item-move-btn:hover:not(:disabled) {
+  color: rgb(var(--color-text-rgb), .8);
+  background: rgb(var(--color-text-rgb), .12);
+
+}
+
+.maxexpand-layout-item-move-btn:disabled {
+  cursor: not-allowed;
+  opacity: .3;
+
+}
+
+.maxexpand-layout-item-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 22px;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(220 60 60 / 70%);
+  appearance: none;
+  cursor: pointer;
+  background: rgb(220 60 60 / 12%);
+  border: none;
+  border-radius: 4px;
+  transition: background .15s ease, color .15s ease;
+
+}
+
+.maxexpand-layout-item-toggle:hover {
+  color: rgb(220 60 60 / 90%);
+  background: rgb(220 60 60 / 20%);
+
+}
+
+.maxexpand-layout-item-toggle--on {
+  color: rgb(60 180 80 / 70%);
+  background: rgb(60 180 80 / 12%);
+
+}
+
+.maxexpand-layout-item-toggle--on:hover {
+  color: rgb(60 180 80 / 90%);
+  background: rgb(60 180 80 / 20%);
+
+}

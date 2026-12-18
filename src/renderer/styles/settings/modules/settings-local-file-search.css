@@ -1,0 +1,382 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+/**
+ * @file settings-local-file-search.css
+ * @description 最大展开本地文件查找样式
+ */
+
+.local-file-search {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+
+}
+
+.local-file-search-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2px 0;
+
+}
+
+.local-file-search-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .9);
+
+}
+
+.local-file-search-count {
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .4);
+
+}
+
+.local-file-search-root-row,
+.local-file-search-query-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+}
+
+.local-file-search-progress {
+  position: relative;
+  width: 100%;
+  height: 2px;
+  overflow: hidden;
+  background: rgb(var(--color-text-rgb), .08);
+  border-radius: 999px;
+
+}
+
+.local-file-search-progress-bar {
+  position: absolute;
+  top: 0;
+  left: -35%;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, rgb(92 165 255 / 20%), rgb(92 165 255 / 95%));
+  border-radius: inherit;
+  animation: local-file-search-progress-slide 1.1s ease-in-out infinite;
+
+}
+
+@keyframes local-file-search-progress-slide {
+  0% {
+    left: -35%;
+
+  }
+
+  100% {
+    left: 100%;
+
+  }
+
+}
+
+.local-file-search-root-input,
+.local-file-search-query-input {
+  flex: 1;
+  height: 30px;
+  padding: 0 10px;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .9);
+  background: rgb(var(--color-text-rgb), .04);
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .2s ease, background .2s ease;
+
+}
+
+.local-file-search-root-input:focus,
+.local-file-search-query-input:focus {
+  background: rgb(var(--color-text-rgb), .08);
+  border-color: rgb(var(--color-text-rgb), .24);
+
+}
+
+.local-file-search-root-input::placeholder,
+.local-file-search-query-input::placeholder {
+  color: rgb(var(--color-text-rgb), .32);
+
+}
+
+.local-file-search-btn {
+  flex-shrink: 0;
+  height: 30px;
+  padding: 0 12px;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .82);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .12);
+  border: none;
+  border-radius: 8px;
+  transition: background .2s ease, color .2s ease;
+
+}
+
+.local-file-search-btn:hover {
+  color: var(--color-island-text);
+  background: rgb(var(--color-text-rgb), .2);
+
+}
+
+.local-file-search-config-toggle.active {
+  color: var(--color-island-text);
+  background: rgb(var(--color-text-rgb), .24);
+
+}
+
+.local-file-search-config-wrap {
+  display: grid;
+  grid-template-rows: 0fr;
+  margin-bottom: -8px;
+  transition: grid-template-rows .25s ease, margin-bottom .25s ease;
+
+}
+
+.local-file-search-config-wrap.open {
+  grid-template-rows: 1fr;
+  margin-bottom: 0;
+
+}
+
+.local-file-search-config-inner {
+  min-height: 0;
+  overflow: hidden;
+
+}
+
+.local-file-search-config-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 10px;
+  background: rgb(var(--color-text-rgb), .03);
+  border: 1px solid rgb(var(--color-text-rgb), .08);
+  border-radius: 8px;
+
+}
+
+.local-file-search-config-item {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+
+}
+
+.local-file-search-config-item--input {
+  flex: 1 1 320px;
+  min-width: 260px;
+
+}
+
+.local-file-search-config-item--checkbox {
+  min-width: 120px;
+
+}
+
+.local-file-search-config-label {
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .58);
+  white-space: nowrap;
+
+}
+
+.local-file-search-config-select {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .86);
+  background: rgb(var(--color-text-rgb), .05);
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 6px;
+  outline: none;
+  color-scheme: dark;
+
+}
+
+.local-file-search-config-select:focus {
+  border-color: rgb(var(--color-text-rgb), .22);
+
+}
+
+.local-file-search-config-input {
+  flex: 1;
+  min-width: 180px;
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .86);
+  background: rgb(var(--color-text-rgb), .05);
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 6px;
+  outline: none;
+
+}
+
+.local-file-search-config-input::placeholder {
+  color: rgb(var(--color-text-rgb), .36);
+
+}
+
+.local-file-search-config-input:focus {
+  border-color: rgb(var(--color-text-rgb), .22);
+
+}
+
+.local-file-search-config-select option,
+.local-file-search-config-select optgroup {
+  color: #fff;
+  background-color: #1f1f22;
+
+}
+
+[data-theme="light"] .local-file-search-config-select {
+  color-scheme: light;
+
+}
+
+[data-theme="light"] .local-file-search-config-select option,
+[data-theme="light"] .local-file-search-config-select optgroup {
+  color: #1d1d1f;
+  background-color: #fff;
+
+}
+
+.local-file-search-results {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding-right: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-text-rgb), .18) rgb(var(--color-text-rgb), .04);
+
+}
+
+.local-file-search-results::-webkit-scrollbar {
+  width: 7px;
+
+}
+
+.local-file-search-results::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, rgb(var(--color-text-rgb), .05), rgb(var(--color-text-rgb), .02));
+  border-radius: 999px;
+
+}
+
+.local-file-search-results::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .14);
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 999px;
+  box-shadow: none;
+
+}
+
+.local-file-search-results::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-rgb), .22);
+
+}
+
+.local-file-search-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 6px 8px;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .03);
+  border: 1px solid rgb(var(--color-text-rgb), .08);
+  border-radius: 8px;
+  transition: border-color .2s ease, background .2s ease;
+
+}
+
+.local-file-search-item:hover {
+  background: rgb(var(--color-text-rgb), .08);
+  border-color: rgb(var(--color-text-rgb), .22);
+
+}
+
+.local-file-search-item-icon-wrap {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+
+}
+
+.local-file-search-item-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+
+}
+
+.local-file-search-item-icon-placeholder {
+  font-size: 13px;
+  line-height: 1;
+
+}
+
+.local-file-search-item-main {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+
+}
+
+.local-file-search-item-name {
+  overflow: hidden;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .9);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.local-file-search-item-path {
+  overflow: hidden;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .46);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.local-file-search-empty {
+  margin-top: 10px;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .4);
+  text-align: center;
+
+}

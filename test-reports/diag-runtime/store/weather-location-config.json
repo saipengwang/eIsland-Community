@@ -1,0 +1,11 @@
+{
+  "customLocation": {
+    "city": "新乡市",
+    "country": "中国",
+    "countryCode": "CN",
+    "latitude": 35.303589,
+    "longitude": 113.92679,
+    "regionName": "河南省"
+  },
+  "priority": "custom"
+}

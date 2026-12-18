@@ -1,0 +1,134 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 100%;
+  font-family: Inter, system-ui, sans-serif;
+  animation: thinking-block-in 320ms cubic-bezier(.22, 1, .36, 1) both;
+
+}
+
+@keyframes thinking-block-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+
+}
+
+.header {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  align-self: flex-start;
+  min-height: 20px;
+  padding: 0;
+  cursor: default;
+  background: transparent;
+  border: 0;
+
+}
+
+.clickable { cursor: pointer; }
+
+.label {
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 18px;
+  letter-spacing: -.005em;
+  color: color-mix(in srgb, #a1a1a1 68%, transparent);
+
+}
+
+.verb,
+.chevron { color: #a1a1a1; }
+
+.chevron {
+  transition: transform 280ms cubic-bezier(.22, 1, .36, 1);
+  transform: rotate(180deg);
+
+}
+
+.header[aria-expanded="true"] .chevron { transform: rotate(0deg); }
+.clickable:hover .chevron { color: #a1a1a1; }
+
+.collapsible {
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition: grid-template-rows 320ms cubic-bezier(.22, 1, .36, 1), opacity 220ms ease;
+
+}
+
+.collapsed {
+  grid-template-rows: 0fr;
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+.inner {
+  min-height: 0;
+  overflow: hidden;
+
+}
+
+.viewport {
+  max-height: 180px;
+  margin-top: 6px;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent 0, #000 16px, #000 calc(100% - 16px), transparent 100%);
+  transition: max-height 360ms cubic-bezier(.22, 1, .36, 1);
+
+}
+
+.scrollable {
+  overflow-y: auto;
+  scrollbar-width: none;
+
+}
+
+.scrollable::-webkit-scrollbar { display: none; }
+
+.content {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 425;
+  line-height: 20px;
+  letter-spacing: -.005em;
+  color: #a1a1a1;
+  white-space: pre-wrap;
+  animation: thinking-sentence-in 420ms cubic-bezier(.22, 1, .36, 1) both;
+  overflow-wrap: anywhere;
+
+}
+
+@keyframes thinking-sentence-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+
+}
+
+.shimmer {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, #a1a1a1 0%, #a1a1a1 30%, rgb(161 161 161 / 45%) 45%, rgb(161 161 161 / 45%) 55%, #a1a1a1 70%, #a1a1a1 100%);
+  background-size: 300% 100%;
+  background-clip: text;
+  animation: thinking-shine 2.25s cubic-bezier(.25, .1, .25, 1) infinite;
+
+}
+
+@keyframes thinking-shine {
+  0%, 18% { background-position: 100% 0; }
+  82%, 100% { background-position: 0% 0; }
+
+}
+
+@media (prefers-color-scheme: dark) {
+  .label { color: #737373; }
+
+  .verb,
+  .chevron { color: #a3a3a3; }
+  .content { color: #737373; }
+  .clickable:hover .chevron { color: #a3a3a3; }
+
+}

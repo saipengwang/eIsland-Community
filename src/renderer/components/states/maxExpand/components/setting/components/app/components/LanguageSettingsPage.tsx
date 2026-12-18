@@ -1,0 +1,80 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file LanguageSettingsPage.tsx
+ * @description 设置页面 - 软件设置语言切换子界面
+ * @author 鸡哥
+ */
+
+import { useTranslation } from 'react-i18next';
+import { resolveCountryIcon } from '../../../../../../../../utils/SvgIcon/country-icon';
+import type { ReactElement } from 'react';
+import type { AppSettingsSectionProps } from './types';
+import type { AppLanguage } from '../../../../../../../../i18n';
+
+type LanguageSettingsPageProps = Pick<AppSettingsSectionProps, 'appLanguage' | 'applyAppLanguage'>;
+
+/**
+ * 渲染软件显示语言设置页面
+ * @param appLanguage - 整体入参
+ * @param appLanguage.appLanguage - 当前应用语言
+ * @param appLanguage.applyAppLanguage - 应用语言的方法
+ * @returns 语言设置页面
+ */
+export default function LanguageSettingsPage({ appLanguage, applyAppLanguage }: LanguageSettingsPageProps): ReactElement {
+  const { t } = useTranslation();
+
+  return (
+    <div className="max-expand-settings-section">
+      <div className="settings-cards">
+        <div className="settings-card">
+          <div className="settings-card-header">
+            <div className="settings-card-title">{t('settings.language.title', { defaultValue: '显示语言' })}</div>
+            <div className="settings-card-subtitle">{t('settings.language.hint', { defaultValue: '切换后将立即应用到支持多语言的界面文案' })}</div>
+          </div>
+          <div className="settings-lyrics-source-options">
+            {([
+              { value: 'zh-CN', label: t('settings.language.options.zh-CN', { defaultValue: '简体中文' }) },
+              { value: 'en-US', label: t('settings.language.options.en-US', { defaultValue: 'English' }) },
+              { value: 'zh-TW', label: t('settings.language.options.zh-TW', { defaultValue: '繁體中文' }) },
+              { value: 'ja-JP', label: t('settings.language.options.ja-JP', { defaultValue: '日本語' }) },
+            ] as Array<{ value: AppLanguage; label: string }>).map((opt) => {
+              const iconSrc = resolveCountryIcon(opt.value);
+              return (
+                <button key={opt.value}
+                  className={`settings-lyrics-source-btn ${appLanguage === opt.value ? 'active' : ''}`}
+                  type="button"
+                  onClick={() => applyAppLanguage(opt.value)}
+                >
+                  {iconSrc && <img className="settings-language-flag-icon no-filter" src={iconSrc} alt="" draggable={false} />}
+                  {opt.label}
+                </button>
+              );
+            })}
+          </div>
+          <div className="settings-music-hint">
+            {t(`settings.language.current.${appLanguage}`)}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

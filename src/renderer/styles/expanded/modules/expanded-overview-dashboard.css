@@ -1,0 +1,2477 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file expanded-overview-dashboard.css
+ * @description Expanded 总览仪表盘及控件样式
+ */
+
+/** ========== 总览仪表盘 ========== */
+
+.overview-dashboard {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  padding: 0 12px;
+
+}
+
+/** 中区：时间（始终居中） */
+.ov-dash-time {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+
+}
+
+/** 左区：应用快速启动容器 */
+.ov-dash-apps-wrap {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-apps-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+
+}
+
+.ov-dash-apps-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .55);
+
+}
+
+.ov-dash-apps-title.clickable {
+  cursor: pointer;
+  transition: color .15s ease;
+
+}
+
+.ov-dash-apps-title.clickable:hover {
+  color: rgb(var(--color-text-rgb), .85);
+
+}
+
+.ov-dash-apps-count {
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .25);
+
+}
+
+/** 应用快速启动网格（只读展示） */
+.ov-dash-apps {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 2px;
+  align-content: flex-start;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 0;
+  padding: 2px;
+  overflow-y: auto;
+
+}
+
+.ov-dash-apps::-webkit-scrollbar {
+  width: 3px;
+
+}
+
+.ov-dash-apps::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 2px;
+
+}
+
+.ov-dash-apps-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .15);
+
+}
+
+.ov-dash-app-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  width: 42px;
+  padding: 4px 2px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .15s ease;
+
+}
+
+.ov-dash-app-item:hover {
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.ov-dash-app-item:active {
+  transform: scale(.95);
+
+}
+
+.ov-dash-app-item.dragging {
+  opacity: .3;
+
+}
+
+.ov-dash-app-item.drag-over {
+  background: rgb(var(--color-text-rgb), .12);
+  box-shadow: 0 0 0 1px rgb(var(--color-text-rgb), .2);
+
+}
+
+.ov-dash-app-icon {
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  object-fit: contain;
+
+}
+
+.ov-dash-app-icon-placeholder {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  font-size: 16px;
+
+}
+
+.ov-dash-app-name {
+  width: 100%;
+  overflow: hidden;
+  font-size: 8px;
+  line-height: 1.2;
+  color: rgb(var(--color-text-rgb), .55);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-clock {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 2px;
+  color: rgb(var(--color-text-rgb), .92);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-time--gradient {
+  gap: 1px;
+
+}
+
+.ov-dash-time--gradient .ov-dash-clock {
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: 2.3px;
+  background: linear-gradient(
+    90deg,
+    var(--ov-clock-gradient-start, #7be4ff) 0%,
+    var(--ov-clock-gradient-middle, #8da8ff) 50%,
+    var(--ov-clock-gradient-end, #ffd28a) 100%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: saturate(1.06);
+
+}
+
+.ov-dash-time--minimal {
+  gap: 0;
+  justify-content: center;
+
+}
+
+.ov-dash-time--minimal .ov-dash-clock {
+  font-size: 72px;
+  font-weight: 950;
+  line-height: 1.15;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .88);
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-time--minimal.ov-dash-time--minimal .ov-dash-clock {
+  background: linear-gradient(
+    90deg,
+    var(--ov-clock-gradient-start, rgb(var(--color-text-rgb), .88)) 0%,
+    var(--ov-clock-gradient-middle, rgb(var(--color-text-rgb), .88)) 50%,
+    var(--ov-clock-gradient-end, rgb(var(--color-text-rgb), .88)) 100%
+  );
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+.ov-dash-date {
+  margin-bottom: 2px;
+  font-size: 11px;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .45);
+
+}
+
+.ov-dash-lunar {
+  margin-top: 1px;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+.ov-dash-yiji {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-top: 5px;
+
+}
+
+.ov-dash-yiji-row {
+  display: flex;
+  gap: 5px;
+  align-items: center;
+
+}
+
+.ov-dash-yiji-label {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1;
+  border-radius: 3px;
+
+}
+
+.ov-dash-yiji-label.yi {
+  color: rgb(120 220 120 / 80%);
+  background: rgb(120 220 120 / 15%);
+
+}
+
+.ov-dash-yiji-label.ji {
+  color: rgb(255 82 82 / 70%);
+  background: rgb(255 82 82 / 12%);
+
+}
+
+.ov-dash-yiji-items {
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .32);
+
+}
+
+/** 右区：待办事项 */
+.ov-dash-todo {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-todo-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+
+}
+
+.ov-dash-todo-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .55);
+
+}
+
+.ov-dash-todo-title.clickable {
+  cursor: pointer;
+  transition: color .15s ease;
+
+}
+
+.ov-dash-todo-title.clickable:hover {
+  color: rgb(var(--color-text-rgb), .85);
+
+}
+
+.ov-dash-todo-stats {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+
+}
+
+.ov-dash-todo-stat {
+  font-size: 9px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.ov-dash-todo-stat.done {
+  color: rgb(120 220 120 / 60%);
+
+}
+
+.ov-dash-todo-stat.undone {
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-dash-todo-stat.p0 {
+  color: rgb(255 82 82 / 70%);
+
+}
+
+.ov-dash-todo-stat.p1 {
+  color: rgb(255 171 64 / 70%);
+
+}
+
+.ov-dash-todo-stat.p2 {
+  color: rgb(105 192 255 / 70%);
+
+}
+
+.ov-dash-todo-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden auto;
+  scrollbar-width: none;
+
+}
+
+.ov-dash-todo-list::-webkit-scrollbar {
+  display: none;
+
+}
+
+.ov-dash-todo-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .18);
+
+}
+
+.ov-dash-todo-item {
+  display: flex;
+  flex-direction: column;
+  background: rgb(var(--color-text-rgb), .03);
+  border-radius: 6px;
+  transition: background .2s ease;
+
+}
+
+.ov-dash-todo-item:hover {
+  background: rgb(var(--color-text-rgb), .06);
+
+}
+
+.ov-dash-todo-item.expanded {
+  background: rgb(var(--color-text-rgb), .05);
+
+}
+
+.ov-dash-todo-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-height: 24px;
+  padding: 4px 8px;
+  cursor: pointer;
+
+}
+
+.ov-dash-todo-check {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .35);
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: color .15s ease, transform .15s ease;
+
+}
+
+.ov-dash-todo-check:hover {
+  transform: scale(1.15);
+
+}
+
+.ov-dash-todo-item.done .ov-dash-todo-check {
+  color: rgb(120 220 120 / 70%);
+
+}
+
+.ov-dash-todo-item.done .ov-dash-todo-text {
+  color: rgb(var(--color-text-rgb), .3);
+  text-decoration: line-through;
+
+}
+
+.ov-dash-todo-divider {
+  padding: 4px 8px 2px;
+  margin-top: 2px;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .2);
+  border-top: 1px solid rgb(var(--color-text-rgb), .05);
+
+}
+
+.ov-dash-todo-priority,
+.ov-dash-todo-size {
+  flex-shrink: 0;
+  padding: 1px 4px;
+  font-size: 8px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #fff;
+  border-radius: 3px;
+
+}
+
+.ov-dash-todo-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .75);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-todo-delete {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .12);
+  cursor: pointer;
+  background: none;
+  border: none;
+  opacity: 0;
+  transition: opacity .15s ease, color .15s ease;
+
+}
+
+.ov-dash-todo-row:hover .ov-dash-todo-delete {
+  opacity: 1;
+
+}
+
+.ov-dash-todo-delete:hover {
+  color: rgb(255 100 100 / 80%);
+
+}
+
+.ov-dash-todo-arrow {
+  flex-shrink: 0;
+  font-size: 12px;
+  line-height: 1;
+  color: rgb(var(--color-text-rgb), .25);
+  transition: transform .2s ease;
+
+}
+
+.ov-dash-todo-arrow.open {
+  transform: rotate(90deg);
+
+}
+
+.ov-dash-todo-desc {
+  padding: 0 8px 6px;
+  font-size: 10px;
+  line-height: 1.5;
+  color: rgb(var(--color-text-rgb), .35);
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+  animation: ov-todo-desc-in .2s ease both;
+
+}
+
+.ov-dash-todo-subs {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0 8px 4px 16px;
+  animation: ov-todo-desc-in .2s ease both;
+
+}
+
+.ov-dash-todo-sub {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 1px 0;
+
+}
+
+.ov-dash-todo-sub-check {
+  flex-shrink: 0;
+  width: 14px;
+  padding: 0;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .3);
+  text-align: center;
+  cursor: pointer;
+  background: none;
+  border: none;
+
+}
+
+.ov-dash-todo-sub-check:hover {
+  color: rgb(var(--color-text-rgb), .6);
+
+}
+
+.ov-dash-todo-sub-text {
+  overflow: hidden;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .5);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-todo-sub.done .ov-dash-todo-sub-check {
+  color: rgb(120 220 120 / 50%);
+
+}
+
+.ov-dash-todo-sub.done .ov-dash-todo-sub-text {
+  color: rgb(var(--color-text-rgb), .2);
+  text-decoration: line-through;
+
+}
+
+@keyframes ov-todo-desc-in {
+  from {
+    max-height: 0;
+    opacity: 0;
+
+  }
+
+  to {
+    max-height: 200px;
+    opacity: 1;
+
+  }
+
+}
+
+/** ========== 总览控件插槽 ========== */
+.ov-dash-slot {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-slot-left {
+  border-right: 1px solid rgb(var(--color-text-rgb), .06);
+  padding-right: 12px;
+
+}
+
+.ov-dash-slot-right {
+  border-left: 1px solid rgb(var(--color-text-rgb), .06);
+  padding-left: 12px;
+
+}
+
+/** ========== 总览控件通用 ========== */
+.ov-dash-widget {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-widget-header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  margin-bottom: 4px;
+
+}
+
+.ov-dash-widget-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .55);
+
+}
+
+.ov-dash-widget-title--link {
+  cursor: pointer;
+  transition: color .15s ease;
+
+}
+
+.ov-dash-widget-title--link:hover {
+  color: rgb(var(--color-text-rgb), .85);
+
+}
+
+/** 标题按钮保留小组件统一的字号、字重和颜色。 */
+.ov-dash-alarm-title,
+.ov-dash-countdown-title {
+  padding: 0;
+  font-family: inherit;
+  text-align: left;
+  background: none;
+  border: none;
+
+}
+
+/** 闹钟与世界时钟共用紧凑的两行卡片布局。 */
+.ov-dash-world-clock-item.ov-dash-alarm-item {
+  grid-template-columns: minmax(0, 1fr) auto;
+  column-gap: 6px;
+
+}
+
+.ov-dash-alarm-item .ov-dash-world-clock-time {
+  grid-column: 1;
+  grid-row: 2;
+
+}
+
+.ov-dash-alarm-widget .ov-dash-alarm-toggle {
+  z-index: 1;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 30px;
+  height: 18px;
+  border-radius: 9px;
+
+}
+
+.ov-dash-alarm-toggle .alarm-toggle-track {
+  border-radius: 9px;
+
+}
+
+.ov-dash-alarm-toggle .alarm-toggle-thumb {
+  width: 14px;
+  height: 14px;
+
+}
+
+.ov-dash-alarm-toggle.alarm-toggle--on .alarm-toggle-thumb {
+  transform: translateX(12px);
+
+}
+
+.ov-dash-alarm-toggle:focus-visible {
+  outline: 2px solid rgb(var(--color-accent-rgb, 59, 130, 246), .8);
+  outline-offset: 3px;
+
+}
+
+.ov-dash-alarm-toggle:disabled {
+  cursor: wait;
+
+}
+
+.ov-dash-alarm-item--disabled .ov-dash-world-clock-city,
+.ov-dash-alarm-item--disabled .ov-dash-world-clock-time {
+  opacity: .5;
+
+}
+
+.ov-dash-alarm-error {
+  font-size: 9px;
+  color: #ff6961;
+
+}
+
+/** 世界时钟控件 */
+.ov-dash-world-clock-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+
+}
+
+.ov-dash-world-clock-item {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  padding: 7px 8px;
+  overflow: hidden;
+  background: rgb(var(--color-text-rgb), .035);
+  border-radius: 7px;
+
+}
+
+.ov-dash-world-clock-city {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .62);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-world-clock-time {
+  z-index: 1;
+  grid-column: 1;
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: .3px;
+  color: rgb(var(--color-text-rgb), .9);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-world-clock-item .world-clock-country-flag.no-filter {
+  position: absolute;
+  right: 6px;
+  bottom: 5px;
+  width: 28px;
+  height: 21px;
+  opacity: .18;
+
+}
+
+.ov-dash-world-clock-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .24);
+  text-align: center;
+
+}
+
+/** 性能监控控件 */
+.ov-dash-performance-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  min-height: 0;
+
+}
+
+.ov-dash-performance-item {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  justify-content: center;
+  min-width: 0;
+  padding: 6px 8px;
+  background: rgb(var(--color-text-rgb), .035);
+  border-radius: 7px;
+
+}
+
+.ov-dash-performance-head {
+  display: flex;
+  gap: 4px;
+  align-items: baseline;
+  min-width: 0;
+
+}
+
+.ov-dash-performance-label {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .62);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-performance-temp {
+  flex-shrink: 0;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .4);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-performance-value {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 14px;
+  line-height: 1.2;
+  color: rgb(var(--color-text-rgb), .9);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-performance-track {
+  height: 3px;
+  overflow: hidden;
+  background: rgb(var(--color-text-rgb), .08);
+  border-radius: 2px;
+
+}
+
+.ov-dash-performance-fill {
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  transition: transform .6s ease;
+  transform-origin: left center;
+
+}
+
+.ov-dash-performance-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .24);
+  text-align: center;
+
+}
+
+.ov-dash-performance-skeleton {
+  position: relative;
+  overflow: hidden;
+
+}
+
+.ov-dash-performance-skeleton .ov-dash-performance-head {
+  align-items: center;
+  height: 17px;
+
+}
+
+.ov-dash-performance-skeleton-block {
+  display: block;
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 3px;
+
+}
+
+.ov-dash-performance-skeleton-label {
+  width: 26px;
+  height: 8px;
+
+}
+
+.ov-dash-performance-skeleton-value {
+  width: 30px;
+  height: 12px;
+  margin-left: auto;
+
+}
+
+/* 扫光只做 transform 位移，交给合成层执行，不触发重绘。 */
+.ov-dash-performance-skeleton::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(var(--color-text-rgb), .07), transparent);
+  animation: ov-performance-skeleton-shimmer 1.4s ease-in-out infinite;
+  transform: translateX(-100%);
+  content: "";
+
+}
+
+@keyframes ov-performance-skeleton-shimmer {
+  to {
+    transform: translateX(100%);
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-dash-performance-skeleton::after {
+    display: none;
+    animation: none;
+
+  }
+
+}
+
+/** Agent 额度控件 */
+.ov-dash-agent-quota-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+
+}
+
+.ov-dash-agent-quota-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  padding: 5px 8px;
+  background: rgb(var(--color-text-rgb), .035);
+  border-radius: 7px;
+
+}
+
+.ov-dash-agent-quota-item--claude {
+  --ov-agent-accent: #d97757;
+
+}
+
+.ov-dash-agent-quota-item--codex {
+  --ov-agent-accent: #8da8ff;
+
+}
+
+.ov-dash-agent-quota-head {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+
+}
+
+.ov-dash-agent-quota-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  user-select: none;
+
+}
+
+/* Codex 图标为白色单色，浅色主题下反相以保持可见。 */
+.ov-dash-agent-quota-item--codex .ov-dash-agent-quota-icon {
+  opacity: .82;
+  filter: brightness(0) invert(1);
+
+}
+
+[data-theme="light"] .ov-dash-agent-quota-item--codex .ov-dash-agent-quota-icon {
+  filter: brightness(0) invert(0);
+
+}
+
+.ov-dash-agent-quota-name {
+  overflow: hidden;
+  font-size: 10px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .62);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-agent-quota-today {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 1.2;
+  color: rgb(var(--color-text-rgb), .9);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-agent-quota-row {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) 28px;
+  gap: 6px;
+  align-items: center;
+
+}
+
+.ov-dash-agent-quota-window,
+.ov-dash-agent-quota-hint {
+  overflow: hidden;
+  font-size: 9px;
+  color: rgb(var(--color-text-rgb), .4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-agent-quota-percent {
+  font-size: 9px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .78);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+
+}
+
+.ov-dash-agent-quota-track {
+  height: 3px;
+  overflow: hidden;
+  background: rgb(var(--color-text-rgb), .08);
+  border-radius: 2px;
+
+}
+
+.ov-dash-agent-quota-fill {
+  height: 100%;
+  background: var(--ov-agent-accent, rgb(var(--color-text-rgb), .6));
+  border-radius: 2px;
+  transition: width .35s ease;
+
+}
+
+.ov-dash-agent-quota-fill--warn {
+  background: #f59e0b;
+
+}
+
+.ov-dash-agent-quota-fill--danger {
+  background: #ef4444;
+
+}
+
+.ov-dash-agent-quota-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .24);
+  text-align: center;
+
+}
+
+.ov-dash-agent-quota-skeleton {
+  position: relative;
+  overflow: hidden;
+
+}
+
+.ov-dash-agent-quota-skeleton-block {
+  display: block;
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 3px;
+
+}
+
+.ov-dash-agent-quota-skeleton-name {
+  width: 56px;
+  height: 8px;
+
+}
+
+.ov-dash-agent-quota-skeleton-bar {
+  height: 3px;
+
+}
+
+/* 扫光只做 transform 位移，交给合成层执行，不触发重绘。 */
+.ov-dash-agent-quota-skeleton::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgb(var(--color-text-rgb), .07), transparent);
+  animation: ov-performance-skeleton-shimmer 1.4s ease-in-out infinite;
+  transform: translateX(-100%);
+  content: "";
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-dash-agent-quota-skeleton::after {
+    display: none;
+    animation: none;
+
+  }
+
+}
+
+/** 相册轮播控件 */
+.ov-dash-album-count {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 2;
+  padding: 2px 8px;
+  font-size: 10px;
+  color: rgb(255 255 255 / 82%);
+  pointer-events: none;
+  background: rgb(16 16 18 / 42%);
+  border: 1px solid rgb(255 255 255 / 14%);
+  border-radius: 999px;
+  opacity: 0;
+  transition: opacity .22s ease, transform .22s ease;
+  transform: translateY(-4px);
+  backdrop-filter: blur(4px);
+
+}
+
+.ov-dash-album-card {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  cursor: pointer;
+  background: linear-gradient(140deg, rgb(var(--color-text-rgb), .1), rgb(var(--color-text-rgb), .03));
+  border: 1px solid rgb(var(--color-text-rgb), .08);
+  border-radius: 10px;
+
+}
+
+.ov-dash-album-media {
+  position: absolute;
+  inset: 0;
+  animation: ov-album-media-slide-next .32s cubic-bezier(.22, 1, .36, 1) both;
+  will-change: transform, opacity;
+
+}
+
+.ov-dash-album-media--prev {
+  animation-name: ov-album-media-slide-prev;
+
+}
+
+.ov-dash-album-preview {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+
+}
+
+@keyframes ov-album-media-slide-next {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+
+  }
+
+}
+
+@keyframes ov-album-media-slide-prev {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+
+  }
+
+}
+
+.ov-dash-album-fallback {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+}
+
+.ov-dash-album-fallback-icon {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+  opacity: .8;
+
+}
+
+.ov-dash-album-fallback-text {
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .6);
+
+}
+
+.ov-dash-album-mask {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 42%, rgb(0 0 0 / 62%) 100%);
+  opacity: .76;
+  transition: opacity .22s ease;
+
+}
+
+.ov-dash-album-meta {
+  position: absolute;
+  right: 92px;
+  bottom: 8px;
+  left: 8px;
+  z-index: 1;
+  display: flex;
+  gap: 8px;
+  align-items: flex-end;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s ease, transform .22s ease;
+  transform: translateY(6px);
+
+}
+
+.ov-dash-album-name {
+  max-width: 70%;
+  overflow: hidden;
+  font-size: 10px;
+  color: rgb(255 255 255 / 92%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-album-position {
+  flex-shrink: 0;
+  font-size: 9px;
+  color: rgb(255 255 255 / 72%);
+
+}
+
+.ov-dash-album-controls {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .22s ease, transform .22s ease;
+  transform: translateY(6px);
+
+}
+
+.ov-dash-album-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(16 16 18 / 42%);
+  border: none;
+  border-radius: 50%;
+  transition: background .15s ease;
+  backdrop-filter: blur(4px);
+
+}
+
+.ov-dash-album-btn:hover {
+  background: rgb(16 16 18 / 62%);
+
+}
+
+.ov-dash-album-btn-play {
+  width: 24px;
+  height: 24px;
+
+}
+
+.ov-dash-album-btn-icon {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .92;
+
+}
+
+.ov-dash-album-widget:hover .ov-dash-album-controls,
+.ov-dash-album-widget:hover .ov-dash-album-count,
+.ov-dash-album-widget:hover .ov-dash-album-meta {
+  pointer-events: auto;
+  opacity: 1;
+  transform: translate(0, 0);
+
+}
+
+.ov-dash-album-widget:hover .ov-dash-album-mask {
+  opacity: .92;
+
+}
+
+.ov-dash-album-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .25);
+
+}
+
+/** 电子木鱼控件 */
+.ov-dash-mokugyo-widget {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+}
+
+.ov-dash-mokugyo-count {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .62);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-mokugyo-body {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0;
+  align-items: center;
+  justify-content: center;
+  min-height: 0;
+
+}
+
+.ov-dash-mokugyo-float-layer {
+  position: absolute;
+  top: 14px;
+  right: 94px;
+  z-index: 2;
+  pointer-events: none;
+
+}
+
+.ov-dash-mokugyo-float {
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  color: rgb(var(--color-text-rgb), .88);
+  white-space: nowrap;
+  animation: ov-mokugyo-float-up .9s cubic-bezier(.23, 1, .32, 1) forwards;
+  text-shadow: 0 1px 4px rgb(var(--color-text-rgb), .18);
+  will-change: transform, opacity;
+
+}
+
+@keyframes ov-mokugyo-float-up {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(.92);
+
+  }
+
+  15% {
+    opacity: 1;
+
+  }
+
+  100% {
+    opacity: 0;
+    transform: translate(var(--mokugyo-float-dx, 0), -34px) scale(1.06);
+
+  }
+
+}
+
+.ov-dash-mokugyo-hit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 82px;
+  height: 82px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform .14s ease;
+
+}
+
+.ov-dash-mokugyo-hit-btn:hover {
+  background: transparent;
+  box-shadow: none;
+
+}
+
+.ov-dash-mokugyo-hit-btn:active {
+  transform: scale(.97);
+
+}
+
+.ov-dash-mokugyo-icon {
+  width: 82px;
+  height: 82px;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+  opacity: .92;
+  transform-origin: center;
+
+}
+
+.ov-dash-mokugyo-icon--hit {
+  animation: ov-mokugyo-hit .22s cubic-bezier(.25, 1, .5, 1);
+
+}
+
+@keyframes ov-mokugyo-hit {
+  0% {
+    transform: scale(1);
+
+  }
+
+  45% {
+    transform: scale(1.16);
+
+  }
+
+  100% {
+    transform: scale(1);
+
+  }
+
+}
+
+/** 歌曲控件 */
+.ov-dash-song-content {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 4px;
+  align-items: stretch;
+  justify-content: center;
+  padding: 4px 6px;
+  overflow: hidden;
+  border-radius: 10px;
+
+}
+
+.ov-dash-song-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 0;
+  width: 80%;
+  height: 80%;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  opacity: .2;
+  mask-image: radial-gradient(ellipse at center, rgb(0 0 0 / 90%) 20%, transparent 70%);
+  transform: translate(-50%, -50%);
+  filter: blur(10px);
+
+}
+
+.ov-dash-song-body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 5px;
+  align-items: center;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0 auto;
+
+}
+
+.ov-dash-song-body,
+.ov-dash-song-controls {
+  transform: translateY(5px);
+
+}
+
+.ov-dash-song-cover {
+  flex-shrink: 0;
+  width: 46px;
+  height: 46px;
+  background: rgb(var(--color-text-rgb), .08);
+  background-position: center;
+  background-size: cover;
+  border: 1.5px solid rgb(0 0 0 / 50%);
+  border-radius: 6px;
+  box-shadow: -5px 4px 12px rgb(0 0 0 / 40%),
+    0 0 12px var(--song-glow, rgb(255 255 255 / 10%)),
+    0 0 24px var(--song-glow, rgb(255 255 255 / 8%));
+  transition: transform .3s ease, box-shadow .3s ease;
+  transform: perspective(200px) rotateY(14deg) rotateX(3deg);
+
+}
+
+.ov-dash-song-cover:hover {
+  transform: perspective(200px) rotateY(4deg) rotateX(1deg);
+
+}
+
+.ov-dash-song-info {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 1px;
+  align-items: flex-end;
+  width: max-content;
+  min-width: 0;
+  max-width: 160px;
+  padding: 0 6px;
+  text-align: right;
+
+}
+
+.ov-dash-song-title {
+  width: 100%;
+  max-width: 100%;
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .9);
+
+}
+
+.ov-dash-song-artist {
+  width: 100%;
+  max-width: 100%;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .55);
+
+}
+
+.ov-dash-song-album {
+  width: 100%;
+  max-width: 100%;
+  margin-top: 1px;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-dash-song-lyrics {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex: 0 1 auto;
+  flex-direction: column;
+  gap: 1px;
+  justify-content: center;
+  width: max-content;
+  min-width: 0;
+  max-width: 200px;
+  min-height: 46px;
+  padding: 3px 6px;
+  overflow: hidden;
+  text-align: right;
+  border-radius: 6px;
+
+}
+
+.scroll-text {
+  overflow: hidden;
+  text-overflow: clip;
+  white-space: nowrap;
+
+}
+
+.scroll-text-content {
+  display: inline-block;
+  min-width: max-content;
+  transform: translateX(0);
+
+}
+
+.scroll-text.is-overflowing {
+  text-align: left;
+
+}
+
+.scroll-text.is-overflowing .scroll-text-content {
+  animation: scroll-text-scroll var(--scroll-text-duration) ease-in-out 1s infinite alternate;
+
+}
+
+.scroll-text.is-progress-driven .scroll-text-content {
+  transition: transform .12s linear;
+  animation: none;
+  transform: translateX(calc(-1 * var(--scroll-text-offset)));
+
+}
+
+@keyframes scroll-text-scroll {
+  from {
+    transform: translateX(0);
+
+  }
+
+  to {
+    transform: translateX(calc(-1 * var(--scroll-text-distance)));
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-text.is-overflowing .scroll-text-content {
+    transition: none;
+    animation: none;
+    transform: translateX(0);
+
+  }
+
+}
+
+.ov-dash-song-lyric-current {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: rgb(var(--color-text-rgb), .88);
+
+}
+
+.ov-dash-song-lyric-current.karaoke .lyrics-syllable {
+  color: transparent;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--color-text-rgb), .95) 0%,
+    rgb(var(--color-text-rgb), .95) var(--syl-prog, 0%),
+    rgb(var(--color-text-rgb), .28) var(--syl-prog, 0%),
+    rgb(var(--color-text-rgb), .28) 100%
+  );
+  background-clip: text;
+
+}
+
+.ov-dash-song-lyric-next {
+  font-size: 9px;
+  line-height: 1.25;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-dash-song-lyric-status {
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.ov-dash-song-lyric-status.is-loading {
+  margin-left: 8px;
+  animation: ov-song-lyrics-loading 1.2s ease-in-out infinite;
+  transform-origin: right center;
+  will-change: transform, opacity;
+
+}
+
+@keyframes ov-song-lyrics-loading {
+  0%,
+  100% {
+    opacity: .55;
+    transform: translateY(1px) scale(.98);
+
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-1px) scale(1);
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ov-dash-song-lyric-status.is-loading {
+    opacity: 1;
+    animation: none;
+    transform: none;
+
+  }
+
+}
+
+.ov-dash-song-controls {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  margin-top: 10px;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+.ov-dash-song-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .08);
+  border: none;
+  border-radius: 50%;
+  transition: background .15s ease;
+
+}
+
+.ov-dash-song-btn:hover {
+  background: rgb(var(--color-text-rgb), .16);
+
+}
+
+.ov-dash-song-btn:disabled {
+  cursor: default;
+  opacity: .35;
+
+}
+
+.ov-dash-song-btn:disabled:hover {
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.ov-dash-song-btn-play {
+  width: 32px;
+  height: 32px;
+
+}
+
+.ov-dash-song-btn-icon {
+  width: 14px;
+  height: 14px;
+  opacity: .75;
+  transition: opacity .15s ease;
+
+}
+
+.ov-dash-song-btn:hover .ov-dash-song-btn-icon {
+  opacity: 1;
+
+}
+
+.ov-dash-song-btn-icon--sm {
+  width: 11px;
+  height: 11px;
+
+}
+
+.ov-dash-song-btn-icon--lg {
+  width: 16px;
+  height: 16px;
+
+}
+
+.ov-dash-song-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .18);
+
+}
+
+/** 倒数日控件 */
+.ov-dash-countdown-cards {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-countdown-cards.single {
+  justify-content: center;
+
+}
+
+.ov-dash-countdown-cards .ov-cd-card {
+  flex: 0 1 calc(50% - 3px);
+  width: calc(50% - 3px);
+  min-width: 0;
+  max-width: 100%;
+  height: 97px;
+  min-height: 96px;
+  margin: auto 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-countdown-cards.single .ov-cd-card {
+  flex-basis: 58%;
+  width: 58%;
+  max-width: 200px;
+
+}
+
+.ov-cd-card .cd-card-content {
+  gap: 3px;
+  padding: 6px 8px;
+
+}
+
+.ov-cd-card .cd-card-type-badge {
+  font-size: 9px;
+
+}
+
+.ov-cd-card .cd-card-name {
+  font-size: 12px;
+
+}
+
+.ov-cd-card .cd-card-date {
+  font-size: 9px;
+
+}
+
+.ov-cd-card .cd-card-days {
+  margin-top: 0;
+  font-size: clamp(13px, 14cqi, 22px);
+
+}
+
+.ov-cd-card .cd-day-caption {
+  font-size: 10px;
+
+}
+
+.ov-dash-countdown-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .75);
+
+}
+
+/** ========== 番茄钟控件 ========== */
+.ov-dash-pomodoro-widget {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.ov-dash-pomodoro-count {
+  display: inline-flex;
+  gap: 3px;
+  align-items: center;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .45);
+  white-space: nowrap;
+
+}
+
+.ov-dash-pomodoro-icon {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+
+}
+
+.ov-dash-pomodoro-count-reset {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  padding: 0;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  opacity: .4;
+  transition: opacity .15s;
+
+}
+
+.ov-dash-pomodoro-count-reset:hover {
+  opacity: 1;
+
+}
+
+.ov-dash-pomodoro-count-reset-icon {
+  width: 11px;
+  height: 11px;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+.ov-dash-pomodoro-body {
+  display: flex;
+  flex: 1;
+  flex-direction: row;
+  gap: 8px;
+  align-items: center;
+  min-height: 0;
+
+}
+
+/* 环形进度盘 */
+.ov-dash-pomodoro-ring-wrap {
+  position: relative;
+  flex-shrink: 0;
+  width: 80px;
+  height: 80px;
+
+}
+
+.ov-dash-pomodoro-ring {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+
+}
+
+.ov-dash-pomodoro-ring-bg {
+  fill: none;
+  stroke: rgb(var(--color-text-rgb), .06);
+  stroke-width: 4;
+
+}
+
+.ov-dash-pomodoro-ring-progress {
+  fill: none;
+  stroke-width: 4;
+  stroke-linecap: round;
+  transition: stroke-dashoffset .5s ease, stroke .4s ease;
+
+}
+
+.ov-dash-pomodoro-ring-inner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.ov-dash-pomodoro-time {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .92);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-pomodoro-phase {
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1;
+  opacity: .8;
+  transition: color .3s;
+
+}
+
+@keyframes ov-tl-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+/* 时间线 */
+.ov-dash-pomodoro-timeline {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+
+}
+
+.ov-dash-pomodoro-timeline::before {
+  position: absolute;
+  top: 12px;
+  bottom: 12px;
+  left: 4px;
+  z-index: 0;
+  width: 1px;
+  background: rgb(var(--color-text-rgb), .1);
+  content: "";
+
+}
+
+.ov-dash-pomodoro-tl-item {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 0;
+  animation: ov-tl-item-in .45s cubic-bezier(.16, 1, .3, 1) both;
+
+}
+.ov-dash-pomodoro-tl-item:nth-child(1) { animation-delay: 0ms; }
+.ov-dash-pomodoro-tl-item:nth-child(2) { animation-delay: 55ms; }
+.ov-dash-pomodoro-tl-item:nth-child(3) { animation-delay: 110ms; }
+
+.ov-dash-pomodoro-tl-item--empty {
+  visibility: hidden;
+
+}
+
+.ov-dash-pomodoro-tl-dot {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  width: 8px;
+  height: 8px;
+  background: rgb(var(--color-text-rgb), .12);
+  border-radius: 50%;
+
+}
+
+.ov-dash-pomodoro-tl-dot--current {
+  width: 11px;
+  height: 11px;
+  margin-left: -2px;
+
+}
+
+.ov-dash-pomodoro-tl-info {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+
+}
+
+.ov-dash-pomodoro-tl-name {
+  font-size: 10px;
+  line-height: 1.2;
+  color: rgb(var(--color-text-rgb), .28);
+  white-space: nowrap;
+
+}
+
+.ov-dash-pomodoro-tl-dur {
+  font-size: 9px;
+  line-height: 1.2;
+  color: rgb(var(--color-text-rgb), .16);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.ov-dash-pomodoro-tl-name--current {
+  font-size: 12px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .9);
+
+}
+
+.ov-dash-pomodoro-tl-dur--current {
+  font-size: 10px;
+  font-weight: 500;
+
+}
+
+/* 控制按钮（横排，body 内第三列） */
+.ov-dash-pomodoro-controls {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  gap: 5px;
+  align-items: center;
+  align-self: center;
+
+}
+
+.ov-dash-pomodoro-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .08);
+  border: none;
+  border-radius: 50%;
+  transition: background .15s;
+
+}
+
+.ov-dash-pomodoro-btn:hover {
+  background: rgb(var(--color-text-rgb), .16);
+
+}
+
+.ov-dash-pomodoro-btn-icon {
+  width: 13px;
+  height: 13px;
+  object-fit: contain;
+  filter: brightness(0) invert(calc(var(--icon-invert) * .7));
+  transition: filter .15s;
+
+}
+
+.ov-dash-pomodoro-btn:hover .ov-dash-pomodoro-btn-icon {
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+/** ========== URL 收藏控件 ========== */
+.ov-dash-url-favorites-count {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .4);
+
+}
+
+.ov-dash-url-favorites-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-text-rgb), .18) rgb(var(--color-text-rgb), .04);
+
+}
+
+.ov-dash-url-favorites-list::-webkit-scrollbar {
+  width: 7px;
+
+}
+
+.ov-dash-url-favorites-list::-webkit-scrollbar-track {
+  background: linear-gradient(180deg, rgb(var(--color-text-rgb), .05), rgb(var(--color-text-rgb), .02));
+  border-radius: 999px;
+
+}
+
+.ov-dash-url-favorites-list::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .14);
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 999px;
+  box-shadow: none;
+
+}
+
+.ov-dash-url-favorites-list::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-rgb), .22);
+
+}
+
+.ov-dash-url-favorites-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  padding: 3px 6px;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: background .15s;
+
+}
+
+.ov-dash-url-favorites-item:hover {
+  background: rgb(var(--color-text-rgb), .06);
+
+}
+
+.ov-dash-url-favorites-favicon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  object-fit: contain;
+
+}
+
+.ov-dash-url-favorites-favicon-placeholder {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 3px;
+
+}
+
+.ov-dash-url-favorites-name {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .82);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-url-favorites-note {
+  flex-shrink: 0;
+  max-width: 80px;
+  overflow: hidden;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-url-favorites-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-dash-url-favorites-more {
+  padding: 3px 0;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .45);
+  text-align: center;
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background .15s, color .15s;
+
+}
+
+.ov-dash-url-favorites-more:hover {
+  color: rgb(var(--color-text-rgb), .7);
+  background: rgb(var(--color-text-rgb), .06);
+
+}
+
+/** ========== 休息提醒小组件 ========== */
+
+.ov-dash-break-reminder-count {
+  margin-left: auto;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .45);
+
+}
+
+.ov-dash-break-reminder-empty {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.ov-dash-break-reminder-list {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 0;
+  padding-right: 4px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-text-rgb), .18) rgb(var(--color-text-rgb), .04);
+
+}
+
+.ov-dash-break-reminder-list::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.ov-dash-break-reminder-list::-webkit-scrollbar-track {
+  background: rgb(var(--color-text-rgb), .04);
+  border-radius: 2px;
+
+}
+
+.ov-dash-break-reminder-list::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .12);
+  border-radius: 2px;
+
+}
+
+.ov-dash-break-reminder-list::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-rgb), .22);
+
+}
+
+.ov-dash-break-reminder-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 4px 6px;
+  background: rgb(var(--color-text-rgb), .04);
+  border-radius: 5px;
+  transition: background .15s;
+
+}
+
+.ov-dash-break-reminder-item:hover {
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.ov-dash-break-reminder-icon {
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  opacity: .7;
+
+}
+
+[data-theme="light"] .ov-dash-break-reminder-icon {
+  filter: brightness(0) invert(0);
+  opacity: .6;
+
+}
+
+.ov-dash-break-reminder-name {
+  flex-shrink: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .8);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.ov-dash-break-reminder-bar {
+  flex: 1;
+  min-width: 30px;
+  height: 3px;
+  overflow: hidden;
+  background: rgb(var(--color-text-rgb), .08);
+  border-radius: 2px;
+
+}
+
+.ov-dash-break-reminder-bar-fill {
+  height: 100%;
+  background: #34c759;
+  border-radius: 2px;
+  transition: width 1s linear;
+
+}
+
+.ov-dash-break-reminder-remain {
+  flex-shrink: 0;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .5);
+  white-space: nowrap;
+
+}

@@ -1,0 +1,1217 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ */
+
+/**
+ * @file settings-memo.css
+ * @description 备忘录 Tab 样式
+ */
+
+/* ── 容器：左右分栏 ── */
+.memo-tab-container {
+  display: flex;
+  gap: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  color: rgb(var(--color-text-rgb), .88);
+
+}
+
+/* ── 左侧列表 ── */
+.memo-tab-sidebar {
+  display: flex;
+  flex-direction: column;
+  width: 240px;
+  min-width: 200px;
+  border-right: 1px solid rgb(var(--color-text-rgb), .08);
+  overflow: hidden;
+
+}
+
+.memo-tab-sidebar-header {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 10px 10px 8px;
+  border-bottom: 1px solid rgb(var(--color-text-rgb), .06);
+
+}
+
+.memo-tab-bookmark-filter,
+.memo-tab-bulk-select-toggle {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: none;
+  border-radius: 6px;
+  opacity: .55;
+  transition: background .2s;
+
+}
+
+.memo-tab-bookmark-filter:hover,
+.memo-tab-bulk-select-toggle:hover {
+  background: rgb(var(--color-text-rgb), .12);
+  opacity: .8;
+
+}
+
+.memo-tab-bookmark-filter--active,
+.memo-tab-bulk-select-toggle--active {
+  background: rgb(var(--color-text-rgb), .1);
+  opacity: 1;
+
+}
+
+.memo-tab-bulk-select-toggle {
+  font-size: 13px;
+  font-weight: 700;
+  color: rgb(var(--color-text-rgb), .72);
+
+}
+
+.memo-tab-checked-icon-img {
+  filter: brightness(0) invert(1);
+  opacity: .78;
+
+}
+
+.memo-tab-bulk-select-toggle:hover .memo-tab-checked-icon-img,
+.memo-tab-item-check--checked .memo-tab-checked-icon-img {
+  opacity: 1;
+
+}
+
+.memo-tab-bookmark-filter--tag-row {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+
+}
+
+.memo-tab-search {
+  flex: 1;
+  padding: 5px 10px;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .85);
+  background: rgb(var(--color-text-rgb), .06);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color .2s;
+
+}
+
+.memo-tab-search::placeholder {
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+.memo-tab-search:focus {
+  border-color: rgb(var(--color-text-rgb), .25);
+
+}
+
+.memo-tab-tag-filter-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 8px 10px;
+  border-bottom: 1px solid rgb(var(--color-text-rgb), .06);
+
+}
+
+.memo-tab-tag-filter {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+
+}
+
+.memo-tab-tag-filter--scrollable {
+  padding-bottom: 5px;
+
+}
+
+.memo-tab-tag-filter::-webkit-scrollbar {
+  height: 3px;
+
+}
+
+.memo-tab-tag-filter::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .12);
+  border-radius: 2px;
+
+}
+
+.memo-tab-tag-chip {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+  padding: 5px 9px;
+  font-size: 11px;
+  line-height: 1;
+  color: rgb(var(--color-text-rgb), .55);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .04);
+  border: 1px solid rgb(var(--color-text-rgb), .08);
+  border-radius: 999px;
+  transition: background .2s, border-color .2s, color .2s;
+
+}
+
+.memo-tab-tag-chip:hover {
+  color: rgb(var(--color-text-rgb), .78);
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.memo-tab-tag-chip--active {
+  color: rgb(var(--color-text-rgb), .9);
+  background: rgb(100 181 246 / 14%);
+  border-color: rgb(100 181 246 / 48%);
+
+}
+
+.memo-tab-tag-count {
+  opacity: .62;
+
+}
+
+.memo-tab-bulk-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  max-height: 0;
+  padding: 0 10px;
+  overflow: hidden;
+  background: rgb(100 181 246 / 8%);
+  opacity: 0;
+  transition: max-height .24s ease, padding .24s ease, opacity .2s ease, transform .24s ease, border-color .2s ease;
+  transform: translateY(-6px);
+  border-bottom: 1px solid rgb(var(--color-text-rgb), 0);
+
+}
+
+.memo-tab-bulk-actions--open {
+  max-height: 72px;
+  padding: 7px 10px;
+  border-bottom-color: rgb(var(--color-text-rgb), .06);
+  opacity: 1;
+  transform: translateY(0);
+
+}
+
+.memo-tab-bulk-selected-count {
+  flex: 1 1 100%;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .68);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.memo-tab-bulk-delete,
+.memo-tab-bulk-cancel {
+  height: 24px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .72);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 6px;
+  transition: background .2s, border-color .2s, color .2s, opacity .2s;
+
+}
+
+.memo-tab-bulk-delete {
+  color: rgb(255 138 128 / 95%);
+  background: rgb(255 82 82 / 10%);
+  border-color: rgb(255 82 82 / 24%);
+
+}
+
+.memo-tab-bulk-delete:disabled {
+  cursor: not-allowed;
+  opacity: .42;
+
+}
+
+.memo-tab-bulk-delete:not(:disabled):hover {
+  background: rgb(255 82 82 / 16%);
+  border-color: rgb(255 82 82 / 34%);
+
+}
+
+.memo-tab-bulk-cancel:hover {
+  color: rgb(var(--color-text-rgb), .9);
+  background: rgb(var(--color-text-rgb), .1);
+
+}
+
+.memo-tab-add-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: rgb(var(--color-text-rgb), .7);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .08);
+  border: none;
+  border-radius: 6px;
+  transition: background .2s, color .2s;
+
+}
+
+.memo-tab-add-btn:hover {
+  color: rgb(var(--color-text-rgb), .95);
+  background: rgb(var(--color-text-rgb), .14);
+
+}
+
+/* ── 列表 ── */
+.memo-tab-list {
+  flex: 1;
+  padding: 4px 0;
+  overflow: hidden auto;
+
+}
+
+.memo-tab-list::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.memo-tab-list::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .12);
+  border-radius: 2px;
+
+}
+
+.memo-tab-loading,
+.memo-tab-empty {
+  padding: 24px 16px;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .35);
+  text-align: center;
+
+}
+
+/* ── 列表项 ── */
+.memo-tab-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  padding: 8px 12px;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  transition: background .15s, padding-left .22s ease;
+  border-left: 2px solid transparent;
+
+}
+
+.memo-tab-item--selectable {
+  padding-left: 34px;
+
+}
+
+.memo-tab-item-check {
+  position: absolute;
+  top: 10px;
+  left: 12px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  font-size: 10px;
+  line-height: 1;
+  color: rgb(var(--color-text-rgb), .92);
+  pointer-events: none;
+  background: rgb(var(--color-text-rgb), .04);
+  border: 1px solid rgb(var(--color-text-rgb), .18);
+  border-radius: 4px;
+  opacity: 0;
+  transition: opacity .18s ease, transform .22s ease, background .18s ease, border-color .18s ease;
+  transform: scale(.72) translateX(-4px);
+
+}
+
+.memo-tab-item--selectable .memo-tab-item-check {
+  opacity: 1;
+  transform: scale(1) translateX(0);
+
+}
+
+.memo-tab-item-check--checked {
+  background: rgb(100 181 246 / 22%);
+  border-color: rgb(100 181 246 / 62%);
+
+}
+
+.memo-tab-item--selected {
+  background: rgb(100 181 246 / 11%);
+  border-left-color: rgb(100 181 246 / 82%);
+
+}
+
+.memo-tab-item:hover {
+  background: rgb(var(--color-text-rgb), .05);
+
+}
+
+.memo-tab-item--active {
+  background: rgb(var(--color-text-rgb), .08);
+  border-left-color: rgb(100 181 246 / 70%);
+
+}
+
+.memo-tab-item--pinned .memo-tab-item-title {
+  color: rgb(255 213 79 / 95%);
+
+}
+
+.memo-tab-item-title {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .85);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.memo-tab-pin-icon {
+  flex-shrink: 0;
+  font-size: 11px;
+  opacity: .7;
+  filter: brightness(0) invert(1);
+
+}
+
+.memo-tab-item-summary {
+  overflow: hidden;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .4);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.memo-tab-item-tags {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.memo-tab-item-tag {
+  flex-shrink: 0;
+  max-width: 72px;
+  padding: 3px 6px;
+  overflow: hidden;
+  font-size: 10px;
+  line-height: 1;
+  color: rgb(100 181 246 / 82%);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  background: rgb(100 181 246 / 10%);
+  border-radius: 999px;
+
+}
+
+.memo-tab-item-time {
+  margin-top: 1px;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .25);
+
+}
+
+/* ── 右侧编辑区 ── */
+.memo-tab-editor {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+
+}
+
+.memo-tab-editor-toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 14px 8px;
+  border-bottom: 1px solid rgb(var(--color-text-rgb), .06);
+
+}
+
+.memo-tab-editor-title {
+  flex: 1;
+  font-size: 16px;
+  font-weight: 600;
+  color: rgb(var(--color-text-rgb), .9);
+  background: transparent;
+  border: none;
+  outline: none;
+
+}
+
+.memo-tab-editor-title::placeholder {
+  color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.memo-tab-editor-actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+
+}
+
+.memo-tab-bookmark-icon {
+  flex-shrink: 0;
+  opacity: .85;
+
+}
+
+.memo-tab-editor-bookmark,
+.memo-tab-editor-pin,
+.memo-tab-editor-delete,
+.memo-tab-editor-tag-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  color: rgb(var(--color-text-rgb), .5);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: none;
+  border-radius: 5px;
+  transition: background .2s, color .2s;
+
+}
+
+.memo-tab-editor-bookmark:hover,
+.memo-tab-editor-pin:hover,
+.memo-tab-editor-delete:hover,
+.memo-tab-editor-tag-toggle:hover {
+  color: rgb(var(--color-text-rgb), .85);
+  background: rgb(var(--color-text-rgb), .12);
+
+}
+
+.memo-tab-editor-pin img,
+.memo-tab-editor-delete img {
+  filter: brightness(0) invert(1);
+  opacity: .72;
+
+}
+
+.memo-tab-editor-bookmark img {
+  opacity: .72;
+
+}
+
+.memo-tab-editor-bookmark:hover img,
+.memo-tab-editor-pin:hover img,
+.memo-tab-editor-delete:hover img {
+  opacity: 1;
+
+}
+
+.memo-tab-editor-bookmark--active {
+  opacity: 1;
+
+}
+
+.memo-tab-editor-pin--active {
+  color: rgb(255 213 79 / 95%);
+
+}
+
+.memo-tab-editor-tag-toggle {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+
+}
+
+.memo-tab-editor-tag-toggle--active {
+  color: rgb(100 181 246 / 95%);
+  background: rgb(100 181 246 / 15%);
+
+}
+
+.memo-tab-editor-delete:hover {
+  color: rgb(255 82 82 / 90%);
+
+}
+
+.memo-tab-editor-tag-panel {
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transition: max-height .24s ease, opacity .2s ease, transform .24s ease, border-color .2s ease;
+  transform: translateY(-6px);
+  border-bottom: 1px solid rgb(var(--color-text-rgb), 0);
+
+}
+
+.memo-tab-editor-tag-panel--open {
+  max-height: 72px;
+  opacity: 1;
+  transform: translateY(0);
+  border-bottom-color: rgb(var(--color-text-rgb), .05);
+
+}
+
+.memo-tab-editor-tag-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 14px;
+
+}
+
+.memo-tab-editor-tags {
+  display: flex;
+  flex: 1;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+  overflow: auto hidden;
+
+}
+
+.memo-tab-editor-tags::-webkit-scrollbar {
+  height: 3px;
+
+}
+
+.memo-tab-editor-tags::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .12);
+  border-radius: 2px;
+
+}
+
+.memo-tab-editor-tag-empty {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.memo-tab-editor-tag {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 5px;
+  align-items: center;
+  padding: 5px 8px;
+  font-size: 11px;
+  line-height: 1;
+  color: rgb(100 181 246 / 86%);
+  cursor: pointer;
+  background: rgb(100 181 246 / 10%);
+  border: 1px solid rgb(100 181 246 / 22%);
+  border-radius: 999px;
+
+}
+
+.memo-tab-editor-tag:hover {
+  color: rgb(255 138 128 / 95%);
+  background: rgb(255 82 82 / 12%);
+  border-color: rgb(255 82 82 / 30%);
+
+}
+
+.memo-tab-editor-tag-remove {
+  opacity: .7;
+
+}
+
+.memo-tab-tag-input-group {
+  display: flex;
+  flex-shrink: 0;
+  gap: 4px;
+  align-items: center;
+
+}
+
+.memo-tab-tag-input {
+  width: 96px;
+  padding: 5px 8px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .82);
+  background: rgb(var(--color-text-rgb), .05);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 6px;
+  outline: none;
+
+}
+
+.memo-tab-tag-input:focus {
+  border-color: rgb(100 181 246 / 42%);
+
+}
+
+.memo-tab-tag-input::placeholder {
+  color: rgb(var(--color-text-rgb), .32);
+
+}
+
+.memo-tab-tag-add-btn {
+  height: 26px;
+  padding: 0 8px;
+  font-size: 11px;
+  color: rgb(100 181 246 / 90%);
+  cursor: pointer;
+  background: rgb(100 181 246 / 10%);
+  border: 1px solid rgb(100 181 246 / 24%);
+  border-radius: 6px;
+
+}
+
+.memo-tab-markdown-toolbar {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  margin-right: 4px;
+
+}
+
+.memo-tab-markdown-mode {
+  height: 26px;
+  padding: 0 9px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .55);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .04);
+  border: 1px solid rgb(var(--color-text-rgb), .09);
+  border-radius: 999px;
+  transition: background .2s, border-color .2s, color .2s;
+
+}
+
+.memo-tab-markdown-mode:hover {
+  color: rgb(var(--color-text-rgb), .78);
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.memo-tab-markdown-mode--active {
+  color: rgb(var(--color-text-rgb), .92);
+  background: rgb(100 181 246 / 15%);
+  border-color: rgb(100 181 246 / 55%);
+
+}
+
+.memo-tab-markdown-workspace {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+
+}
+
+.memo-tab-markdown-workspace--edit,
+.memo-tab-markdown-workspace--preview {
+  grid-template-columns: minmax(0, 1fr);
+
+}
+
+.memo-tab-markdown-workspace--split {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+}
+
+.memo-tab-markdown-editor-pane,
+.memo-tab-markdown-preview-pane {
+  min-width: 0;
+  min-height: 0;
+
+}
+
+.memo-tab-markdown-editor-pane {
+  position: relative;
+  overflow: hidden;
+
+}
+
+.memo-tab-markdown-editor-mirror,
+.memo-tab-editor-content {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: 100%;
+  padding: 12px 14px;
+  margin: 0;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, "Microsoft YaHei UI", monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  white-space: pre-wrap;
+  border: none;
+  font-variant-ligatures: none;
+  tab-size: 2;
+  overflow-wrap: break-word;
+
+}
+
+.memo-tab-markdown-editor-mirror {
+  position: absolute;
+  inset: 0;
+  overflow: visible;
+  color: rgb(var(--color-text-rgb), .78);
+  pointer-events: none;
+
+}
+
+.memo-tab-markdown-token--heading {
+  color: rgb(100 181 246 / 98%);
+
+}
+
+.memo-tab-markdown-token--strong {
+  color: rgb(255 213 79 / 96%);
+
+}
+
+.memo-tab-markdown-token--emphasis {
+  color: rgb(186 104 200 / 96%);
+
+}
+
+.memo-tab-markdown-token--inline-code,
+.memo-tab-markdown-token--code-block {
+  color: rgb(129 212 250 / 96%);
+  background: rgb(var(--color-text-rgb), .08);
+  border-radius: 4px;
+
+}
+
+.memo-tab-markdown-token--link {
+  color: rgb(79 195 247 / 98%);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+
+}
+
+.memo-tab-markdown-token--quote {
+  color: rgb(129 199 132 / 96%);
+
+}
+
+.memo-tab-markdown-token--list {
+  color: rgb(255 171 64 / 96%);
+
+}
+
+.memo-tab-markdown-workspace--split .memo-tab-markdown-editor-pane {
+  border-right: 1px solid rgb(var(--color-text-rgb), .06);
+
+}
+
+/* ── 编辑器内容区 ── */
+.memo-tab-editor-content {
+  position: absolute;
+  inset: 0;
+  flex: 1;
+  overflow: auto;
+  color: transparent;
+  background: transparent;
+  outline: none;
+  resize: none;
+  caret-color: rgb(var(--color-text-rgb), .9);
+
+}
+
+.memo-tab-editor-content::selection {
+  color: transparent;
+  background: rgb(100 181 246 / 32%);
+
+}
+
+.memo-tab-editor-content::placeholder {
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+.memo-tab-editor-content::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.memo-tab-editor-content::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 2px;
+
+}
+
+.memo-tab-markdown-preview-pane {
+  padding: 12px 16px 18px;
+  overflow-y: auto;
+  font-size: 13px;
+  line-height: 1.75;
+  color: rgb(var(--color-text-rgb), .84);
+
+}
+
+.memo-tab-markdown-preview-pane > :first-child {
+  margin-top: 0;
+
+}
+
+.memo-tab-markdown-preview-pane > :last-child {
+  margin-bottom: 0;
+
+}
+
+.memo-tab-markdown-preview-pane h1,
+.memo-tab-markdown-preview-pane h2,
+.memo-tab-markdown-preview-pane h3,
+.memo-tab-markdown-preview-pane h4,
+.memo-tab-markdown-preview-pane h5,
+.memo-tab-markdown-preview-pane h6 {
+  margin: 14px 0 8px;
+  line-height: 1.35;
+  color: rgb(var(--color-text-rgb), .94);
+
+}
+
+.memo-tab-markdown-preview-pane h1 {
+  font-size: 22px;
+
+}
+
+.memo-tab-markdown-preview-pane h2 {
+  font-size: 19px;
+
+}
+
+.memo-tab-markdown-preview-pane h3 {
+  font-size: 16px;
+
+}
+
+.memo-tab-markdown-preview-pane p,
+.memo-tab-markdown-preview-pane ul,
+.memo-tab-markdown-preview-pane ol,
+.memo-tab-markdown-preview-pane blockquote,
+.memo-tab-markdown-preview-pane table,
+.memo-tab-markdown-preview-pane pre {
+  margin: 0 0 10px;
+
+}
+
+.memo-tab-markdown-preview-pane ul,
+.memo-tab-markdown-preview-pane ol {
+  padding-left: 20px;
+
+}
+
+.memo-tab-markdown-preview-pane blockquote {
+  padding: 6px 10px;
+  color: rgb(var(--color-text-rgb), .68);
+  background: rgb(100 181 246 / 8%);
+  border-radius: 0 8px 8px 0;
+  border-left: 3px solid rgb(100 181 246 / 65%);
+
+}
+
+.memo-tab-markdown-preview-pane code {
+  padding: 1px 5px;
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 12px;
+  color: rgb(129 212 250 / 95%);
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 4px;
+
+}
+
+.memo-tab-markdown-preview-pane pre {
+  padding: 10px 12px;
+  overflow-x: auto;
+  background: rgb(var(--color-text-rgb), .06);
+  border: 1px solid rgb(var(--color-text-rgb), .08);
+  border-radius: 10px;
+
+}
+
+.memo-tab-markdown-preview-pane pre code {
+  display: block;
+  padding: 0;
+  color: rgb(var(--color-text-rgb), .82);
+  white-space: pre;
+  background: transparent;
+
+}
+
+.memo-tab-markdown-preview-pane table {
+  width: 100%;
+  border-collapse: collapse;
+  overflow: hidden;
+
+}
+
+.memo-tab-markdown-preview-pane th,
+.memo-tab-markdown-preview-pane td {
+  padding: 6px 8px;
+  text-align: left;
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+
+}
+
+.memo-tab-markdown-preview-pane th {
+  color: rgb(var(--color-text-rgb), .92);
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.memo-tab-markdown-preview-pane a {
+  color: rgb(100 181 246 / 95%);
+  text-decoration: none;
+
+}
+
+.memo-tab-markdown-preview-pane a:hover {
+  text-decoration: underline;
+
+}
+
+.memo-tab-markdown-preview-pane hr {
+  margin: 14px 0;
+  border: none;
+  border-top: 1px solid rgb(var(--color-text-rgb), .1);
+
+}
+
+.memo-tab-markdown-preview-pane::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.memo-tab-markdown-preview-pane::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 2px;
+
+}
+
+/* ── 底部时间信息 ── */
+.memo-tab-editor-footer {
+  display: flex;
+  justify-content: space-between;
+  padding: 6px 14px 8px;
+  font-size: 10px;
+  color: rgb(var(--color-text-rgb), .25);
+  border-top: 1px solid rgb(var(--color-text-rgb), .05);
+
+}
+
+/* ── 空状态 ── */
+.memo-tab-editor-empty {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: rgb(var(--color-text-rgb), .2);
+
+}
+
+.memo-tab-editor-empty-icon {
+  opacity: .4;
+
+}
+
+.memo-tab-editor-empty-icon img {
+  filter: brightness(0) invert(1);
+
+}
+
+.memo-tab-bookmark-filter img {
+  filter: brightness(0) invert(1);
+
+}
+
+.memo-tab-editor-empty-text {
+  font-size: 13px;
+
+}
+
+/* ══════ 浅色主题覆盖 ══════ */
+[data-theme="light"] .memo-tab-markdown-editor-mirror {
+  color: rgb(var(--color-text-rgb), .76);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--heading {
+  color: rgb(21 101 192 / 96%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--strong {
+  color: rgb(180 140 0 / 96%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--emphasis {
+  color: rgb(123 31 162 / 96%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--inline-code,
+[data-theme="light"] .memo-tab-markdown-token--code-block {
+  color: rgb(21 101 192 / 96%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--link {
+  color: rgb(2 119 189 / 98%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--quote {
+  color: rgb(46 125 50 / 96%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-token--list {
+  color: rgb(230 126 34 / 96%);
+
+}
+
+[data-theme="light"] .memo-tab-tag-chip--active {
+  background: rgb(30 136 229 / 10%);
+  border-color: rgb(30 136 229 / 42%);
+
+}
+
+[data-theme="light"] .memo-tab-item-tag {
+  color: rgb(21 101 192 / 90%);
+  background: rgb(30 136 229 / 10%);
+
+}
+
+[data-theme="light"] .memo-tab-editor-tag {
+  color: rgb(21 101 192 / 90%);
+  background: rgb(30 136 229 / 10%);
+  border-color: rgb(30 136 229 / 20%);
+
+}
+
+[data-theme="light"] .memo-tab-editor-tag:hover {
+  color: rgb(180 30 30 / 92%);
+  background: rgb(220 40 40 / 8%);
+  border-color: rgb(220 40 40 / 26%);
+
+}
+
+[data-theme="light"] .memo-tab-item--pinned .memo-tab-item-title {
+  color: rgb(180 140 0 / 95%);
+
+}
+
+[data-theme="light"] .memo-tab-editor-pin--active {
+  color: rgb(180 140 0 / 95%);
+
+}
+
+[data-theme="light"] .memo-tab-editor-delete:hover {
+  color: rgb(220 40 40 / 90%);
+
+}
+
+[data-theme="light"] .memo-tab-bulk-delete {
+  color: rgb(180 30 30 / 92%);
+  background: rgb(220 40 40 / 8%);
+  border-color: rgb(220 40 40 / 22%);
+
+}
+
+[data-theme="light"] .memo-tab-bulk-delete:not(:disabled):hover {
+  background: rgb(220 40 40 / 12%);
+  border-color: rgb(220 40 40 / 32%);
+
+}
+
+[data-theme="light"] .memo-tab-pin-icon {
+  filter: brightness(0) invert(0);
+
+}
+
+[data-theme="light"] .memo-tab-checked-icon-img {
+  filter: brightness(0) invert(0);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-mode--active {
+  background: rgb(30 136 229 / 10%);
+  border-color: rgb(30 136 229 / 42%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-preview-pane code {
+  color: rgb(21 101 192 / 95%);
+
+}
+
+[data-theme="light"] .memo-tab-markdown-preview-pane a {
+  color: rgb(21 101 192 / 95%);
+
+}
+
+[data-theme="light"] .memo-tab-editor-pin img,
+[data-theme="light"] .memo-tab-editor-delete img {
+  filter: brightness(0) invert(var(--icon-invert));
+  opacity: .7;
+
+}
+
+[data-theme="light"] .memo-tab-editor-pin:hover img,
+[data-theme="light"] .memo-tab-editor-delete:hover img {
+  opacity: 1;
+
+}
+
+[data-theme="light"] .memo-tab-editor-empty-icon {
+  opacity: .25;
+
+}
+
+[data-theme="light"] .memo-tab-editor-empty-icon img {
+  filter: brightness(0) invert(0);
+
+}
+
+[data-theme="light"] .memo-tab-bookmark-filter img {
+  filter: brightness(0) invert(0);
+
+}

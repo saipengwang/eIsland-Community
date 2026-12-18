@@ -1,0 +1,313 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file lyrics.css
+ * @description 歌词状态样式 — 左侧专辑封面 + 右侧实时歌词
+ */
+
+.lyrics-content {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 0 16px;
+  font-family: var(--island-lyrics-font);
+  animation: lyrics-enter .4s cubic-bezier(.22, 1, .36, 1) both;
+
+}
+
+.lyrics-left {
+  z-index: 1;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+
+}
+
+.lyrics-time {
+  z-index: 1;
+  flex-shrink: 0;
+  margin-left: 4px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: .02em;
+  color: rgb(var(--color-text-rgb), .4);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.lyrics-right {
+  z-index: 1;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+
+}
+
+.lyrics-lines-wrapper {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  align-items: flex-end;
+  min-width: 0;
+
+}
+
+.lyrics-translation-line {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 400;
+  color: rgb(var(--color-text-rgb), .45);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: lyric-fade-swap .35s cubic-bezier(.22, 1, .36, 1);
+
+}
+
+.lyrics-current-line {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .9);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  animation: lyric-fade-swap .35s cubic-bezier(.22, 1, .36, 1);
+
+}
+
+/* 逐字扫光 — 激活态容器: 未高亮的文字用暗色占位, 由内部 .lyrics-syllable 覆盖渲染 */
+.lyrics-current-line.lyrics-karaoke {
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+/* 逐字扫光 — 每个音节以 `--syl-prog` 控制渐变进度 */
+@property --syl-prog {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+
+}
+
+.lyrics-syllable {
+  display: inline;
+  color: transparent;
+  background: linear-gradient(
+    to right,
+    rgb(var(--color-text-rgb), .95) var(--syl-prog),
+    rgb(var(--color-text-rgb), .28) var(--syl-prog)
+  );
+  transition: --syl-prog .08s linear;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+/* 溢出文本横向滚动 — 复用 ScrollingText 组件 */
+.scroll-text {
+  width: 100%;
+  min-width: 0;
+  overflow: hidden;
+  text-align: right;
+  text-overflow: clip;
+  white-space: nowrap;
+
+}
+
+.scroll-text-content {
+  display: inline-block;
+  min-width: max-content;
+  transform: translateX(0);
+
+}
+
+.scroll-text.is-overflowing {
+  text-align: left;
+
+}
+
+.scroll-text.is-overflowing .scroll-text-content {
+  animation: scroll-text-scroll var(--scroll-text-duration) ease-in-out 1s infinite alternate;
+
+}
+
+.scroll-text.is-progress-driven .scroll-text-content {
+  transition: transform .12s linear;
+  animation: none;
+  transform: translateX(calc(-1 * var(--scroll-text-offset)));
+
+}
+
+/* 暂停后立即显示最终进度，避免扫光与位置修正继续过渡；恢复时沿用跑马灯位置。 */
+.lyrics-content[data-playing="false"] .scroll-text-content {
+  transition: none;
+  animation-play-state: paused;
+
+}
+
+.lyrics-content[data-playing="false"] .lyrics-syllable {
+  transition: none;
+
+}
+
+@keyframes scroll-text-scroll {
+  from {
+    transform: translateX(0);
+
+  }
+
+  to {
+    transform: translateX(calc(-1 * var(--scroll-text-distance)));
+
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-text.is-overflowing .scroll-text-content {
+    transition: none;
+    animation: none;
+    transform: translateX(0);
+
+  }
+
+}
+
+.lyrics-loading {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+  align-items: center;
+
+}
+
+.lyrics-loading-dot {
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  background: rgb(var(--color-text-rgb), .6);
+  border-radius: 50%;
+  animation: lyrics-dot-bounce 1.2s ease-in-out infinite;
+
+}
+
+.lyrics-loading-dot:nth-child(1) { animation-delay: 0ms; }
+.lyrics-loading-dot:nth-child(2) { animation-delay: 160ms; }
+.lyrics-loading-dot:nth-child(3) { animation-delay: 320ms; }
+
+.lyrics-loading-label {
+  margin-left: 4px;
+  font-size: 10px;
+  letter-spacing: .02em;
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+@keyframes lyrics-dot-bounce {
+  0%, 80%, 100% {
+    opacity: .25;
+    transform: translateY(0);
+
+  }
+
+  40% {
+    opacity: .8;
+    transform: translateY(-5px);
+
+  }
+
+}
+
+.lyrics-intro-title-center {
+  position: absolute;
+  right: 0;
+  left: 0;
+  z-index: 0;
+  overflow: hidden;
+  font-size: 12px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .55);
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  pointer-events: none;
+
+}
+
+.lyrics-intro-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  opacity: .5;
+  animation: lyric-intro-float 2s ease-in-out infinite;
+  filter: brightness(0) invert(var(--icon-invert)) drop-shadow(0 0 1px rgb(0 0 0 / 30%));
+
+}
+
+.lyrics-empty {
+  font-size: 14px;
+  color: rgb(var(--color-text-rgb), .35);
+
+}
+
+@keyframes lyrics-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes lyric-fade-swap {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}
+
+@keyframes lyric-intro-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1.5px); }
+
+}

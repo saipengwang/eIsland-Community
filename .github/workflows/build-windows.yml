@@ -1,0 +1,84 @@
+# eIsland Windows 云端打包工作流：
+# - 推送 v* 标签：构建 NSIS 安装包并自动发布到 GitHub Release，所有人可下载；
+# - 手动触发：仅构建并上传构建产物（Artifact），便于验证。
+# 原作者复杂的 paired release（签名发布到 R2 等）已被精简，仅保留本地可复现的构建产物。
+
+name: Build eIsland (Windows)
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.22.1'
+          cache: npm
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: src-tauri -> target
+
+      # bundle.resources 引用 ffmpeg/ffprobe，仓库不含该二进制，
+      # 从 ffmpeg-static 固定来源下载（版本与 ffprobe-provenance.json 一致）。
+      - name: Download ffmpeg/ffprobe
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force src-tauri/resources/native/ffmpeg | Out-Null
+          Add-Type -AssemblyName System.IO.Compression
+          $base = 'https://github.com/eugeneware/ffmpeg-static/releases/download/b6.1.1'
+          foreach ($name in @('ffmpeg-win32-x64.gz', 'ffprobe-win32-x64.gz')) {
+            Invoke-WebRequest "$base/$name" -OutFile "$env:TEMP\$name"
+            $ms = New-Object System.IO.MemoryStream
+            $gz = [System.IO.Compression.GzipStream]::new([System.IO.File]::OpenRead("$env:TEMP\$name"), [System.IO.Compression.CompressionMode]::Decompress)
+            $gz.CopyTo($ms)
+            $gz.Dispose()
+            $out = "src-tauri/resources/native/ffmpeg/$($name -replace '-win32-x64\.gz$', '.exe')"
+            [System.IO.File]::WriteAllBytes($out, $ms.ToArray())
+          }
+          Get-ChildItem src-tauri/resources/native/ffmpeg | Select-Object Name, Length
+
+      # 原作者 CI 同款参数：跳过生命周期脚本，二进制依赖以 optional 形式分发。
+      - name: Install dependencies
+        run: npm ci --ignore-scripts
+
+      # createUpdaterArtifacts 需要 updater 公钥与签名私钥；CI 构建的安装包供手动
+      # 安装，无需更新器产物，覆盖配置关闭以跳过签名环节。
+      - name: Write build config override
+        shell: pwsh
+        run: |
+          $override = '{"bundle":{"createUpdaterArtifacts":false}}'
+          [System.IO.File]::WriteAllText("$env:GITHUB_WORKSPACE\override.json", $override, (New-Object System.Text.UTF8Encoding($false)))
+
+      - name: Build NSIS installer
+        run: npx tauri build --config override.json
+
+      - name: Upload installer artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: eisland-windows-x64
+          path: |
+            src-tauri/target/release/bundle/nsis/*-setup.exe
+            src-tauri/target/release/eisland.exe
+          if-no-files-found: error
+
+      # 标签触发时自动创建 Release 并附上安装包，供所有人下载
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: src-tauri/target/release/bundle/nsis/*-setup.exe
+          generate_release_notes: true

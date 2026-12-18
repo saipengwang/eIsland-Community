@@ -1,0 +1,141 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file guide/github.css
+ * @description 引导配置窗口 — 开源信息步骤样式
+ * @author 鸡哥
+ */
+
+.guide-github-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  max-width: 600px;
+  margin-top: 50px;
+
+}
+
+.guide-github-notice {
+  padding: 0 10px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: rgb(255 255 255 / 40%);
+  text-align: center;
+
+}
+
+/* ===== Links ===== */
+
+.guide-github-links {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+
+}
+
+.guide-github-link-btn {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 20px;
+  font-size: 14px;
+  color: rgb(255 255 255 / 55%);
+  white-space: nowrap;
+  cursor: pointer;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 8px;
+  transition: border-color .2s, background .2s, color .2s;
+
+}
+
+.guide-github-link-btn:hover {
+  color: rgb(255 255 255 / 80%);
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 20%);
+
+}
+
+.guide-github-link-icon {
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+
+}
+
+/* 许可证按钮 */
+.guide-github-license-btn {
+  background: rgb(255 255 255 / 4%);
+  border-color: rgb(255 255 255 / 15%);
+
+}
+
+.guide-github-license-btn:hover {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 30%);
+
+}
+
+/* 开源依赖区域 */
+.guide-github-deps {
+  width: 100%;
+  margin-top: 0;
+
+}
+
+.guide-github-deps-title {
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 60%);
+  text-align: center;
+
+}
+
+.guide-github-deps-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+
+}
+
+.guide-github-dep {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 5px;
+  font-size: 10px;
+  color: rgb(255 255 255 / 70%);
+  text-decoration: none;
+  background: rgb(255 255 255 / 6%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 3px;
+  transition: all .2s ease;
+
+}
+
+a.guide-github-dep:hover {
+  color: rgb(255 255 255 / 90%);
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 20%);
+
+}

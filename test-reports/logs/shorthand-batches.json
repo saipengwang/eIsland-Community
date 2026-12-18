@@ -1,0 +1,886 @@
+{
+  "total": 375,
+  "batches": [
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/hooks/useChatSend.ts",
+        "total": 35,
+        "lines": [
+          373,
+          386,
+          482,
+          546,
+          559,
+          626,
+          642,
+          702,
+          715,
+          716,
+          780,
+          813,
+          814,
+          816,
+          817,
+          818,
+          827,
+          828,
+          830,
+          831,
+          832,
+          833,
+          987,
+          1027,
+          1163,
+          1280,
+          1319
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/hooks/useUrlFavorites.ts",
+        "total": 27,
+        "lines": [
+          213,
+          214,
+          215,
+          216,
+          217,
+          220,
+          221,
+          222,
+          223,
+          224,
+          225,
+          226,
+          227,
+          228,
+          229,
+          231,
+          232,
+          233,
+          234,
+          235,
+          236,
+          237,
+          238,
+          239,
+          240,
+          242,
+          243
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/hooks/useCalculator.ts",
+        "total": 23,
+        "lines": [
+          64,
+          149,
+          190,
+          192,
+          195,
+          196,
+          199,
+          202,
+          203,
+          204,
+          205,
+          206,
+          207,
+          208,
+          209,
+          210,
+          211,
+          212,
+          213,
+          214,
+          215,
+          216,
+          217
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useDynamicIslandCoordinator.ts",
+        "total": 22,
+        "lines": [
+          185,
+          186,
+          187,
+          188,
+          189,
+          240,
+          241,
+          242,
+          243,
+          244,
+          245,
+          246,
+          247,
+          332,
+          333,
+          334,
+          335,
+          336,
+          337,
+          338,
+          339,
+          340
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/idle/hooks/useIdle.ts",
+        "total": 17,
+        "lines": [
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131
+        ]
+      },
+      {
+        "path": "src/renderer/api/weather/weatherApi.ts",
+        "total": 15,
+        "lines": [
+          411,
+          412,
+          413,
+          415,
+          429,
+          465,
+          466,
+          467,
+          522,
+          523,
+          569,
+          573,
+          585,
+          627,
+          673
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/utils/test/agentVoiceInputPcm.test.ts",
+        "total": 15,
+        "lines": [
+          46,
+          48,
+          59,
+          73,
+          97,
+          125,
+          169,
+          179,
+          198,
+          220,
+          235,
+          248,
+          264,
+          285,
+          321
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/hooks/useAgentRunner.ts",
+        "total": 15,
+        "lines": [
+          125,
+          126,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          144,
+          146,
+          166,
+          168
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/stock/hooks/useStockMarketData.ts",
+        "total": 14,
+        "lines": [
+          100,
+          111,
+          123,
+          135,
+          149,
+          218,
+          224,
+          246,
+          247,
+          248,
+          249,
+          250,
+          251,
+          252
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/notification/notificationContent.tsx",
+        "total": 9,
+        "lines": [
+          142,
+          143,
+          292,
+          314,
+          315,
+          326,
+          327,
+          339,
+          340
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/test/customDirectAgent.test.ts",
+        "total": 8,
+        "lines": [
+          255,
+          281,
+          306,
+          332,
+          354,
+          379,
+          446,
+          460
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/hooks/useCalendarScroll.ts",
+        "total": 7,
+        "lines": [
+          59,
+          105,
+          128
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/test/tencentRealtimeStt.test.ts",
+        "total": 6,
+        "lines": [
+          88,
+          89,
+          271,
+          286,
+          408,
+          422
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/hooks/useHover.ts",
+        "total": 6,
+        "lines": [
+          74,
+          75,
+          76,
+          77,
+          78,
+          79
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumItems.ts",
+        "total": 6,
+        "lines": [
+          246,
+          311,
+          312,
+          313,
+          314,
+          392
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/stock/utils/normalizers.ts",
+        "total": 6,
+        "lines": [
+          88,
+          89,
+          118,
+          119,
+          120,
+          121
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/aiSlice.ts",
+        "total": 6,
+        "lines": [
+          153,
+          303,
+          304,
+          493,
+          643,
+          658
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/mihtnelisAgentStream.ts",
+        "total": 5,
+        "lines": [
+          73,
+          76,
+          192,
+          278,
+          314
+        ]
+      },
+      {
+        "path": "scripts/generate-changelog.ts",
+        "total": 4,
+        "lines": [
+          118,
+          119,
+          120,
+          121
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/hooks/useCalendarHolidays.ts",
+        "total": 4,
+        "lines": [
+          61,
+          91,
+          92,
+          93
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperContributionSection.tsx",
+        "total": 4,
+        "lines": [
+          386,
+          393,
+          394,
+          395
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/hooks/useTodos.ts",
+        "total": 4,
+        "lines": [
+          156,
+          164,
+          170,
+          189
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/hooks/useWorldClockState.ts",
+        "total": 4,
+        "lines": [
+          51,
+          52,
+          53,
+          54
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/customDirectAgent.ts",
+        "total": 3,
+        "lines": [
+          62,
+          63,
+          186
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/ollamaLocalAgent.ts",
+        "total": 3,
+        "lines": [
+          82,
+          83,
+          248
+        ]
+      },
+      {
+        "path": "src/renderer/api/announcement/announcementApi.ts",
+        "total": 3,
+        "lines": [
+          96,
+          97,
+          98
+        ]
+      },
+      {
+        "path": "src/renderer/api/announcement/test/announcementApi.test.ts",
+        "total": 3,
+        "lines": [
+          82,
+          113,
+          143
+        ]
+      },
+      {
+        "path": "src/renderer/api/miniGame/miniGameScoreApi.ts",
+        "total": 3,
+        "lines": [
+          184,
+          185,
+          186
+        ]
+      },
+      {
+        "path": "src/renderer/api/questionnaire/questionnaireApi.ts",
+        "total": 3,
+        "lines": [
+          106,
+          162,
+          163
+        ]
+      },
+      {
+        "path": "src/renderer/api/user/userAccountApi.client.ts",
+        "total": 3,
+        "lines": [
+          159,
+          225
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/utils/smtcActions.ts",
+        "total": 3,
+        "lines": [
+          45,
+          46,
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandNotificationSubscriptions.ts",
+        "total": 3,
+        "lines": [
+          108,
+          149,
+          240
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/hooks/useAgentAuthDecision.ts",
+        "total": 3,
+        "lines": [
+          65,
+          67,
+          75
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/utils/album.ts",
+        "total": 3,
+        "lines": [
+          67,
+          68,
+          69
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumVirtualGrid.ts",
+        "total": 3,
+        "lines": [
+          60
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/hooks/useCalculatorHistory.ts",
+        "total": 3,
+        "lines": [
+          65
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/calculatorUtils.ts",
+        "total": 3,
+        "lines": [
+          206,
+          250,
+          263
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/hooks/useBulkSelect.ts",
+        "total": 3,
+        "lines": [
+          89,
+          90,
+          91
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/memo/hooks/useMemoTab.ts",
+        "total": 3,
+        "lines": [
+          181,
+          188,
+          198
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/albumSettingsPage.tsx",
+        "total": 3,
+        "lines": [
+          69,
+          70,
+          71
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandQuestionnaireBanner/hooks/useAnnouncementQuestionnaire.ts",
+        "total": 2,
+        "lines": [
+          72,
+          73
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandStartupAnnouncements.ts",
+        "total": 2,
+        "lines": [
+          198,
+          209
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/test/announcementContent.test.ts",
+        "total": 2,
+        "lines": [
+          90,
+          132
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/toolsTab/hooks/useToolsTab.ts",
+        "total": 2,
+        "lines": [
+          108
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/calculatorTab.tsx",
+        "total": 2,
+        "lines": [
+          251
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/matrixCalculator.tsx",
+        "total": 2,
+        "lines": [
+          67
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/formulaDocumentUtils.ts",
+        "total": 2,
+        "lines": [
+          104
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/graphSetUtils.ts",
+        "total": 2,
+        "lines": [
+          305,
+          306
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/utils/calendarTimelineUtils.ts",
+        "total": 2,
+        "lines": [
+          51,
+          110
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/components/test/cliDetailsPage.test.tsx",
+        "total": 2,
+        "lines": [
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/utils/board.ts",
+        "total": 2,
+        "lines": [
+          66
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/mail/utils/mailUtils.ts",
+        "total": 2,
+        "lines": [
+          158,
+          159
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/miniGame/hooks/useMiniGameNavigation.ts",
+        "total": 2,
+        "lines": [
+          86
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/toolbox/utils/toolboxNavigation.ts",
+        "total": 2,
+        "lines": [
+          162
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/utils/worldClockUtils.ts",
+        "total": 2,
+        "lines": [
+          111
+        ]
+      },
+      {
+        "path": "sdk/src/manifest.ts",
+        "total": 1,
+        "lines": [
+          157
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/test/mihtnelisAgentStream.test.ts",
+        "total": 1,
+        "lines": [
+          86
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/test/providers.test.ts",
+        "total": 1,
+        "lines": [
+          107
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/spotify.ts",
+        "total": 1,
+        "lines": [
+          199
+        ]
+      },
+      {
+        "path": "src/renderer/api/user/userAccountApi.profile.ts",
+        "total": 1,
+        "lines": [
+          114
+        ]
+      },
+      {
+        "path": "src/renderer/api/wallpaper/openWallpaperApi.ts",
+        "total": 1,
+        "lines": [
+          130
+        ]
+      },
+      {
+        "path": "src/renderer/api/weather/adcodeApi.ts",
+        "total": 1,
+        "lines": [
+          211
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandAgentInputBall/utils/webgpu.ts",
+        "total": 1,
+        "lines": [
+          95
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandTrayMenu/components/test/trayMenuComponents.test.tsx",
+        "total": 1,
+        "lines": [
+          260
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/test/useIslandShellPresentation.test.ts",
+        "total": 1,
+        "lines": [
+          60
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/test/useMailVerificationCodeWatcher.test.ts",
+        "total": 1,
+        "lines": [
+          81
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useStandaloneWindowShell.ts",
+        "total": 1,
+        "lines": [
+          80
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/utils/agentRunnerPreparation.ts",
+        "total": 1,
+        "lines": [
+          87
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/components/announcementBody.tsx",
+        "total": 1,
+        "lines": [
+          51
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/worldClockWidget.tsx",
+        "total": 1,
+        "lines": [
+          60
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/utils/chatUtils.ts",
+        "total": 1,
+        "lines": [
+          150
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/utils/test/chatUtils.test.ts",
+        "total": 1,
+        "lines": [
+          83
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/complexCalculator.tsx",
+        "total": 1,
+        "lines": [
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/test/coordinateGraph.test.tsx",
+        "total": 1,
+        "lines": [
+          81
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/historyUtils.ts",
+        "total": 1,
+        "lines": [
+          91
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/utils/calendarHolidayApi.ts",
+        "total": 1,
+        "lines": [
+          51
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/utils/calendarYearUtils.ts",
+        "total": 1,
+        "lines": [
+          49
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/countdown/hooks/useCountdownItems.ts",
+        "total": 1,
+        "lines": [
+          98
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/hooks/useGame2048Engine.ts",
+        "total": 1,
+        "lines": [
+          150
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/utils/test/storage.test.ts",
+        "total": 1,
+        "lines": [
+          276
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/about/aboutSettingsSection.tsx",
+        "total": 1,
+        "lines": [
+          363
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/network/networkSettingsSection.tsx",
+        "total": 1,
+        "lines": [
+          151
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsAppearance.ts",
+        "total": 1,
+        "lines": [
+          227
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/fileCompressionToolSection.tsx",
+        "total": 1,
+        "lines": [
+          169
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/utils/urlFavoritesUtils.ts",
+        "total": 1,
+        "lines": [
+          165
+        ]
+      },
+      {
+        "path": "src/tauri/api.ts",
+        "total": 1,
+        "lines": [
+          672
+        ]
+      },
+      {
+        "path": "web/eisland-web-docs/src/.vuepress/config.ts",
+        "total": 1,
+        "lines": [
+          46
+        ]
+      }
+    ]
+  ]
+}

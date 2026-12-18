@@ -1,0 +1,174 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/hover/pages/lyric/components/LyricsProgress.tsx");const useCallback = __vite__cjsImport0_react["useCallback"]; const useEffect = __vite__cjsImport0_react["useEffect"]; const useLayoutEffect = __vite__cjsImport0_react["useLayoutEffect"]; const useRef = __vite__cjsImport0_react["useRef"]; const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport7_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file LyricsProgress.tsx
+* @description 歌词 Tab 播放进度条：点击歌曲信息后替换歌曲信息，显示当前进度、总时长与当前歌词，拖动时只预览，松手或键盘调整完成后才跳转
+* @author 鸡哥
+*/
+import __vite__cjsImport0_react from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react.js?v=c860625b";
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { useShallow } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/zustand_react_shallow.js?v=c860625b";
+import useIslandStore from "/store/slices/index.ts";
+import { usePendingSeek } from "/components/hooks/usePendingSeek.ts";
+import { useCurrentLyric } from "/components/states/lyrics/hooks/useCurrentLyric.ts";
+import { formatProgressTime } from "/components/states/hover/pages/lyric/utils/lyricUtils.ts";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/hover/pages/lyric/components/LyricsProgress.tsx";
+import __vite__cjsImport7_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* 歌词 Tab 播放进度条
+* @description 播放源提供有效时长且点击歌曲信息后由歌词 Tab 挂载；进度订阅放在本组件内，避免整个歌词 Tab 随进度高频重渲染
+* @param props - 组件属性
+* @param props.onShowInfo - 点击时间行时切换回歌曲信息
+* @returns 进度条元素
+*/
+export function LyricsProgress({ onShowInfo }) {
+	_s();
+	const { t } = useTranslation();
+	const { currentPositionMs, currentDurationMs, syncedLyrics, lyricsLoading, title, artist } = useIslandStore(useShallow((store) => ({
+		currentPositionMs: store.currentPositionMs,
+		currentDurationMs: store.currentDurationMs,
+		syncedLyrics: store.syncedLyrics,
+		lyricsLoading: store.lyricsLoading,
+		title: store.mediaInfo.title,
+		artist: store.mediaInfo.artist
+	})));
+	const trackKey = `${title}\n${artist}`;
+	const { pendingSeek, commitSeek } = usePendingSeek(trackKey);
+	const [dragPositionMs, setDragPositionMs] = useState(null);
+	const sliderRef = useRef(null);
+	// 换歌时滑块随 key 重建，未松手的拖动随之结束；绘制前丢弃上一首的拖动预览，切回该歌曲时也不会重现。
+	useLayoutEffect(() => {
+		setDragPositionMs(null);
+	}, [trackKey]);
+	// React 的 onChange 对应拖动过程中的 input 事件；原生 change 只在松手或键盘调整完成时触发，此时才真正跳转。
+	// 换歌重建滑块后 commitSeek 随之变化，监听重新绑定到新滑块。
+	useEffect(() => {
+		const slider = sliderRef.current;
+		if (!slider) return undefined;
+		const handleCommit = () => {
+			commitSeek(Math.round(Number(slider.value)));
+			setDragPositionMs(null);
+		};
+		slider.addEventListener("change", handleCommit);
+		return () => slider.removeEventListener("change", handleCommit);
+	}, [commitSeek]);
+	const handleDrag = useCallback((event) => {
+		setDragPositionMs(Number(event.currentTarget.value));
+	}, []);
+	// 本地播放时钟要等播放器推送新时间线后才会改变，跳转待确认期间先停在目标位置，避免松手后滑块跳回旧进度。
+	const positionMs = Math.min(currentDurationMs, dragPositionMs ?? pendingSeek?.targetMs ?? currentPositionMs);
+	const positionText = formatProgressTime(positionMs);
+	const durationText = formatProgressTime(currentDurationMs);
+	// 歌词与左侧时间同步取显示进度，拖动预览时一并显示目标位置的歌词；前奏、加载中或无歌词时为空。
+	const { currentText: lyricText } = useCurrentLyric(syncedLyrics, lyricsLoading, positionMs);
+	const showInfoLabel = t("hover.music.showInfo", { defaultValue: "显示歌曲信息" });
+	// step="any" 让滑块随时间连续移动；键盘方向键按浏览器默认每次调整总时长的 1%。
+	// 换歌时只重建滑块（重建整个进度条会重播出现过渡），避免松手后把新歌跳到上一首的拖动位置。
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "lrc-progress",
+		children: [/* @__PURE__ */ _jsxDEV("input", {
+			ref: sliderRef,
+			className: "lrc-progress-slider",
+			type: "range",
+			min: 0,
+			max: currentDurationMs,
+			step: "any",
+			value: positionMs,
+			"aria-label": t("hover.music.seek", { defaultValue: "播放进度" }),
+			"aria-valuetext": t("hover.music.seekValue", {
+				defaultValue: "{{position}} / {{duration}}",
+				position: positionText,
+				duration: durationText
+			}),
+			style: { "--lrc-progress": `${positionMs / currentDurationMs * 100}%` },
+			onChange: handleDrag
+		}, trackKey, false, {
+			fileName: _jsxFileName,
+			lineNumber: 97,
+			columnNumber: 7
+		}, this), /* @__PURE__ */ _jsxDEV("button", {
+			type: "button",
+			className: "lrc-progress-times",
+			onClick: onShowInfo,
+			"aria-label": showInfoLabel,
+			title: showInfoLabel,
+			children: [/* @__PURE__ */ _jsxDEV("span", {
+				className: "lrc-progress-time",
+				children: `${positionText} - ${durationText}`
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 103,
+				columnNumber: 9
+			}, this), /* @__PURE__ */ _jsxDEV("span", {
+				className: "lrc-progress-lyric",
+				children: lyricText
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 104,
+				columnNumber: 9
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 102,
+			columnNumber: 7
+		}, this)]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 96,
+		columnNumber: 5
+	}, this);
+}
+_s(LyricsProgress, "+3Jqf2mj8RCSNMxMuLQ2ZjlnqHc=", false, function() {
+	return [
+		useTranslation,
+		useIslandStore,
+		useShallow,
+		usePendingSeek,
+		useCurrentLyric
+	];
+});
+_c = LyricsProgress;
+var _c;
+$RefreshReg$(_c, "LyricsProgress");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/hover/pages/lyric/components/LyricsProgress.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/hover/pages/lyric/components/LyricsProgress.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/hover/pages/lyric/components/LyricsProgress.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/hover/pages/lyric/components/LyricsProgress.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBMEJBLFNBQVMsYUFBYSxXQUFXLGlCQUFpQixRQUFRLGdCQUFnQjtBQUMxRSxTQUFTLHNCQUFzQjtBQUMvQixTQUFTLGtCQUFrQjtBQUMzQixPQUFPLG9CQUFvQjtBQUMzQixTQUFTLHNCQUFzQjtBQUMvQixTQUFTLHVCQUF1QjtBQUNoQyxTQUFTLDBCQUEwQjs7Ozs7Ozs7Ozs7QUFlbkMsT0FBTyxTQUFTLGVBQWUsRUFBRSxjQUFpRDs7Q0FDaEYsTUFBTSxFQUFFLE1BQU0sZUFBZTtDQUM3QixNQUFNLEVBQUUsbUJBQW1CLG1CQUFtQixjQUFjLGVBQWUsT0FBTyxXQUFXLGVBQWUsWUFBWSxXQUFXO0VBQ2pJLG1CQUFtQixNQUFNO0VBQ3pCLG1CQUFtQixNQUFNO0VBQ3pCLGNBQWMsTUFBTTtFQUNwQixlQUFlLE1BQU07RUFDckIsT0FBTyxNQUFNLFVBQVU7RUFDdkIsUUFBUSxNQUFNLFVBQVU7Q0FDMUIsRUFBRSxDQUFDO0NBQ0gsTUFBTSxXQUFXLEdBQUcsTUFBTSxJQUFJO0NBQzlCLE1BQU0sRUFBRSxhQUFhLGVBQWUsZUFBZSxRQUFRO0NBQzNELE1BQU0sQ0FBQyxnQkFBZ0IscUJBQXFCLFNBQXdCLElBQUk7Q0FDeEUsTUFBTSxZQUFZLE9BQWdDLElBQUk7O0NBR3RELHNCQUFzQjtFQUNwQixrQkFBa0IsSUFBSTtDQUN4QixHQUFHLENBQUMsUUFBUSxDQUFDOzs7Q0FJYixnQkFBZ0I7RUFDZCxNQUFNLFNBQVMsVUFBVTtFQUN6QixJQUFJLENBQUMsUUFBUSxPQUFPO0VBQ3BCLE1BQU0scUJBQTJCO0dBQy9CLFdBQVcsS0FBSyxNQUFNLE9BQU8sT0FBTyxLQUFLLENBQUMsQ0FBQztHQUMzQyxrQkFBa0IsSUFBSTtFQUN4QjtFQUNBLE9BQU8saUJBQWlCLFVBQVUsWUFBWTtFQUM5QyxhQUFhLE9BQU8sb0JBQW9CLFVBQVUsWUFBWTtDQUNoRSxHQUFHLENBQUMsVUFBVSxDQUFDO0NBRWYsTUFBTSxhQUFhLGFBQWEsVUFBK0M7RUFDN0Usa0JBQWtCLE9BQU8sTUFBTSxjQUFjLEtBQUssQ0FBQztDQUNyRCxHQUFHLENBQUMsQ0FBQzs7Q0FHTCxNQUFNLGFBQWEsS0FBSyxJQUFJLG1CQUFtQixrQkFBa0IsYUFBYSxZQUFZLGlCQUFpQjtDQUMzRyxNQUFNLGVBQWUsbUJBQW1CLFVBQVU7Q0FDbEQsTUFBTSxlQUFlLG1CQUFtQixpQkFBaUI7O0NBRXpELE1BQU0sRUFBRSxhQUFhLGNBQWMsZ0JBQWdCLGNBQWMsZUFBZSxVQUFVO0NBQzFGLE1BQU0sZ0JBQWdCLEVBQUUsd0JBQXdCLEVBQUUsY0FBYyxTQUFTLENBQUM7OztDQUkxRSxPQUNFLHdCQUFDLE9BQUQ7RUFBSyxXQUFVO1lBQWYsQ0FDRSx3QkFBQyxTQUFEO0dBQXNCLEtBQUs7R0FBVyxXQUFVO0dBQXNCLE1BQUs7R0FBUSxLQUFLO0dBQUcsS0FBSztHQUFtQixNQUFLO0dBQU0sT0FBTztHQUNuSSxjQUFZLEVBQUUsb0JBQW9CLEVBQUUsY0FBYyxPQUFPLENBQUM7R0FDMUQsa0JBQWdCLEVBQUUseUJBQXlCO0lBQUUsY0FBYztJQUErQixVQUFVO0lBQWMsVUFBVTtHQUFhLENBQUM7R0FDMUksT0FBTyxFQUFFLGtCQUFrQixHQUFJLGFBQWEsb0JBQXFCLElBQUksR0FBRztHQUFvQixVQUFVO0VBQWEsR0FIekc7Ozs7U0FHeUcsR0FFckgsd0JBQUMsVUFBRDtHQUFRLE1BQUs7R0FBUyxXQUFVO0dBQXFCLFNBQVM7R0FBWSxjQUFZO0dBQWUsT0FBTzthQUE1RyxDQUNFLHdCQUFDLFFBQUQ7SUFBTSxXQUFVO2NBQXFCLEdBQUcsYUFBYSxLQUFLO0dBQXFCOzs7O2FBQy9FLHdCQUFDLFFBQUQ7SUFBTSxXQUFVO2NBQXNCO0dBQWdCOzs7O1dBQ2hEOzs7OztVQUNMOzs7Ozs7QUFFVCIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJMeXJpY3NQcm9ncmVzcy50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIGVJc2xhbmQgLSBBIHNsZWVrLCBBcHBsZSBEeW5hbWljIElzbGFuZCBpbnNwaXJlZCBmbG9hdGluZyB3aWRnZXQgZm9yIFdpbmRvd3MsIGJ1aWx0IHdpdGggRWxlY3Ryb24uXG4gKiBodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0vZUlzbGFuZFxuICpcbiAqIENvcHlyaWdodCAoQykgMjAyNiBKTlRNVE1UTVxuICogQ29weXJpZ2h0IChDKSAyMDI2IHB5aXNsYW5kLmNvbVxuICpcbiAqIE9yaWdpbmFsIGF1dGhvcjogSk5UTVRNVE1bXShodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0pXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnlcbiAqIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5XG4gKiB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvclxuICogKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi5cbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCxcbiAqIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mXG4gKiBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlXG4gKiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLlxuICovXG5cbi8qKlxuICogQGZpbGUgTHlyaWNzUHJvZ3Jlc3MudHN4XG4gKiBAZGVzY3JpcHRpb24g5q2M6K+NIFRhYiDmkq3mlL7ov5vluqbmnaHvvJrngrnlh7vmrYzmm7Lkv6Hmga/lkI7mm7/mjaLmrYzmm7Lkv6Hmga/vvIzmmL7npLrlvZPliY3ov5vluqbjgIHmgLvml7bplb/kuI7lvZPliY3mrYzor43vvIzmi5bliqjml7blj6rpooTop4jvvIzmnb7miYvmiJbplK7nm5josIPmlbTlrozmiJDlkI7miY3ot7PovaxcbiAqIEBhdXRob3Ig6bih5ZOlXG4gKi9cblxuaW1wb3J0IHsgdXNlQ2FsbGJhY2ssIHVzZUVmZmVjdCwgdXNlTGF5b3V0RWZmZWN0LCB1c2VSZWYsIHVzZVN0YXRlIH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgdXNlVHJhbnNsYXRpb24gfSBmcm9tICdyZWFjdC1pMThuZXh0JztcbmltcG9ydCB7IHVzZVNoYWxsb3cgfSBmcm9tICd6dXN0YW5kL3JlYWN0L3NoYWxsb3cnO1xuaW1wb3J0IHVzZUlzbGFuZFN0b3JlIGZyb20gJy4uLy4uLy4uLy4uLy4uLy4uL3N0b3JlL3NsaWNlcyc7XG5pbXBvcnQgeyB1c2VQZW5kaW5nU2VlayB9IGZyb20gJy4uLy4uLy4uLy4uLy4uL2hvb2tzL3VzZVBlbmRpbmdTZWVrJztcbmltcG9ydCB7IHVzZUN1cnJlbnRMeXJpYyB9IGZyb20gJy4uLy4uLy4uLy4uL2x5cmljcy9ob29rcy91c2VDdXJyZW50THlyaWMnO1xuaW1wb3J0IHsgZm9ybWF0UHJvZ3Jlc3NUaW1lIH0gZnJvbSAnLi4vdXRpbHMvbHlyaWNVdGlscyc7XG5pbXBvcnQgdHlwZSB7IENoYW5nZUV2ZW50LCBDU1NQcm9wZXJ0aWVzLCBSZWFjdEVsZW1lbnQgfSBmcm9tICdyZWFjdCc7XG5cbmludGVyZmFjZSBMeXJpY3NQcm9ncmVzc1Byb3BzIHtcbiAgLyoqIOeCueWHu+aXtumXtOihjOaXtuWIh+aNouWbnuatjOabsuS/oeaBryAqL1xuICBvblNob3dJbmZvOiAoKSA9PiB2b2lkO1xufVxuXG4vKipcbiAqIOatjOivjSBUYWIg5pKt5pS+6L+b5bqm5p2hXG4gKiBAZGVzY3JpcHRpb24g5pKt5pS+5rqQ5o+Q5L6b5pyJ5pWI5pe26ZW/5LiU54K55Ye75q2M5puy5L+h5oGv5ZCO55Sx5q2M6K+NIFRhYiDmjILovb3vvJvov5vluqborqLpmIXmlL7lnKjmnKznu4Tku7blhoXvvIzpgb/lhY3mlbTkuKrmrYzor40gVGFiIOmaj+i/m+W6pumrmOmikemHjea4suafk1xuICogQHBhcmFtIHByb3BzIC0g57uE5Lu25bGe5oCnXG4gKiBAcGFyYW0gcHJvcHMub25TaG93SW5mbyAtIOeCueWHu+aXtumXtOihjOaXtuWIh+aNouWbnuatjOabsuS/oeaBr1xuICogQHJldHVybnMg6L+b5bqm5p2h5YWD57SgXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBMeXJpY3NQcm9ncmVzcyh7IG9uU2hvd0luZm8gfTogTHlyaWNzUHJvZ3Jlc3NQcm9wcyk6IFJlYWN0RWxlbWVudCB7XG4gIGNvbnN0IHsgdCB9ID0gdXNlVHJhbnNsYXRpb24oKTtcbiAgY29uc3QgeyBjdXJyZW50UG9zaXRpb25NcywgY3VycmVudER1cmF0aW9uTXMsIHN5bmNlZEx5cmljcywgbHlyaWNzTG9hZGluZywgdGl0bGUsIGFydGlzdCB9ID0gdXNlSXNsYW5kU3RvcmUodXNlU2hhbGxvdygoc3RvcmUpID0+ICh7XG4gICAgY3VycmVudFBvc2l0aW9uTXM6IHN0b3JlLmN1cnJlbnRQb3NpdGlvbk1zLFxuICAgIGN1cnJlbnREdXJhdGlvbk1zOiBzdG9yZS5jdXJyZW50RHVyYXRpb25NcyxcbiAgICBzeW5jZWRMeXJpY3M6IHN0b3JlLnN5bmNlZEx5cmljcyxcbiAgICBseXJpY3NMb2FkaW5nOiBzdG9yZS5seXJpY3NMb2FkaW5nLFxuICAgIHRpdGxlOiBzdG9yZS5tZWRpYUluZm8udGl0bGUsXG4gICAgYXJ0aXN0OiBzdG9yZS5tZWRpYUluZm8uYXJ0aXN0LFxuICB9KSkpO1xuICBjb25zdCB0cmFja0tleSA9IGAke3RpdGxlfVxcbiR7YXJ0aXN0fWA7XG4gIGNvbnN0IHsgcGVuZGluZ1NlZWssIGNvbW1pdFNlZWsgfSA9IHVzZVBlbmRpbmdTZWVrKHRyYWNrS2V5KTtcbiAgY29uc3QgW2RyYWdQb3NpdGlvbk1zLCBzZXREcmFnUG9zaXRpb25Nc10gPSB1c2VTdGF0ZTxudW1iZXIgfCBudWxsPihudWxsKTtcbiAgY29uc3Qgc2xpZGVyUmVmID0gdXNlUmVmPEhUTUxJbnB1dEVsZW1lbnQgfCBudWxsPihudWxsKTtcblxuICAvLyDmjaLmrYzml7bmu5HlnZfpmo8ga2V5IOmHjeW7uu+8jOacquadvuaJi+eahOaLluWKqOmaj+S5i+e7k+adn++8m+e7mOWItuWJjeS4ouW8g+S4iuS4gOmmlueahOaLluWKqOmihOiniO+8jOWIh+WbnuivpeatjOabsuaXtuS5n+S4jeS8mumHjeeOsOOAglxuICB1c2VMYXlvdXRFZmZlY3QoKCkgPT4ge1xuICAgIHNldERyYWdQb3NpdGlvbk1zKG51bGwpO1xuICB9LCBbdHJhY2tLZXldKTtcblxuICAvLyBSZWFjdCDnmoQgb25DaGFuZ2Ug5a+55bqU5ouW5Yqo6L+H56iL5Lit55qEIGlucHV0IOS6i+S7tu+8m+WOn+eUnyBjaGFuZ2Ug5Y+q5Zyo5p2+5omL5oiW6ZSu55uY6LCD5pW05a6M5oiQ5pe26Kem5Y+R77yM5q2k5pe25omN55yf5q2j6Lez6L2s44CCXG4gIC8vIOaNouatjOmHjeW7uua7keWdl+WQjiBjb21taXRTZWVrIOmaj+S5i+WPmOWMlu+8jOebkeWQrOmHjeaWsOe7keWumuWIsOaWsOa7keWdl+OAglxuICB1c2VFZmZlY3QoKCkgPT4ge1xuICAgIGNvbnN0IHNsaWRlciA9IHNsaWRlclJlZi5jdXJyZW50O1xuICAgIGlmICghc2xpZGVyKSByZXR1cm4gdW5kZWZpbmVkO1xuICAgIGNvbnN0IGhhbmRsZUNvbW1pdCA9ICgpOiB2b2lkID0+IHtcbiAgICAgIGNvbW1pdFNlZWsoTWF0aC5yb3VuZChOdW1iZXIoc2xpZGVyLnZhbHVlKSkpO1xuICAgICAgc2V0RHJhZ1Bvc2l0aW9uTXMobnVsbCk7XG4gICAgfTtcbiAgICBzbGlkZXIuYWRkRXZlbnRMaXN0ZW5lcignY2hhbmdlJywgaGFuZGxlQ29tbWl0KTtcbiAgICByZXR1cm4gKCkgPT4gc2xpZGVyLnJlbW92ZUV2ZW50TGlzdGVuZXIoJ2NoYW5nZScsIGhhbmRsZUNvbW1pdCk7XG4gIH0sIFtjb21taXRTZWVrXSk7XG5cbiAgY29uc3QgaGFuZGxlRHJhZyA9IHVzZUNhbGxiYWNrKChldmVudDogQ2hhbmdlRXZlbnQ8SFRNTElucHV0RWxlbWVudD4pOiB2b2lkID0+IHtcbiAgICBzZXREcmFnUG9zaXRpb25NcyhOdW1iZXIoZXZlbnQuY3VycmVudFRhcmdldC52YWx1ZSkpO1xuICB9LCBbXSk7XG5cbiAgLy8g5pys5Zyw5pKt5pS+5pe26ZKf6KaB562J5pKt5pS+5Zmo5o6o6YCB5paw5pe26Ze057q/5ZCO5omN5Lya5pS55Y+Y77yM6Lez6L2s5b6F56Gu6K6k5pyf6Ze05YWI5YGc5Zyo55uu5qCH5L2N572u77yM6YG/5YWN5p2+5omL5ZCO5ruR5Z2X6Lez5Zue5pen6L+b5bqm44CCXG4gIGNvbnN0IHBvc2l0aW9uTXMgPSBNYXRoLm1pbihjdXJyZW50RHVyYXRpb25NcywgZHJhZ1Bvc2l0aW9uTXMgPz8gcGVuZGluZ1NlZWs/LnRhcmdldE1zID8/IGN1cnJlbnRQb3NpdGlvbk1zKTtcbiAgY29uc3QgcG9zaXRpb25UZXh0ID0gZm9ybWF0UHJvZ3Jlc3NUaW1lKHBvc2l0aW9uTXMpO1xuICBjb25zdCBkdXJhdGlvblRleHQgPSBmb3JtYXRQcm9ncmVzc1RpbWUoY3VycmVudER1cmF0aW9uTXMpO1xuICAvLyDmrYzor43kuI7lt6bkvqfml7bpl7TlkIzmraXlj5bmmL7npLrov5vluqbvvIzmi5bliqjpooTop4jml7bkuIDlubbmmL7npLrnm67moIfkvY3nva7nmoTmrYzor43vvJvliY3lpY/jgIHliqDovb3kuK3miJbml6DmrYzor43ml7bkuLrnqbrjgIJcbiAgY29uc3QgeyBjdXJyZW50VGV4dDogbHlyaWNUZXh0IH0gPSB1c2VDdXJyZW50THlyaWMoc3luY2VkTHlyaWNzLCBseXJpY3NMb2FkaW5nLCBwb3NpdGlvbk1zKTtcbiAgY29uc3Qgc2hvd0luZm9MYWJlbCA9IHQoJ2hvdmVyLm11c2ljLnNob3dJbmZvJywgeyBkZWZhdWx0VmFsdWU6ICfmmL7npLrmrYzmm7Lkv6Hmga8nIH0pO1xuXG4gIC8vIHN0ZXA9XCJhbnlcIiDorqnmu5HlnZfpmo/ml7bpl7Tov57nu63np7vliqjvvJvplK7nm5jmlrnlkJHplK7mjInmtY/op4jlmajpu5jorqTmr4/mrKHosIPmlbTmgLvml7bplb/nmoQgMSXjgIJcbiAgLy8g5o2i5q2M5pe25Y+q6YeN5bu65ruR5Z2X77yI6YeN5bu65pW05Liq6L+b5bqm5p2h5Lya6YeN5pKt5Ye6546w6L+H5rih77yJ77yM6YG/5YWN5p2+5omL5ZCO5oqK5paw5q2M6Lez5Yiw5LiK5LiA6aaW55qE5ouW5Yqo5L2N572u44CCXG4gIHJldHVybiAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJscmMtcHJvZ3Jlc3NcIj5cbiAgICAgIDxpbnB1dCBrZXk9e3RyYWNrS2V5fSByZWY9e3NsaWRlclJlZn0gY2xhc3NOYW1lPVwibHJjLXByb2dyZXNzLXNsaWRlclwiIHR5cGU9XCJyYW5nZVwiIG1pbj17MH0gbWF4PXtjdXJyZW50RHVyYXRpb25Nc30gc3RlcD1cImFueVwiIHZhbHVlPXtwb3NpdGlvbk1zfVxuICAgICAgICBhcmlhLWxhYmVsPXt0KCdob3Zlci5tdXNpYy5zZWVrJywgeyBkZWZhdWx0VmFsdWU6ICfmkq3mlL7ov5vluqYnIH0pfVxuICAgICAgICBhcmlhLXZhbHVldGV4dD17dCgnaG92ZXIubXVzaWMuc2Vla1ZhbHVlJywgeyBkZWZhdWx0VmFsdWU6ICd7e3Bvc2l0aW9ufX0gLyB7e2R1cmF0aW9ufX0nLCBwb3NpdGlvbjogcG9zaXRpb25UZXh0LCBkdXJhdGlvbjogZHVyYXRpb25UZXh0IH0pfVxuICAgICAgICBzdHlsZT17eyAnLS1scmMtcHJvZ3Jlc3MnOiBgJHsocG9zaXRpb25NcyAvIGN1cnJlbnREdXJhdGlvbk1zKSAqIDEwMH0lYCB9IGFzIENTU1Byb3BlcnRpZXN9IG9uQ2hhbmdlPXtoYW5kbGVEcmFnfSAvPlxuICAgICAgey8qIOa7keWdl+WPqui0n+i0o+i3s+i9rO+8m+aXtumXtOihjOS9nOS4uuWIh+aNouaMiemSruS4jua7keWdl+W5tuWIl++8jOaLluWKqOaIlueCueWHu+a7keWdl+S4jeS8muWIh+aNouWbnuatjOabsuS/oeaBr+OAgiAqL31cbiAgICAgIDxidXR0b24gdHlwZT1cImJ1dHRvblwiIGNsYXNzTmFtZT1cImxyYy1wcm9ncmVzcy10aW1lc1wiIG9uQ2xpY2s9e29uU2hvd0luZm99IGFyaWEtbGFiZWw9e3Nob3dJbmZvTGFiZWx9IHRpdGxlPXtzaG93SW5mb0xhYmVsfT5cbiAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwibHJjLXByb2dyZXNzLXRpbWVcIj57YCR7cG9zaXRpb25UZXh0fSAtICR7ZHVyYXRpb25UZXh0fWB9PC9zcGFuPlxuICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJscmMtcHJvZ3Jlc3MtbHlyaWNcIj57bHlyaWNUZXh0fTwvc3Bhbj5cbiAgICAgIDwvYnV0dG9uPlxuICAgIDwvZGl2PlxuICApO1xufVxuIl19

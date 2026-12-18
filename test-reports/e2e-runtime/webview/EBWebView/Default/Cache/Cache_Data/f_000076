@@ -1,0 +1,320 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/hover/pages/time/components/CountdownEdit.tsx");const _jsxDEV = __vite__cjsImport7_react_jsxDevRuntime["jsxDEV"];import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { SvgIcon } from "/utils/SvgIcon/index.ts";
+import { BrightnessControl } from "/components/states/hover/pages/time/components/BrightnessControl.tsx";
+import { ToolButtons } from "/components/states/hover/pages/time/components/ToolButtons.tsx";
+import { VolumeControl } from "/components/states/hover/pages/time/components/VolumeControl.tsx";
+import { useCountdownEdit } from "/components/states/hover/pages/time/hooks/useCountdownEdit.ts";
+import { padZero } from "/components/states/hover/pages/time/utils/timerUtils.ts";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/hover/pages/time/components/CountdownEdit.tsx";
+import __vite__cjsImport7_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* 可编辑计时器组件
+* @description 位于时间和农历左侧，直接显示输入框，支持开始、暂停、重置
+* 倒计时逻辑由 DynamicIsland 全局管理，此组件仅负责 UI 展示和用户交互
+* @param props - 当前面板模式（倒计时/亮度/音量）
+* @returns 倒计时或亮度/音量控件区域
+*/
+export function CountdownEdit({ activePanel }) {
+	_s();
+	const { t } = useTranslation();
+	const { timerState, isEditing, inputHours, inputMinutes, inputSeconds, h, m, s, timerInputsRef, handleInputChange, handleStart, handlePause, handleResume, handleReset } = useCountdownEdit();
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "timer-container",
+		children: [
+			/* @__PURE__ */ _jsxDEV(ToolButtons, {}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 69,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", { className: "timer-tools-divider" }, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 71,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "timer-main-shell",
+				children: [
+					/* @__PURE__ */ _jsxDEV("div", {
+						className: `timer-main${activePanel !== "countdown" ? " timer-main-hidden" : ""}`,
+						children: [/* @__PURE__ */ _jsxDEV("div", {
+							className: "timer-title-row",
+							children: [/* @__PURE__ */ _jsxDEV("div", {
+								className: "timer-title",
+								children: /* @__PURE__ */ _jsxDEV("span", {
+									className: "text-[10px] text-[var(--color-island-text)] leading-tight",
+									children: t("hover.timer.title", { defaultValue: "倒计时" })
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 77,
+									columnNumber: 15
+								}, this)
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 76,
+								columnNumber: 13
+							}, this), /* @__PURE__ */ _jsxDEV("span", {
+								className: "text-[10px] text-[var(--color-island-text)] opacity-60 leading-tight ml-2",
+								children: t("hover.timer.editHint", { defaultValue: "滚动滚轮编辑时间" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 79,
+								columnNumber: 13
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 75,
+							columnNumber: 11
+						}, this), /* @__PURE__ */ _jsxDEV("div", {
+							className: "timer-main-row",
+							children: [isEditing ? /* @__PURE__ */ _jsxDEV("div", {
+								className: "timer-inputs",
+								ref: timerInputsRef,
+								children: [
+									/* @__PURE__ */ _jsxDEV("input", {
+										type: "text",
+										className: "timer-input",
+										value: inputHours,
+										onChange: (e) => handleInputChange(e.target.value, "inputHours", 23),
+										"data-setter": "inputHours",
+										"data-max": "23",
+										maxLength: 2
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 84,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-sep",
+										children: ":"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 93,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("input", {
+										type: "text",
+										className: "timer-input",
+										value: inputMinutes,
+										onChange: (e) => handleInputChange(e.target.value, "inputMinutes", 59),
+										"data-setter": "inputMinutes",
+										"data-max": "59",
+										maxLength: 2
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 94,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-sep",
+										children: ":"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 103,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("input", {
+										type: "text",
+										className: "timer-input",
+										value: inputSeconds,
+										onChange: (e) => handleInputChange(e.target.value, "inputSeconds", 59),
+										"data-setter": "inputSeconds",
+										"data-max": "59",
+										maxLength: 2
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 104,
+										columnNumber: 17
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 83,
+								columnNumber: 15
+							}, this) : /* @__PURE__ */ _jsxDEV("div", {
+								className: "timer-display",
+								children: [
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-value",
+										children: padZero(h)
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 116,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-sep",
+										children: ":"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 117,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-value",
+										children: padZero(m)
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 118,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-sep",
+										children: ":"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 119,
+										columnNumber: 17
+									}, this),
+									/* @__PURE__ */ _jsxDEV("span", {
+										className: "timer-value",
+										children: padZero(s)
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 120,
+										columnNumber: 17
+									}, this)
+								]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 115,
+								columnNumber: 15
+							}, this), /* @__PURE__ */ _jsxDEV("div", {
+								className: "timer-controls",
+								children: [timerState === "running" ? /* @__PURE__ */ _jsxDEV("button", {
+									className: "timer-btn timer-btn-pause",
+									onClick: handlePause,
+									title: t("hover.timer.actions.pause", { defaultValue: "暂停" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: SvgIcon.PAUSE,
+										alt: t("hover.timer.actions.pause", { defaultValue: "暂停" }),
+										className: "timer-btn-icon"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 127,
+										columnNumber: 19
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 126,
+									columnNumber: 17
+								}, this) : timerState === "paused" ? /* @__PURE__ */ _jsxDEV("button", {
+									className: "timer-btn timer-btn-start",
+									onClick: handleResume,
+									title: t("hover.timer.actions.resume", { defaultValue: "继续" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: SvgIcon.CONTINUE,
+										alt: t("hover.timer.actions.resume", { defaultValue: "继续" }),
+										className: "timer-btn-icon"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 131,
+										columnNumber: 19
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 130,
+									columnNumber: 17
+								}, this) : /* @__PURE__ */ _jsxDEV("button", {
+									className: "timer-btn timer-btn-start",
+									onClick: handleStart,
+									title: t("hover.timer.actions.start", { defaultValue: "开始" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: SvgIcon.CONTINUE,
+										alt: t("hover.timer.actions.start", { defaultValue: "开始" }),
+										className: "timer-btn-icon"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 135,
+										columnNumber: 19
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 134,
+									columnNumber: 17
+								}, this), /* @__PURE__ */ _jsxDEV("button", {
+									className: "timer-btn timer-btn-reset",
+									onClick: handleReset,
+									title: t("hover.timer.actions.reset", { defaultValue: "重置" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: SvgIcon.REVERT,
+										alt: t("hover.timer.actions.reset", { defaultValue: "重置" }),
+										className: "timer-btn-icon"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 139,
+										columnNumber: 17
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 138,
+									columnNumber: 15
+								}, this)]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 124,
+								columnNumber: 13
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 81,
+							columnNumber: 11
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 74,
+						columnNumber: 9
+					}, this),
+					activePanel === "brightness" && /* @__PURE__ */ _jsxDEV(BrightnessControl, {}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 144,
+						columnNumber: 42
+					}, this),
+					activePanel === "volume" && /* @__PURE__ */ _jsxDEV(VolumeControl, {}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 145,
+						columnNumber: 38
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 73,
+				columnNumber: 7
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 68,
+		columnNumber: 5
+	}, this);
+}
+_s(CountdownEdit, "pEwXPD1G9A18bsu5dvPyMrJ6z8M=", false, function() {
+	return [useTranslation, useCountdownEdit];
+});
+_c = CountdownEdit;
+var _c;
+$RefreshReg$(_c, "CountdownEdit");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/hover/pages/time/components/CountdownEdit.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/hover/pages/time/components/CountdownEdit.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/hover/pages/time/components/CountdownEdit.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/hover/pages/time/components/CountdownEdit.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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QkFDTixlQUFlLFdBQ2pCLHdCQUFDLFVBQUQ7U0FBUSxXQUFVO1NBQTRCLFNBQVM7U0FBYyxPQUFPLEVBQUUsOEJBQThCLEVBQUUsY0FBYyxLQUFLLENBQUM7bUJBQ2hJLHdCQUFDLE9BQUQ7VUFBSyxLQUFLLFFBQVE7VUFBVSxLQUFLLEVBQUUsOEJBQThCLEVBQUUsY0FBYyxLQUFLLENBQUM7VUFBRyxXQUFVO1NBQWtCOzs7OztRQUNoSDs7OzttQkFFUix3QkFBQyxVQUFEO1NBQVEsV0FBVTtTQUE0QixTQUFTO1NBQWEsT0FBTyxFQUFFLDZCQUE2QixFQUFFLGNBQWMsS0FBSyxDQUFDO21CQUM5SCx3QkFBQyxPQUFEO1VBQUssS0FBSyxRQUFRO1VBQVUsS0FBSyxFQUFFLDZCQUE2QixFQUFFLGNBQWMsS0FBSyxDQUFDO1VBQUcsV0FBVTtTQUFrQjs7Ozs7UUFDL0c7Ozs7a0JBRVYsd0JBQUMsVUFBRDtTQUFRLFdBQVU7U0FBNEIsU0FBUztTQUFhLE9BQU8sRUFBRSw2QkFBNkIsRUFBRSxjQUFjLEtBQUssQ0FBQzttQkFDOUgsd0JBQUMsT0FBRDtVQUFLLEtBQUssUUFBUTtVQUFRLEtBQUssRUFBRSw2QkFBNkIsRUFBRSxjQUFjLEtBQUssQ0FBQztVQUFHLFdBQVU7U0FBa0I7Ozs7O1FBQzdHOzs7O2dCQUNMOzs7OztlQUNGOzs7OztjQUNGOzs7Ozs7S0FDSixnQkFBZ0IsZ0JBQWdCLHdCQUFDLG1CQUFELENBQW9COzs7OztLQUNwRCxnQkFBZ0IsWUFBWSx3QkFBQyxlQUFELENBQWdCOzs7OztJQUMxQzs7Ozs7O0VBQ0Y7Ozs7OztBQUVUIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIkNvdW50ZG93bkVkaXQudHN4Il0sInZlcnNpb24iOjMsInNvdXJjZXNDb250ZW50IjpbIi8qXG4gKiBlSXNsYW5kIC0gQSBzbGVlaywgQXBwbGUgRHluYW1pYyBJc2xhbmQgaW5zcGlyZWQgZmxvYXRpbmcgd2lkZ2V0IGZvciBXaW5kb3dzLCBidWlsdCB3aXRoIEVsZWN0cm9uLlxuICogaHR0cHM6Ly9naXRodWIuY29tL0pOVE1UTVRNL2VJc2xhbmRcbiAqXG4gKiBDb3B5cmlnaHQgKEMpIDIwMjYgSk5UTVRNVE1cbiAqIENvcHlyaWdodCAoQykgMjAyNiBweWlzbGFuZC5jb21cbiAqXG4gKiBPcmlnaW5hbCBhdXRob3I6IEpOVE1UTVRNW10oaHR0cHM6Ly9naXRodWIuY29tL0pOVE1UTVRNKVxuICpcbiAqIFRoaXMgcHJvZ3JhbSBpcyBmcmVlIHNvZnR3YXJlOiB5b3UgY2FuIHJlZGlzdHJpYnV0ZSBpdCBhbmQvb3IgbW9kaWZ5XG4gKiBpdCB1bmRlciB0aGUgdGVybXMgb2YgdGhlIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGFzIHB1Ymxpc2hlZCBieVxuICogdGhlIEZyZWUgU29mdHdhcmUgRm91bmRhdGlvbiwgZWl0aGVyIHZlcnNpb24gMyBvZiB0aGUgTGljZW5zZSwgb3JcbiAqIChhdCB5b3VyIG9wdGlvbikgYW55IGxhdGVyIHZlcnNpb24uXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGRpc3RyaWJ1dGVkIGluIHRoZSBob3BlIHRoYXQgaXQgd2lsbCBiZSB1c2VmdWwsXG4gKiBidXQgV0lUSE9VVCBBTlkgV0FSUkFOVFk7IHdpdGhvdXQgZXZlbiB0aGUgaW1wbGllZCB3YXJyYW50eSBvZlxuICogTUVSQ0hBTlRBQklMSVRZIG9yIEZJVE5FU1MgRk9SIEEgUEFSVElDVUxBUiBQVVJQT1NFLiAgU2VlIHRoZVxuICogR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgZm9yIG1vcmUgZGV0YWlscy5cbiAqL1xuXG4vKipcbiAqIEBmaWxlIENvdW50ZG93bkVkaXQudHN4XG4gKiBAZGVzY3JpcHRpb24g5Y+v57yW6L6R6K6h5pe25Zmo57uE5Lu277yM5pSv5oyB6K6+572u5pe26Ze044CB5byA5aeL44CB5pqC5YGc44CB6YeN572uXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IHR5cGUgUmVhY3RFbGVtZW50IH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgdXNlVHJhbnNsYXRpb24gfSBmcm9tICdyZWFjdC1pMThuZXh0JztcbmltcG9ydCB7IFN2Z0ljb24gfSBmcm9tICcuLi8uLi8uLi8uLi8uLi8uLi91dGlscy9TdmdJY29uJztcbmltcG9ydCB7IEJyaWdodG5lc3NDb250cm9sIH0gZnJvbSAnLi9CcmlnaHRuZXNzQ29udHJvbCc7XG5pbXBvcnQgeyBUb29sQnV0dG9ucyB9IGZyb20gJy4vVG9vbEJ1dHRvbnMnO1xuaW1wb3J0IHsgVm9sdW1lQ29udHJvbCB9IGZyb20gJy4vVm9sdW1lQ29udHJvbCc7XG5pbXBvcnQgeyB1c2VDb3VudGRvd25FZGl0IH0gZnJvbSAnLi4vaG9va3MvdXNlQ291bnRkb3duRWRpdCc7XG5pbXBvcnQgdHlwZSB7IFRpbWVQYW5lbE1vZGUgfSBmcm9tICcuLi90eXBlcy90aW1lVGFiVHlwZXMnO1xuaW1wb3J0IHsgcGFkWmVybyB9IGZyb20gJy4uL3V0aWxzL3RpbWVyVXRpbHMnO1xuXG5pbnRlcmZhY2UgQ291bnRkb3duRWRpdFByb3BzIHtcbiAgYWN0aXZlUGFuZWw6IFRpbWVQYW5lbE1vZGU7XG59XG5cbi8qKlxuICog5Y+v57yW6L6R6K6h5pe25Zmo57uE5Lu2XG4gKiBAZGVzY3JpcHRpb24g5L2N5LqO5pe26Ze05ZKM5Yac5Y6G5bem5L6n77yM55u05o6l5pi+56S66L6T5YWl5qGG77yM5pSv5oyB5byA5aeL44CB5pqC5YGc44CB6YeN572uXG4gKiDlgJLorqHml7bpgLvovpHnlLEgRHluYW1pY0lzbGFuZCDlhajlsYDnrqHnkIbvvIzmraTnu4Tku7bku4XotJ/otKMgVUkg5bGV56S65ZKM55So5oi35Lqk5LqSXG4gKiBAcGFyYW0gcHJvcHMgLSDlvZPliY3pnaLmnb/mqKHlvI/vvIjlgJLorqHml7Yv5Lqu5bqmL+mfs+mHj++8iVxuICogQHJldHVybnMg5YCS6K6h5pe25oiW5Lqu5bqmL+mfs+mHj+aOp+S7tuWMuuWfn1xuICovXG5leHBvcnQgZnVuY3Rpb24gQ291bnRkb3duRWRpdCh7IGFjdGl2ZVBhbmVsIH06IENvdW50ZG93bkVkaXRQcm9wcyk6IFJlYWN0RWxlbWVudCB7XG4gIGNvbnN0IHsgdCB9ID0gdXNlVHJhbnNsYXRpb24oKTtcbiAgY29uc3Qge1xuICAgIHRpbWVyU3RhdGUsXG4gICAgaXNFZGl0aW5nLFxuICAgIGlucHV0SG91cnMsXG4gICAgaW5wdXRNaW51dGVzLFxuICAgIGlucHV0U2Vjb25kcyxcbiAgICBoLFxuICAgIG0sXG4gICAgcyxcbiAgICB0aW1lcklucHV0c1JlZixcbiAgICBoYW5kbGVJbnB1dENoYW5nZSxcbiAgICBoYW5kbGVTdGFydCxcbiAgICBoYW5kbGVQYXVzZSxcbiAgICBoYW5kbGVSZXN1bWUsXG4gICAgaGFuZGxlUmVzZXQsXG4gIH0gPSB1c2VDb3VudGRvd25FZGl0KCk7XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cInRpbWVyLWNvbnRhaW5lclwiPlxuICAgICAgPFRvb2xCdXR0b25zIC8+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwidGltZXItdG9vbHMtZGl2aWRlclwiIC8+XG5cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwidGltZXItbWFpbi1zaGVsbFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT17YHRpbWVyLW1haW4ke2FjdGl2ZVBhbmVsICE9PSAnY291bnRkb3duJyA/ICcgdGltZXItbWFpbi1oaWRkZW4nIDogJyd9YH0+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0aW1lci10aXRsZS1yb3dcIj5cbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidGltZXItdGl0bGVcIj5cbiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC1bMTBweF0gdGV4dC1bdmFyKC0tY29sb3ItaXNsYW5kLXRleHQpXSBsZWFkaW5nLXRpZ2h0XCI+e3QoJ2hvdmVyLnRpbWVyLnRpdGxlJywgeyBkZWZhdWx0VmFsdWU6ICflgJLorqHml7YnIH0pfTwvc3Bhbj5cbiAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC1bMTBweF0gdGV4dC1bdmFyKC0tY29sb3ItaXNsYW5kLXRleHQpXSBvcGFjaXR5LTYwIGxlYWRpbmctdGlnaHQgbWwtMlwiPnt0KCdob3Zlci50aW1lci5lZGl0SGludCcsIHsgZGVmYXVsdFZhbHVlOiAn5rua5Yqo5rua6L2u57yW6L6R5pe26Ze0JyB9KX08L3NwYW4+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0aW1lci1tYWluLXJvd1wiPlxuICAgICAgICAgICAge2lzRWRpdGluZyA/IChcbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0aW1lci1pbnB1dHNcIiByZWY9e3RpbWVySW5wdXRzUmVmfT5cbiAgICAgICAgICAgICAgICA8aW5wdXRcbiAgICAgICAgICAgICAgICAgIHR5cGU9XCJ0ZXh0XCJcbiAgICAgICAgICAgICAgICAgIGNsYXNzTmFtZT1cInRpbWVyLWlucHV0XCJcbiAgICAgICAgICAgICAgICAgIHZhbHVlPXtpbnB1dEhvdXJzfVxuICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBoYW5kbGVJbnB1dENoYW5nZShlLnRhcmdldC52YWx1ZSwgJ2lucHV0SG91cnMnLCAyMyl9XG4gICAgICAgICAgICAgICAgICBkYXRhLXNldHRlcj1cImlucHV0SG91cnNcIlxuICAgICAgICAgICAgICAgICAgZGF0YS1tYXg9XCIyM1wiXG4gICAgICAgICAgICAgICAgICBtYXhMZW5ndGg9ezJ9XG4gICAgICAgICAgICAgICAgLz5cbiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0aW1lci1zZXBcIj46PC9zcGFuPlxuICAgICAgICAgICAgICAgIDxpbnB1dFxuICAgICAgICAgICAgICAgICAgdHlwZT1cInRleHRcIlxuICAgICAgICAgICAgICAgICAgY2xhc3NOYW1lPVwidGltZXItaW5wdXRcIlxuICAgICAgICAgICAgICAgICAgdmFsdWU9e2lucHV0TWludXRlc31cbiAgICAgICAgICAgICAgICAgIG9uQ2hhbmdlPXsoZSkgPT4gaGFuZGxlSW5wdXRDaGFuZ2UoZS50YXJnZXQudmFsdWUsICdpbnB1dE1pbnV0ZXMnLCA1OSl9XG4gICAgICAgICAgICAgICAgICBkYXRhLXNldHRlcj1cImlucHV0TWludXRlc1wiXG4gICAgICAgICAgICAgICAgICBkYXRhLW1heD1cIjU5XCJcbiAgICAgICAgICAgICAgICAgIG1heExlbmd0aD17Mn1cbiAgICAgICAgICAgICAgICAvPlxuICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRpbWVyLXNlcFwiPjo8L3NwYW4+XG4gICAgICAgICAgICAgICAgPGlucHV0XG4gICAgICAgICAgICAgICAgICB0eXBlPVwidGV4dFwiXG4gICAgICAgICAgICAgICAgICBjbGFzc05hbWU9XCJ0aW1lci1pbnB1dFwiXG4gICAgICAgICAgICAgICAgICB2YWx1ZT17aW5wdXRTZWNvbmRzfVxuICAgICAgICAgICAgICAgICAgb25DaGFuZ2U9eyhlKSA9PiBoYW5kbGVJbnB1dENoYW5nZShlLnRhcmdldC52YWx1ZSwgJ2lucHV0U2Vjb25kcycsIDU5KX1cbiAgICAgICAgICAgICAgICAgIGRhdGEtc2V0dGVyPVwiaW5wdXRTZWNvbmRzXCJcbiAgICAgICAgICAgICAgICAgIGRhdGEtbWF4PVwiNTlcIlxuICAgICAgICAgICAgICAgICAgbWF4TGVuZ3RoPXsyfVxuICAgICAgICAgICAgICAgIC8+XG4gICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgKSA6IChcbiAgICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0aW1lci1kaXNwbGF5XCI+XG4gICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGltZXItdmFsdWVcIj57cGFkWmVybyhoKX08L3NwYW4+XG4gICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGltZXItc2VwXCI+Ojwvc3Bhbj5cbiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0aW1lci12YWx1ZVwiPntwYWRaZXJvKG0pfTwvc3Bhbj5cbiAgICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0aW1lci1zZXBcIj46PC9zcGFuPlxuICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRpbWVyLXZhbHVlXCI+e3BhZFplcm8ocyl9PC9zcGFuPlxuICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICl9XG5cbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidGltZXItY29udHJvbHNcIj5cbiAgICAgICAgICAgICAge3RpbWVyU3RhdGUgPT09ICdydW5uaW5nJyA/IChcbiAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInRpbWVyLWJ0biB0aW1lci1idG4tcGF1c2VcIiBvbkNsaWNrPXtoYW5kbGVQYXVzZX0gdGl0bGU9e3QoJ2hvdmVyLnRpbWVyLmFjdGlvbnMucGF1c2UnLCB7IGRlZmF1bHRWYWx1ZTogJ+aaguWBnCcgfSl9PlxuICAgICAgICAgICAgICAgICAgPGltZyBzcmM9e1N2Z0ljb24uUEFVU0V9IGFsdD17dCgnaG92ZXIudGltZXIuYWN0aW9ucy5wYXVzZScsIHsgZGVmYXVsdFZhbHVlOiAn5pqC5YGcJyB9KX0gY2xhc3NOYW1lPVwidGltZXItYnRuLWljb25cIiAvPlxuICAgICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgICApIDogdGltZXJTdGF0ZSA9PT0gJ3BhdXNlZCcgPyAoXG4gICAgICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJ0aW1lci1idG4gdGltZXItYnRuLXN0YXJ0XCIgb25DbGljaz17aGFuZGxlUmVzdW1lfSB0aXRsZT17dCgnaG92ZXIudGltZXIuYWN0aW9ucy5yZXN1bWUnLCB7IGRlZmF1bHRWYWx1ZTogJ+e7p+e7rScgfSl9PlxuICAgICAgICAgICAgICAgICAgPGltZyBzcmM9e1N2Z0ljb24uQ09OVElOVUV9IGFsdD17dCgnaG92ZXIudGltZXIuYWN0aW9ucy5yZXN1bWUnLCB7IGRlZmF1bHRWYWx1ZTogJ+e7p+e7rScgfSl9IGNsYXNzTmFtZT1cInRpbWVyLWJ0bi1pY29uXCIgLz5cbiAgICAgICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgICAgKSA6IChcbiAgICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInRpbWVyLWJ0biB0aW1lci1idG4tc3RhcnRcIiBvbkNsaWNrPXtoYW5kbGVTdGFydH0gdGl0bGU9e3QoJ2hvdmVyLnRpbWVyLmFjdGlvbnMuc3RhcnQnLCB7IGRlZmF1bHRWYWx1ZTogJ+W8gOWniycgfSl9PlxuICAgICAgICAgICAgICAgICAgPGltZyBzcmM9e1N2Z0ljb24uQ09OVElOVUV9IGFsdD17dCgnaG92ZXIudGltZXIuYWN0aW9ucy5zdGFydCcsIHsgZGVmYXVsdFZhbHVlOiAn5byA5aeLJyB9KX0gY2xhc3NOYW1lPVwidGltZXItYnRuLWljb25cIiAvPlxuICAgICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgICApfVxuICAgICAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInRpbWVyLWJ0biB0aW1lci1idG4tcmVzZXRcIiBvbkNsaWNrPXtoYW5kbGVSZXNldH0gdGl0bGU9e3QoJ2hvdmVyLnRpbWVyLmFjdGlvbnMucmVzZXQnLCB7IGRlZmF1bHRWYWx1ZTogJ+mHjee9ricgfSl9PlxuICAgICAgICAgICAgICAgIDxpbWcgc3JjPXtTdmdJY29uLlJFVkVSVH0gYWx0PXt0KCdob3Zlci50aW1lci5hY3Rpb25zLnJlc2V0JywgeyBkZWZhdWx0VmFsdWU6ICfph43nva4nIH0pfSBjbGFzc05hbWU9XCJ0aW1lci1idG4taWNvblwiIC8+XG4gICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgIDwvZGl2PlxuICAgICAgICB7YWN0aXZlUGFuZWwgPT09ICdicmlnaHRuZXNzJyAmJiA8QnJpZ2h0bmVzc0NvbnRyb2wgLz59XG4gICAgICAgIHthY3RpdmVQYW5lbCA9PT0gJ3ZvbHVtZScgJiYgPFZvbHVtZUNvbnRyb2wgLz59XG4gICAgICA8L2Rpdj5cbiAgICA8L2Rpdj5cbiAgKTtcbn1cbiJdfQ==

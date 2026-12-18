@@ -1,0 +1,251 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/maxExpand/MaxExpandContentLazy.tsx");const Suspense = __vite__cjsImport0_react["Suspense"]; const lazy = __vite__cjsImport0_react["lazy"];const _jsxDEV = __vite__cjsImport2_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file MaxExpandContentLazy.tsx
+* @description MaxExpand 性能模式懒加载内容实现。
+* @author 鸡哥
+*/
+import __vite__cjsImport0_react from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react.js?v=c860625b";
+import { MaxExpandContentShell } from "/components/states/maxExpand/MaxExpandContentShell.tsx";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/maxExpand/MaxExpandContentLazy.tsx";
+import __vite__cjsImport2_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+const AiChatTab = lazy(_c = () => import("/components/states/maxExpand/components/agent/components/AiChatTab.tsx").then((module) => ({ default: module.AiChatTab })));
+_c2 = AiChatTab;
+const TodoTab = lazy(_c3 = () => import("/components/states/maxExpand/components/todo/components/TodoTab.tsx").then((module) => ({ default: module.TodoTab })));
+_c4 = TodoTab;
+const UrlFavoritesTab = lazy(_c5 = () => import("/components/states/maxExpand/components/urlFavorites/index.ts").then((module) => ({ default: module.UrlFavoritesTab })));
+_c6 = UrlFavoritesTab;
+const LocalFileSearchTab = lazy(_c7 = () => import("/components/states/maxExpand/components/localFileSearch/components/LocalFileSearchTab.tsx").then((module) => ({ default: module.LocalFileSearchTab })));
+_c8 = LocalFileSearchTab;
+const ClipboardHistoryTab = lazy(_c9 = () => import("/components/states/maxExpand/components/clipBoardHistory/index.ts").then((module) => ({ default: module.ClipboardHistoryTab })));
+_c10 = ClipboardHistoryTab;
+const AlbumTab = lazy(_c11 = () => import("/components/states/maxExpand/components/album/components/AlbumTab.tsx").then((module) => ({ default: module.AlbumTab })));
+_c12 = AlbumTab;
+const MailTab = lazy(_c13 = () => import("/components/states/maxExpand/components/mail/index.ts").then((module) => ({ default: module.MailTab })));
+_c14 = MailTab;
+const SettingsTab = lazy(_c15 = () => import("/components/states/maxExpand/components/setting/index.ts").then((module) => ({ default: module.SettingsTab })));
+_c16 = SettingsTab;
+const CountdownTab = lazy(_c17 = () => import("/components/states/maxExpand/components/countdown/index.ts").then((module) => ({ default: module.CountdownTab })));
+_c18 = CountdownTab;
+const MemoTab = lazy(_c19 = () => import("/components/states/maxExpand/components/memo/components/MemoTab.tsx").then((module) => ({ default: module.MemoTab })));
+_c20 = MemoTab;
+const AlarmTab = lazy(_c21 = () => import("/components/states/maxExpand/components/alarm/components/AlarmTab.tsx").then((module) => ({ default: module.AlarmTab })));
+_c22 = AlarmTab;
+const ToolboxTab = lazy(_c23 = () => import("/components/states/maxExpand/components/toolbox/index.ts").then((module) => ({ default: module.ToolboxTab })));
+_c24 = ToolboxTab;
+const MiniGameTab = lazy(_c25 = () => import("/components/states/maxExpand/components/miniGame/index.ts").then((module) => ({ default: module.MiniGameTab })));
+_c26 = MiniGameTab;
+const StockTab = lazy(_c27 = () => import("/components/states/maxExpand/components/stock/index.ts").then((module) => ({ default: module.StockTab })));
+_c28 = StockTab;
+const CliTab = lazy(_c29 = () => import("/components/states/maxExpand/components/cli/index.ts").then((module) => ({ default: module.CliTab })));
+_c30 = CliTab;
+const CalculatorTab = lazy(_c31 = () => import("/components/states/maxExpand/components/calculator/index.ts").then((module) => ({ default: module.CalculatorTab })));
+_c32 = CalculatorTab;
+const WorldClockTab = lazy(_c33 = () => import("/components/states/maxExpand/components/worldClock/index.ts").then((module) => ({ default: module.WorldClockTab })));
+_c34 = WorldClockTab;
+const CalendarTab = lazy(_c35 = () => import("/components/states/maxExpand/components/calendar/index.ts").then((module) => ({ default: module.CalendarTab })));
+_c36 = CalendarTab;
+const SongTab = lazy(_c37 = () => import("/components/states/maxExpand/components/song/index.ts"));
+_c38 = SongTab;
+function renderLazyActiveTab(activeTab, loadingFallback, contentReady) {
+	if (!contentReady) return loadingFallback;
+	let content = null;
+	if (activeTab === "aiChat") content = /* @__PURE__ */ _jsxDEV(AiChatTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 55,
+		columnNumber: 41
+	}, this);
+	if (activeTab === "todo") content = /* @__PURE__ */ _jsxDEV(TodoTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 56,
+		columnNumber: 39
+	}, this);
+	if (activeTab === "urlFavorites") content = /* @__PURE__ */ _jsxDEV(UrlFavoritesTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 57,
+		columnNumber: 47
+	}, this);
+	if (activeTab === "localFileSearch") content = /* @__PURE__ */ _jsxDEV(LocalFileSearchTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 58,
+		columnNumber: 50
+	}, this);
+	if (activeTab === "clipboardHistory") content = /* @__PURE__ */ _jsxDEV(ClipboardHistoryTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 59,
+		columnNumber: 51
+	}, this);
+	if (activeTab === "album") content = /* @__PURE__ */ _jsxDEV(AlbumTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 60,
+		columnNumber: 40
+	}, this);
+	if (activeTab === "mail") content = /* @__PURE__ */ _jsxDEV(MailTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 61,
+		columnNumber: 39
+	}, this);
+	if (activeTab === "memo") content = /* @__PURE__ */ _jsxDEV(MemoTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 62,
+		columnNumber: 39
+	}, this);
+	if (activeTab === "countdown") content = /* @__PURE__ */ _jsxDEV(CountdownTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 63,
+		columnNumber: 44
+	}, this);
+	if (activeTab === "alarm") content = /* @__PURE__ */ _jsxDEV(AlarmTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 64,
+		columnNumber: 40
+	}, this);
+	if (activeTab === "toolbox") content = /* @__PURE__ */ _jsxDEV(ToolboxTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 65,
+		columnNumber: 42
+	}, this);
+	if (activeTab === "miniGame") content = /* @__PURE__ */ _jsxDEV(MiniGameTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 66,
+		columnNumber: 43
+	}, this);
+	if (activeTab === "stock") content = /* @__PURE__ */ _jsxDEV(StockTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 67,
+		columnNumber: 40
+	}, this);
+	if (activeTab === "cli") content = /* @__PURE__ */ _jsxDEV(CliTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 68,
+		columnNumber: 38
+	}, this);
+	if (activeTab === "calculator") content = /* @__PURE__ */ _jsxDEV(CalculatorTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 69,
+		columnNumber: 45
+	}, this);
+	if (activeTab === "worldClock") content = /* @__PURE__ */ _jsxDEV(WorldClockTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 70,
+		columnNumber: 45
+	}, this);
+	if (activeTab === "calendar") content = /* @__PURE__ */ _jsxDEV(CalendarTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 71,
+		columnNumber: 43
+	}, this);
+	if (activeTab === "song") content = /* @__PURE__ */ _jsxDEV(SongTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 72,
+		columnNumber: 39
+	}, this);
+	if (activeTab === "settings") content = /* @__PURE__ */ _jsxDEV(SettingsTab, {}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 73,
+		columnNumber: 43
+	}, this);
+	return /* @__PURE__ */ _jsxDEV(Suspense, {
+		fallback: loadingFallback,
+		children: content
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 74,
+		columnNumber: 10
+	}, this);
+}
+/**
+* 渲染 MaxExpand 的懒加载内容（性能模式）。
+*/
+export function MaxExpandContentLazy() {
+	return /* @__PURE__ */ _jsxDEV(MaxExpandContentShell, {
+		renderActiveTab: renderLazyActiveTab,
+		performanceModeEnabled: true
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 81,
+		columnNumber: 10
+	}, this);
+}
+_c39 = MaxExpandContentLazy;
+var _c, _c2, _c3, _c4, _c5, _c6, _c7, _c8, _c9, _c10, _c11, _c12, _c13, _c14, _c15, _c16, _c17, _c18, _c19, _c20, _c21, _c22, _c23, _c24, _c25, _c26, _c27, _c28, _c29, _c30, _c31, _c32, _c33, _c34, _c35, _c36, _c37, _c38, _c39;
+$RefreshReg$(_c, "AiChatTab$lazy");
+$RefreshReg$(_c2, "AiChatTab");
+$RefreshReg$(_c3, "TodoTab$lazy");
+$RefreshReg$(_c4, "TodoTab");
+$RefreshReg$(_c5, "UrlFavoritesTab$lazy");
+$RefreshReg$(_c6, "UrlFavoritesTab");
+$RefreshReg$(_c7, "LocalFileSearchTab$lazy");
+$RefreshReg$(_c8, "LocalFileSearchTab");
+$RefreshReg$(_c9, "ClipboardHistoryTab$lazy");
+$RefreshReg$(_c10, "ClipboardHistoryTab");
+$RefreshReg$(_c11, "AlbumTab$lazy");
+$RefreshReg$(_c12, "AlbumTab");
+$RefreshReg$(_c13, "MailTab$lazy");
+$RefreshReg$(_c14, "MailTab");
+$RefreshReg$(_c15, "SettingsTab$lazy");
+$RefreshReg$(_c16, "SettingsTab");
+$RefreshReg$(_c17, "CountdownTab$lazy");
+$RefreshReg$(_c18, "CountdownTab");
+$RefreshReg$(_c19, "MemoTab$lazy");
+$RefreshReg$(_c20, "MemoTab");
+$RefreshReg$(_c21, "AlarmTab$lazy");
+$RefreshReg$(_c22, "AlarmTab");
+$RefreshReg$(_c23, "ToolboxTab$lazy");
+$RefreshReg$(_c24, "ToolboxTab");
+$RefreshReg$(_c25, "MiniGameTab$lazy");
+$RefreshReg$(_c26, "MiniGameTab");
+$RefreshReg$(_c27, "StockTab$lazy");
+$RefreshReg$(_c28, "StockTab");
+$RefreshReg$(_c29, "CliTab$lazy");
+$RefreshReg$(_c30, "CliTab");
+$RefreshReg$(_c31, "CalculatorTab$lazy");
+$RefreshReg$(_c32, "CalculatorTab");
+$RefreshReg$(_c33, "WorldClockTab$lazy");
+$RefreshReg$(_c34, "WorldClockTab");
+$RefreshReg$(_c35, "CalendarTab$lazy");
+$RefreshReg$(_c36, "CalendarTab");
+$RefreshReg$(_c37, "SongTab$lazy");
+$RefreshReg$(_c38, "SongTab");
+$RefreshReg$(_c39, "MaxExpandContentLazy");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/maxExpand/MaxExpandContentLazy.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/maxExpand/MaxExpandContentLazy.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/maxExpand/MaxExpandContentLazy.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/maxExpand/MaxExpandContentLazy.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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eEV4cGFuZENvbnRlbnRMYXp5LnRzeCJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyIvKlxuICogZUlzbGFuZCAtIEEgc2xlZWssIEFwcGxlIER5bmFtaWMgSXNsYW5kIGluc3BpcmVkIGZsb2F0aW5nIHdpZGdldCBmb3IgV2luZG93cywgYnVpbHQgd2l0aCBFbGVjdHJvbi5cbiAqIGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTS9lSXNsYW5kXG4gKlxuICogQ29weXJpZ2h0IChDKSAyMDI2IEpOVE1UTVRNXG4gKiBDb3B5cmlnaHQgKEMpIDIwMjYgcHlpc2xhbmQuY29tXG4gKlxuICogT3JpZ2luYWwgYXV0aG9yOiBKTlRNVE1UTVtdKGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTSlcbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeVxuICogaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnlcbiAqIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yXG4gKiAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLlxuICpcbiAqIFRoaXMgcHJvZ3JhbSBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLFxuICogYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2ZcbiAqIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGVcbiAqIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuXG4gKi9cblxuLyoqXG4gKiBAZmlsZSBNYXhFeHBhbmRDb250ZW50TGF6eS50c3hcbiAqIEBkZXNjcmlwdGlvbiBNYXhFeHBhbmQg5oCn6IO95qih5byP5oeS5Yqg6L295YaF5a655a6e546w44CCXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IFN1c3BlbnNlLCBsYXp5IH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHR5cGUgeyBSZWFjdEVsZW1lbnQgfSBmcm9tICdyZWFjdCc7XG5pbXBvcnQgdHlwZSB7IE1heEV4cGFuZFRhYiB9IGZyb20gJy4uLy4uLy4uL3N0b3JlL3R5cGVzJztcbmltcG9ydCB7IE1heEV4cGFuZENvbnRlbnRTaGVsbCB9IGZyb20gJy4vTWF4RXhwYW5kQ29udGVudFNoZWxsJztcblxuY29uc3QgQWlDaGF0VGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy9hZ2VudC9jb21wb25lbnRzL0FpQ2hhdFRhYicpLnRoZW4oKG1vZHVsZSkgPT4gKHsgZGVmYXVsdDogbW9kdWxlLkFpQ2hhdFRhYiB9KSkpO1xuY29uc3QgVG9kb1RhYiA9IGxhenkoKCkgPT4gaW1wb3J0KCcuL2NvbXBvbmVudHMvdG9kby9jb21wb25lbnRzL1RvZG9UYWInKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5Ub2RvVGFiIH0pKSk7XG5jb25zdCBVcmxGYXZvcml0ZXNUYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL3VybEZhdm9yaXRlcycpLnRoZW4oKG1vZHVsZSkgPT4gKHsgZGVmYXVsdDogbW9kdWxlLlVybEZhdm9yaXRlc1RhYiB9KSkpO1xuY29uc3QgTG9jYWxGaWxlU2VhcmNoVGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy9sb2NhbEZpbGVTZWFyY2gvY29tcG9uZW50cy9Mb2NhbEZpbGVTZWFyY2hUYWInKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5Mb2NhbEZpbGVTZWFyY2hUYWIgfSkpKTtcbmNvbnN0IENsaXBib2FyZEhpc3RvcnlUYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL2NsaXBCb2FyZEhpc3RvcnknKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5DbGlwYm9hcmRIaXN0b3J5VGFiIH0pKSk7XG5jb25zdCBBbGJ1bVRhYiA9IGxhenkoKCkgPT4gaW1wb3J0KCcuL2NvbXBvbmVudHMvYWxidW0vY29tcG9uZW50cy9BbGJ1bVRhYicpLnRoZW4oKG1vZHVsZSkgPT4gKHsgZGVmYXVsdDogbW9kdWxlLkFsYnVtVGFiIH0pKSk7XG5jb25zdCBNYWlsVGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy9tYWlsJykudGhlbigobW9kdWxlKSA9PiAoeyBkZWZhdWx0OiBtb2R1bGUuTWFpbFRhYiB9KSkpO1xuY29uc3QgU2V0dGluZ3NUYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL3NldHRpbmcnKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5TZXR0aW5nc1RhYiB9KSkpO1xuY29uc3QgQ291bnRkb3duVGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy9jb3VudGRvd24nKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5Db3VudGRvd25UYWIgfSkpKTtcbmNvbnN0IE1lbW9UYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL21lbW8vY29tcG9uZW50cy9NZW1vVGFiJykudGhlbigobW9kdWxlKSA9PiAoeyBkZWZhdWx0OiBtb2R1bGUuTWVtb1RhYiB9KSkpO1xuY29uc3QgQWxhcm1UYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL2FsYXJtL2NvbXBvbmVudHMvQWxhcm1UYWInKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5BbGFybVRhYiB9KSkpO1xuY29uc3QgVG9vbGJveFRhYiA9IGxhenkoKCkgPT4gaW1wb3J0KCcuL2NvbXBvbmVudHMvdG9vbGJveCcpLnRoZW4oKG1vZHVsZSkgPT4gKHsgZGVmYXVsdDogbW9kdWxlLlRvb2xib3hUYWIgfSkpKTtcbmNvbnN0IE1pbmlHYW1lVGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy9taW5pR2FtZScpLnRoZW4oKG1vZHVsZSkgPT4gKHsgZGVmYXVsdDogbW9kdWxlLk1pbmlHYW1lVGFiIH0pKSk7XG5jb25zdCBTdG9ja1RhYiA9IGxhenkoKCkgPT4gaW1wb3J0KCcuL2NvbXBvbmVudHMvc3RvY2snKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5TdG9ja1RhYiB9KSkpO1xuY29uc3QgQ2xpVGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy9jbGknKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5DbGlUYWIgfSkpKTtcbmNvbnN0IENhbGN1bGF0b3JUYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL2NhbGN1bGF0b3InKS50aGVuKChtb2R1bGUpID0+ICh7IGRlZmF1bHQ6IG1vZHVsZS5DYWxjdWxhdG9yVGFiIH0pKSk7XG5jb25zdCBXb3JsZENsb2NrVGFiID0gbGF6eSgoKSA9PiBpbXBvcnQoJy4vY29tcG9uZW50cy93b3JsZENsb2NrJykudGhlbigobW9kdWxlKSA9PiAoeyBkZWZhdWx0OiBtb2R1bGUuV29ybGRDbG9ja1RhYiB9KSkpO1xuY29uc3QgQ2FsZW5kYXJUYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL2NhbGVuZGFyJykudGhlbigobW9kdWxlKSA9PiAoeyBkZWZhdWx0OiBtb2R1bGUuQ2FsZW5kYXJUYWIgfSkpKTtcbmNvbnN0IFNvbmdUYWIgPSBsYXp5KCgpID0+IGltcG9ydCgnLi9jb21wb25lbnRzL3NvbmcnKSk7XG5cbmZ1bmN0aW9uIHJlbmRlckxhenlBY3RpdmVUYWIoYWN0aXZlVGFiOiBNYXhFeHBhbmRUYWIsIGxvYWRpbmdGYWxsYmFjazogUmVhY3RFbGVtZW50LCBjb250ZW50UmVhZHk6IGJvb2xlYW4pOiBSZWFjdEVsZW1lbnQgfCBudWxsIHtcbiAgaWYgKCFjb250ZW50UmVhZHkpIHJldHVybiBsb2FkaW5nRmFsbGJhY2s7XG4gIGxldCBjb250ZW50OiBSZWFjdEVsZW1lbnQgfCBudWxsID0gbnVsbDtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ2FpQ2hhdCcpIGNvbnRlbnQgPSA8QWlDaGF0VGFiIC8+O1xuICBpZiAoYWN0aXZlVGFiID09PSAndG9kbycpIGNvbnRlbnQgPSA8VG9kb1RhYiAvPjtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ3VybEZhdm9yaXRlcycpIGNvbnRlbnQgPSA8VXJsRmF2b3JpdGVzVGFiIC8+O1xuICBpZiAoYWN0aXZlVGFiID09PSAnbG9jYWxGaWxlU2VhcmNoJykgY29udGVudCA9IDxMb2NhbEZpbGVTZWFyY2hUYWIgLz47XG4gIGlmIChhY3RpdmVUYWIgPT09ICdjbGlwYm9hcmRIaXN0b3J5JykgY29udGVudCA9IDxDbGlwYm9hcmRIaXN0b3J5VGFiIC8+O1xuICBpZiAoYWN0aXZlVGFiID09PSAnYWxidW0nKSBjb250ZW50ID0gPEFsYnVtVGFiIC8+O1xuICBpZiAoYWN0aXZlVGFiID09PSAnbWFpbCcpIGNvbnRlbnQgPSA8TWFpbFRhYiAvPjtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ21lbW8nKSBjb250ZW50ID0gPE1lbW9UYWIgLz47XG4gIGlmIChhY3RpdmVUYWIgPT09ICdjb3VudGRvd24nKSBjb250ZW50ID0gPENvdW50ZG93blRhYiAvPjtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ2FsYXJtJykgY29udGVudCA9IDxBbGFybVRhYiAvPjtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ3Rvb2xib3gnKSBjb250ZW50ID0gPFRvb2xib3hUYWIgLz47XG4gIGlmIChhY3RpdmVUYWIgPT09ICdtaW5pR2FtZScpIGNvbnRlbnQgPSA8TWluaUdhbWVUYWIgLz47XG4gIGlmIChhY3RpdmVUYWIgPT09ICdzdG9jaycpIGNvbnRlbnQgPSA8U3RvY2tUYWIgLz47XG4gIGlmIChhY3RpdmVUYWIgPT09ICdjbGknKSBjb250ZW50ID0gPENsaVRhYiAvPjtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ2NhbGN1bGF0b3InKSBjb250ZW50ID0gPENhbGN1bGF0b3JUYWIgLz47XG4gIGlmIChhY3RpdmVUYWIgPT09ICd3b3JsZENsb2NrJykgY29udGVudCA9IDxXb3JsZENsb2NrVGFiIC8+O1xuICBpZiAoYWN0aXZlVGFiID09PSAnY2FsZW5kYXInKSBjb250ZW50ID0gPENhbGVuZGFyVGFiIC8+O1xuICBpZiAoYWN0aXZlVGFiID09PSAnc29uZycpIGNvbnRlbnQgPSA8U29uZ1RhYiAvPjtcbiAgaWYgKGFjdGl2ZVRhYiA9PT0gJ3NldHRpbmdzJykgY29udGVudCA9IDxTZXR0aW5nc1RhYiAvPjtcbiAgcmV0dXJuIDxTdXNwZW5zZSBmYWxsYmFjaz17bG9hZGluZ0ZhbGxiYWNrfT57Y29udGVudH08L1N1c3BlbnNlPjtcbn1cblxuLyoqXG4gKiDmuLLmn5MgTWF4RXhwYW5kIOeahOaHkuWKoOi9veWGheWuue+8iOaAp+iDveaooeW8j++8ieOAglxuICovXG5leHBvcnQgZnVuY3Rpb24gTWF4RXhwYW5kQ29udGVudExhenkoKTogUmVhY3RFbGVtZW50IHtcbiAgcmV0dXJuIDxNYXhFeHBhbmRDb250ZW50U2hlbGwgcmVuZGVyQWN0aXZlVGFiPXtyZW5kZXJMYXp5QWN0aXZlVGFifSBwZXJmb3JtYW5jZU1vZGVFbmFibGVkIC8+O1xufVxuIl19

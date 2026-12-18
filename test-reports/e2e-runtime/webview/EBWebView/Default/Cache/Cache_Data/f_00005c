@@ -1,0 +1,487 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/expand/pages/SongTab/components/SongTab.tsx");const _jsxDEV = __vite__cjsImport9_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file SongTab.tsx
+* @description Expanded 歌曲 Tab — 三栏布局：左(封面+信息+控制) | 中(歌词) | 右(待办/时间/天气/倒计时)
+* @author 鸡哥
+*/
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { SvgIcon } from "/utils/SvgIcon/index.ts";
+import { formatTime } from "/utils/timeUtils/index.ts";
+import { abbreviateWeatherDescription } from "/utils/weatherText/index.ts";
+import { useSongTab } from "/components/states/expand/pages/SongTab/hooks/useSongTab.ts";
+import { formatCountdownRemaining } from "/components/states/expand/pages/SongTab/utils/songUtils.ts";
+import { KaraokeSyllableLine } from "/components/states/expand/pages/SongTab/components/KaraokeSyllableLine.tsx";
+import { MarqueeLyricText } from "/components/states/expand/pages/SongTab/components/MarqueeLyricText.tsx";
+import { WaveCanvas } from "/components/states/expand/pages/SongTab/components/WaveCanvas.tsx";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/expand/pages/SongTab/components/SongTab.tsx";
+import __vite__cjsImport9_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* 歌曲 Tab
+* @description 展开状态下三栏布局歌曲面板
+* @returns 歌曲面板
+*/
+export function SongTab() {
+	_s();
+	const { t } = useTranslation();
+	const { isMusicPlaying, isPlaying, mediaInfo, syncedLyrics, lyricsLoading, coverImage, dominantColor, weather, countdown, currentPositionMs, now, karaokeEnabled, timerRunning, timerMM, timerSS, dayName, hasLyrics, isIntro, lines, currentLine, hasSyllables, handlePlayPause, handlePrev, handleNext } = useSongTab();
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "expand-tab-panel ov-panel",
+		children: [
+			/* @__PURE__ */ _jsxDEV(WaveCanvas, {
+				color: dominantColor,
+				playing: isPlaying
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 74,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "ov-left",
+				children: [/* @__PURE__ */ _jsxDEV("div", {
+					className: `ov-disc ${isPlaying ? "spinning" : ""}`,
+					style: { "--disc-glow": `rgba(${dominantColor[0]}, ${dominantColor[1]}, ${dominantColor[2]}, 0.45)` },
+					children: /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-disc-cover",
+						style: coverImage ? { backgroundImage: `url(${coverImage})` } : undefined
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 81,
+						columnNumber: 11
+					}, this)
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 77,
+					columnNumber: 9
+				}, this), /* @__PURE__ */ _jsxDEV("div", {
+					className: "ov-meta",
+					children: [
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-meta-title",
+							children: mediaInfo.title || t("songTab.meta.notPlaying", { defaultValue: "未在播放" })
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 87,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-meta-artist",
+							children: mediaInfo.artist || ""
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 88,
+							columnNumber: 11
+						}, this),
+						mediaInfo.album && /* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-meta-album",
+							children: mediaInfo.album
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 89,
+							columnNumber: 31
+						}, this),
+						/* @__PURE__ */ _jsxDEV("div", {
+							className: "ov-controls",
+							children: [
+								/* @__PURE__ */ _jsxDEV("button", {
+									className: "ov-ctrl-btn",
+									onClick: (e) => {
+										e.stopPropagation();
+										handlePrev();
+									},
+									disabled: !isMusicPlaying,
+									title: t("songTab.controls.prev", { defaultValue: "上一曲" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: SvgIcon.PREVIOUS_SONG,
+										alt: t("songTab.controls.prev", { defaultValue: "上一曲" }),
+										className: "ov-ctrl-icon ov-ctrl-icon--sm"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 92,
+										columnNumber: 15
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 91,
+									columnNumber: 13
+								}, this),
+								/* @__PURE__ */ _jsxDEV("button", {
+									className: "ov-ctrl-btn ov-ctrl-play",
+									onClick: (e) => {
+										e.stopPropagation();
+										handlePlayPause();
+									},
+									disabled: !isMusicPlaying,
+									title: isPlaying ? t("songTab.controls.pause", { defaultValue: "暂停" }) : t("songTab.controls.play", { defaultValue: "播放" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: isPlaying ? SvgIcon.PAUSE : SvgIcon.CONTINUE,
+										alt: isPlaying ? t("songTab.controls.pause", { defaultValue: "暂停" }) : t("songTab.controls.play", { defaultValue: "播放" }),
+										className: "ov-ctrl-icon"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 95,
+										columnNumber: 15
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 94,
+									columnNumber: 13
+								}, this),
+								/* @__PURE__ */ _jsxDEV("button", {
+									className: "ov-ctrl-btn",
+									onClick: (e) => {
+										e.stopPropagation();
+										handleNext();
+									},
+									disabled: !isMusicPlaying,
+									title: t("songTab.controls.next", { defaultValue: "下一曲" }),
+									children: /* @__PURE__ */ _jsxDEV("img", {
+										src: SvgIcon.NEXT_SONG,
+										alt: t("songTab.controls.next", { defaultValue: "下一曲" }),
+										className: "ov-ctrl-icon ov-ctrl-icon--sm"
+									}, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 98,
+										columnNumber: 15
+									}, this)
+								}, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 97,
+									columnNumber: 13
+								}, this)
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 90,
+							columnNumber: 11
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 86,
+					columnNumber: 9
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 76,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "ov-center",
+				children: [
+					lyricsLoading && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-lrc-loading",
+						children: [
+							/* @__PURE__ */ _jsxDEV("span", { className: "ov-lrc-loading-dot" }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 108,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("span", { className: "ov-lrc-loading-dot" }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 109,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("span", { className: "ov-lrc-loading-dot" }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 110,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("span", {
+								className: "ov-lrc-loading-label",
+								children: t("songTab.lyrics.loading", { defaultValue: "正在加载歌词" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 111,
+								columnNumber: 13
+							}, this)
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 107,
+						columnNumber: 11
+					}, this),
+					!lyricsLoading && !hasLyrics && isMusicPlaying && /* @__PURE__ */ _jsxDEV("span", {
+						className: "ov-lrc-hint",
+						children: t("songTab.lyrics.empty", { defaultValue: "暂无歌词" })
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 114,
+						columnNumber: 60
+					}, this),
+					!isMusicPlaying && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-onboarding",
+						children: [
+							/* @__PURE__ */ _jsxDEV("div", {
+								className: "ov-onboarding-title",
+								children: t("songTab.onboarding.title", { defaultValue: "音乐总览" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 117,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("div", {
+								className: "ov-onboarding-desc",
+								children: t("songTab.onboarding.desc", { defaultValue: "播放音乐后，这里将展示实时信息" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 118,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("div", {
+								className: "ov-onboarding-features",
+								children: [/* @__PURE__ */ _jsxDEV("div", {
+									className: "ov-onboarding-feat",
+									children: [/* @__PURE__ */ _jsxDEV("span", { className: "ov-onboarding-dot" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 120,
+										columnNumber: 51
+									}, this), /* @__PURE__ */ _jsxDEV("span", { children: t("songTab.onboarding.feature1", { defaultValue: "封面碟片、实时歌词与频谱动画" }) }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 120,
+										columnNumber: 89
+									}, this)]
+								}, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 120,
+									columnNumber: 15
+								}, this), /* @__PURE__ */ _jsxDEV("div", {
+									className: "ov-onboarding-feat",
+									children: [/* @__PURE__ */ _jsxDEV("span", { className: "ov-onboarding-dot" }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 121,
+										columnNumber: 51
+									}, this), /* @__PURE__ */ _jsxDEV("span", { children: t("songTab.onboarding.feature2", { defaultValue: "时间、天气与倒计时一览" }) }, void 0, false, {
+										fileName: _jsxFileName,
+										lineNumber: 121,
+										columnNumber: 89
+									}, this)]
+								}, void 0, true, {
+									fileName: _jsxFileName,
+									lineNumber: 121,
+									columnNumber: 15
+								}, this)]
+							}, void 0, true, {
+								fileName: _jsxFileName,
+								lineNumber: 119,
+								columnNumber: 13
+							}, this),
+							/* @__PURE__ */ _jsxDEV("div", {
+								className: "ov-onboarding-hint",
+								children: t("songTab.onboarding.hint", { defaultValue: "播放任意歌曲即可开始" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 123,
+								columnNumber: 13
+							}, this)
+						]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 116,
+						columnNumber: 11
+					}, this),
+					isIntro && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-lrc-container",
+						children: [/* @__PURE__ */ _jsxDEV("img", {
+							src: SvgIcon.MUSIC,
+							alt: "",
+							className: "ov-lrc-intro-icon"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 128,
+							columnNumber: 13
+						}, this), syncedLyrics.slice(0, 2).map((line, i) => /* @__PURE__ */ _jsxDEV("div", {
+							className: "ov-lrc-line",
+							children: line.text
+						}, `intro-${i}`, false, {
+							fileName: _jsxFileName,
+							lineNumber: 130,
+							columnNumber: 15
+						}, this))]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 127,
+						columnNumber: 11
+					}, this),
+					hasLyrics && !isIntro && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-lrc-container",
+						children: lines.map((line) => /* @__PURE__ */ _jsxDEV("div", {
+							className: `ov-lrc-line ${line.isCurrent ? "current" : ""}`,
+							children: /* @__PURE__ */ _jsxDEV(MarqueeLyricText, { children: line.isCurrent && karaokeEnabled && hasSyllables && currentLine ? /* @__PURE__ */ _jsxDEV(KaraokeSyllableLine, {
+								syllables: currentLine.syllables,
+								lineStartMs: currentLine.time_ms,
+								posMs: currentPositionMs
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 145,
+								columnNumber: 21
+							}, this) : line.text }, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 143,
+								columnNumber: 17
+							}, this)
+						}, line.key, false, {
+							fileName: _jsxFileName,
+							lineNumber: 139,
+							columnNumber: 15
+						}, this))
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 137,
+						columnNumber: 11
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 105,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "ov-right",
+				children: [
+					/* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-time",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-time-clock",
+							children: formatTime(now)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 163,
+							columnNumber: 11
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-time-day",
+							children: dayName
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 164,
+							columnNumber: 11
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 162,
+						columnNumber: 9
+					}, this),
+					weather && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-weather",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-weather-temp",
+							children: [Math.round(weather.temperature), "°"]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 168,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-weather-desc",
+							children: abbreviateWeatherDescription(weather.description, t)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 169,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 167,
+						columnNumber: 11
+					}, this),
+					countdown.enabled && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-countdown",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-countdown-label",
+							children: countdown.label
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 174,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-countdown-value",
+							children: formatCountdownRemaining(countdown.targetDate, t)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 175,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 173,
+						columnNumber: 11
+					}, this),
+					timerRunning && /* @__PURE__ */ _jsxDEV("div", {
+						className: "ov-timer",
+						children: /* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-timer-value",
+							children: [
+								timerMM,
+								":",
+								timerSS
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 180,
+							columnNumber: 13
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 179,
+						columnNumber: 11
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 161,
+				columnNumber: 7
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 73,
+		columnNumber: 5
+	}, this);
+}
+_s(SongTab, "PJynzFiYBxIAdTbDHMOTpkftrug=", false, function() {
+	return [useTranslation, useSongTab];
+});
+_c = SongTab;
+var _c;
+$RefreshReg$(_c, "SongTab");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/expand/pages/SongTab/components/SongTab.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/expand/pages/SongTab/components/SongTab.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/expand/pages/SongTab/components/SongTab.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/expand/pages/SongTab/components/SongTab.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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QU0sV0FBVTtpQkFBbUIsNkJBQTZCLFFBQVEsYUFBYSxDQUFDO01BQVE7Ozs7Y0FDM0Y7Ozs7OztLQUVOLFVBQVUsV0FDVCx3QkFBQyxPQUFEO01BQUssV0FBVTtnQkFBZixDQUNFLHdCQUFDLFFBQUQ7T0FBTSxXQUFVO2lCQUFzQixVQUFVO01BQVk7Ozs7Z0JBQzVELHdCQUFDLFFBQUQ7T0FBTSxXQUFVO2lCQUFzQix5QkFBeUIsVUFBVSxZQUFZLENBQUM7TUFBUTs7OztjQUMzRjs7Ozs7O0tBRU4sZ0JBQ0Msd0JBQUMsT0FBRDtNQUFLLFdBQVU7Z0JBQ2Isd0JBQUMsUUFBRDtPQUFNLFdBQVU7aUJBQWhCO1FBQWtDO1FBQVE7UUFBRTtPQUFjOzs7Ozs7S0FDdkQ7Ozs7O0lBRUo7Ozs7OztFQUNGOzs7Ozs7QUFFVCIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJTb25nVGFiLnRzeCJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyIvKlxuICogZUlzbGFuZCAtIEEgc2xlZWssIEFwcGxlIER5bmFtaWMgSXNsYW5kIGluc3BpcmVkIGZsb2F0aW5nIHdpZGdldCBmb3IgV2luZG93cywgYnVpbHQgd2l0aCBFbGVjdHJvbi5cbiAqIGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTS9lSXNsYW5kXG4gKlxuICogQ29weXJpZ2h0IChDKSAyMDI2IEpOVE1UTVRNXG4gKiBDb3B5cmlnaHQgKEMpIDIwMjYgcHlpc2xhbmQuY29tXG4gKlxuICogT3JpZ2luYWwgYXV0aG9yOiBKTlRNVE1UTVtdKGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTSlcbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeVxuICogaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnlcbiAqIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yXG4gKiAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLlxuICpcbiAqIFRoaXMgcHJvZ3JhbSBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLFxuICogYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2ZcbiAqIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGVcbiAqIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuXG4gKi9cblxuLyoqXG4gKiBAZmlsZSBTb25nVGFiLnRzeFxuICogQGRlc2NyaXB0aW9uIEV4cGFuZGVkIOatjOabsiBUYWIg4oCUIOS4ieagj+W4g+WxgO+8muW3pijlsIHpnaIr5L+h5oGvK+aOp+WItikgfCDkuK0o5q2M6K+NKSB8IOWPsyjlvoXlip4v5pe26Ze0L+WkqeawlC/lgJLorqHml7YpXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IHVzZVRyYW5zbGF0aW9uIH0gZnJvbSAncmVhY3QtaTE4bmV4dCc7XG5pbXBvcnQgeyBTdmdJY29uIH0gZnJvbSAnLi4vLi4vLi4vLi4vLi4vLi4vdXRpbHMvU3ZnSWNvbic7XG5pbXBvcnQgeyBmb3JtYXRUaW1lIH0gZnJvbSAnLi4vLi4vLi4vLi4vLi4vLi4vdXRpbHMvdGltZVV0aWxzJztcbmltcG9ydCB7IGFiYnJldmlhdGVXZWF0aGVyRGVzY3JpcHRpb24gfSBmcm9tICcuLi8uLi8uLi8uLi8uLi8uLi91dGlscy93ZWF0aGVyVGV4dCc7XG5pbXBvcnQgeyB1c2VTb25nVGFiIH0gZnJvbSAnLi4vaG9va3MvdXNlU29uZ1RhYic7XG5pbXBvcnQgeyBmb3JtYXRDb3VudGRvd25SZW1haW5pbmcgfSBmcm9tICcuLi91dGlscy9zb25nVXRpbHMnO1xuaW1wb3J0IHsgS2FyYW9rZVN5bGxhYmxlTGluZSB9IGZyb20gJy4vS2FyYW9rZVN5bGxhYmxlTGluZSc7XG5pbXBvcnQgeyBNYXJxdWVlTHlyaWNUZXh0IH0gZnJvbSAnLi9NYXJxdWVlTHlyaWNUZXh0JztcbmltcG9ydCB7IFdhdmVDYW52YXMgfSBmcm9tICcuL1dhdmVDYW52YXMnO1xuaW1wb3J0IHR5cGUgeyBDU1NQcm9wZXJ0aWVzLCBSZWFjdEVsZW1lbnQgfSBmcm9tICdyZWFjdCc7XG5cbi8qKlxuICog5q2M5puyIFRhYlxuICogQGRlc2NyaXB0aW9uIOWxleW8gOeKtuaAgeS4i+S4ieagj+W4g+WxgOatjOabsumdouadv1xuICogQHJldHVybnMg5q2M5puy6Z2i5p2/XG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBTb25nVGFiKCk6IFJlYWN0RWxlbWVudCB7XG4gIGNvbnN0IHsgdCB9ID0gdXNlVHJhbnNsYXRpb24oKTtcbiAgY29uc3Qge1xuICAgIGlzTXVzaWNQbGF5aW5nLFxuICAgIGlzUGxheWluZyxcbiAgICBtZWRpYUluZm8sXG4gICAgc3luY2VkTHlyaWNzLFxuICAgIGx5cmljc0xvYWRpbmcsXG4gICAgY292ZXJJbWFnZSxcbiAgICBkb21pbmFudENvbG9yLFxuICAgIHdlYXRoZXIsXG4gICAgY291bnRkb3duLFxuICAgIGN1cnJlbnRQb3NpdGlvbk1zLFxuICAgIG5vdyxcbiAgICBrYXJhb2tlRW5hYmxlZCxcbiAgICB0aW1lclJ1bm5pbmcsXG4gICAgdGltZXJNTSxcbiAgICB0aW1lclNTLFxuICAgIGRheU5hbWUsXG4gICAgaGFzTHlyaWNzLFxuICAgIGlzSW50cm8sXG4gICAgbGluZXMsXG4gICAgY3VycmVudExpbmUsXG4gICAgaGFzU3lsbGFibGVzLFxuICAgIGhhbmRsZVBsYXlQYXVzZSxcbiAgICBoYW5kbGVQcmV2LFxuICAgIGhhbmRsZU5leHQsXG4gIH0gPSB1c2VTb25nVGFiKCk7XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cImV4cGFuZC10YWItcGFuZWwgb3YtcGFuZWxcIj5cbiAgICAgIDxXYXZlQ2FudmFzIGNvbG9yPXtkb21pbmFudENvbG9yfSBwbGF5aW5nPXtpc1BsYXlpbmd9IC8+XG4gICAgICB7LyogPT09PT09PT09PSDlt6bmoI/vvJrlsIHpnaIgKyDkv6Hmga8gKyDmjqfliLYgPT09PT09PT09PSAqL31cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3YtbGVmdFwiPlxuICAgICAgICA8ZGl2XG4gICAgICAgICAgY2xhc3NOYW1lPXtgb3YtZGlzYyAke2lzUGxheWluZyA/ICdzcGlubmluZycgOiAnJ31gfVxuICAgICAgICAgIHN0eWxlPXt7ICctLWRpc2MtZ2xvdyc6IGByZ2JhKCR7ZG9taW5hbnRDb2xvclswXX0sICR7ZG9taW5hbnRDb2xvclsxXX0sICR7ZG9taW5hbnRDb2xvclsyXX0sIDAuNDUpYCB9IGFzIENTU1Byb3BlcnRpZXN9XG4gICAgICAgID5cbiAgICAgICAgICA8ZGl2XG4gICAgICAgICAgICBjbGFzc05hbWU9XCJvdi1kaXNjLWNvdmVyXCJcbiAgICAgICAgICAgIHN0eWxlPXtjb3ZlckltYWdlID8geyBiYWNrZ3JvdW5kSW1hZ2U6IGB1cmwoJHtjb3ZlckltYWdlfSlgIH0gOiB1bmRlZmluZWR9XG4gICAgICAgICAgLz5cbiAgICAgICAgPC9kaXY+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3YtbWV0YVwiPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LW1ldGEtdGl0bGVcIj57bWVkaWFJbmZvLnRpdGxlIHx8IHQoJ3NvbmdUYWIubWV0YS5ub3RQbGF5aW5nJywgeyBkZWZhdWx0VmFsdWU6ICfmnKrlnKjmkq3mlL4nIH0pfTwvc3Bhbj5cbiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJvdi1tZXRhLWFydGlzdFwiPnttZWRpYUluZm8uYXJ0aXN0IHx8ICcnfTwvc3Bhbj5cbiAgICAgICAgICB7bWVkaWFJbmZvLmFsYnVtICYmIDxzcGFuIGNsYXNzTmFtZT1cIm92LW1ldGEtYWxidW1cIj57bWVkaWFJbmZvLmFsYnVtfTwvc3Bhbj59XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi1jb250cm9sc1wiPlxuICAgICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJvdi1jdHJsLWJ0blwiIG9uQ2xpY2s9eyhlKSA9PiB7IGUuc3RvcFByb3BhZ2F0aW9uKCk7IGhhbmRsZVByZXYoKTsgfX0gZGlzYWJsZWQ9eyFpc011c2ljUGxheWluZ30gdGl0bGU9e3QoJ3NvbmdUYWIuY29udHJvbHMucHJldicsIHsgZGVmYXVsdFZhbHVlOiAn5LiK5LiA5puyJyB9KX0+XG4gICAgICAgICAgICAgIDxpbWcgc3JjPXtTdmdJY29uLlBSRVZJT1VTX1NPTkd9IGFsdD17dCgnc29uZ1RhYi5jb250cm9scy5wcmV2JywgeyBkZWZhdWx0VmFsdWU6ICfkuIrkuIDmm7InIH0pfSBjbGFzc05hbWU9XCJvdi1jdHJsLWljb24gb3YtY3RybC1pY29uLS1zbVwiIC8+XG4gICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwib3YtY3RybC1idG4gb3YtY3RybC1wbGF5XCIgb25DbGljaz17KGUpID0+IHsgZS5zdG9wUHJvcGFnYXRpb24oKTsgaGFuZGxlUGxheVBhdXNlKCk7IH19IGRpc2FibGVkPXshaXNNdXNpY1BsYXlpbmd9IHRpdGxlPXtpc1BsYXlpbmcgPyB0KCdzb25nVGFiLmNvbnRyb2xzLnBhdXNlJywgeyBkZWZhdWx0VmFsdWU6ICfmmoLlgZwnIH0pIDogdCgnc29uZ1RhYi5jb250cm9scy5wbGF5JywgeyBkZWZhdWx0VmFsdWU6ICfmkq3mlL4nIH0pfT5cbiAgICAgICAgICAgICAgPGltZyBzcmM9e2lzUGxheWluZyA/IFN2Z0ljb24uUEFVU0UgOiBTdmdJY29uLkNPTlRJTlVFfSBhbHQ9e2lzUGxheWluZyA/IHQoJ3NvbmdUYWIuY29udHJvbHMucGF1c2UnLCB7IGRlZmF1bHRWYWx1ZTogJ+aaguWBnCcgfSkgOiB0KCdzb25nVGFiLmNvbnRyb2xzLnBsYXknLCB7IGRlZmF1bHRWYWx1ZTogJ+aSreaUvicgfSl9IGNsYXNzTmFtZT1cIm92LWN0cmwtaWNvblwiIC8+XG4gICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwib3YtY3RybC1idG5cIiBvbkNsaWNrPXsoZSkgPT4geyBlLnN0b3BQcm9wYWdhdGlvbigpOyBoYW5kbGVOZXh0KCk7IH19IGRpc2FibGVkPXshaXNNdXNpY1BsYXlpbmd9IHRpdGxlPXt0KCdzb25nVGFiLmNvbnRyb2xzLm5leHQnLCB7IGRlZmF1bHRWYWx1ZTogJ+S4i+S4gOabsicgfSl9PlxuICAgICAgICAgICAgICA8aW1nIHNyYz17U3ZnSWNvbi5ORVhUX1NPTkd9IGFsdD17dCgnc29uZ1RhYi5jb250cm9scy5uZXh0JywgeyBkZWZhdWx0VmFsdWU6ICfkuIvkuIDmm7InIH0pfSBjbGFzc05hbWU9XCJvdi1jdHJsLWljb24gb3YtY3RybC1pY29uLS1zbVwiIC8+XG4gICAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgPC9kaXY+XG4gICAgICA8L2Rpdj5cblxuICAgICAgey8qID09PT09PT09PT0g5Lit5qCP77ya5q2M6K+NID09PT09PT09PT0gKi99XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LWNlbnRlclwiPlxuICAgICAgICB7bHlyaWNzTG9hZGluZyAmJiAoXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi1scmMtbG9hZGluZ1wiPlxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwib3YtbHJjLWxvYWRpbmctZG90XCIgLz5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LWxyYy1sb2FkaW5nLWRvdFwiIC8+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJvdi1scmMtbG9hZGluZy1kb3RcIiAvPlxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwib3YtbHJjLWxvYWRpbmctbGFiZWxcIj57dCgnc29uZ1RhYi5seXJpY3MubG9hZGluZycsIHsgZGVmYXVsdFZhbHVlOiAn5q2j5Zyo5Yqg6L295q2M6K+NJyB9KX08L3NwYW4+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICl9XG4gICAgICAgIHshbHlyaWNzTG9hZGluZyAmJiAhaGFzTHlyaWNzICYmIGlzTXVzaWNQbGF5aW5nICYmIDxzcGFuIGNsYXNzTmFtZT1cIm92LWxyYy1oaW50XCI+e3QoJ3NvbmdUYWIubHlyaWNzLmVtcHR5JywgeyBkZWZhdWx0VmFsdWU6ICfmmoLml6DmrYzor40nIH0pfTwvc3Bhbj59XG4gICAgICAgIHshaXNNdXNpY1BsYXlpbmcgJiYgKFxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3Ytb25ib2FyZGluZ1wiPlxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi1vbmJvYXJkaW5nLXRpdGxlXCI+e3QoJ3NvbmdUYWIub25ib2FyZGluZy50aXRsZScsIHsgZGVmYXVsdFZhbHVlOiAn6Z+z5LmQ5oC76KeIJyB9KX08L2Rpdj5cbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3Ytb25ib2FyZGluZy1kZXNjXCI+e3QoJ3NvbmdUYWIub25ib2FyZGluZy5kZXNjJywgeyBkZWZhdWx0VmFsdWU6ICfmkq3mlL7pn7PkuZDlkI7vvIzov5nph4zlsIblsZXnpLrlrp7ml7bkv6Hmga8nIH0pfTwvZGl2PlxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi1vbmJvYXJkaW5nLWZlYXR1cmVzXCI+XG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3Ytb25ib2FyZGluZy1mZWF0XCI+PHNwYW4gY2xhc3NOYW1lPVwib3Ytb25ib2FyZGluZy1kb3RcIiAvPjxzcGFuPnt0KCdzb25nVGFiLm9uYm9hcmRpbmcuZmVhdHVyZTEnLCB7IGRlZmF1bHRWYWx1ZTogJ+Wwgemdouein+eJh+OAgeWunuaXtuatjOivjeS4jumikeiwseWKqOeUuycgfSl9PC9zcGFuPjwvZGl2PlxuICAgICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LW9uYm9hcmRpbmctZmVhdFwiPjxzcGFuIGNsYXNzTmFtZT1cIm92LW9uYm9hcmRpbmctZG90XCIgLz48c3Bhbj57dCgnc29uZ1RhYi5vbmJvYXJkaW5nLmZlYXR1cmUyJywgeyBkZWZhdWx0VmFsdWU6ICfml7bpl7TjgIHlpKnmsJTkuI7lgJLorqHml7bkuIDop4gnIH0pfTwvc3Bhbj48L2Rpdj5cbiAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi1vbmJvYXJkaW5nLWhpbnRcIj57dCgnc29uZ1RhYi5vbmJvYXJkaW5nLmhpbnQnLCB7IGRlZmF1bHRWYWx1ZTogJ+aSreaUvuS7u+aEj+atjOabsuWNs+WPr+W8gOWniycgfSl9PC9kaXY+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICl9XG4gICAgICAgIHtpc0ludHJvICYmIChcbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LWxyYy1jb250YWluZXJcIj5cbiAgICAgICAgICAgIDxpbWcgc3JjPXtTdmdJY29uLk1VU0lDfSBhbHQ9XCJcIiBjbGFzc05hbWU9XCJvdi1scmMtaW50cm8taWNvblwiIC8+XG4gICAgICAgICAgICB7c3luY2VkTHlyaWNzIS5zbGljZSgwLCAyKS5tYXAoKGxpbmUsIGkpID0+IChcbiAgICAgICAgICAgICAgPGRpdiBrZXk9e2BpbnRyby0ke2l9YH0gY2xhc3NOYW1lPVwib3YtbHJjLWxpbmVcIj5cbiAgICAgICAgICAgICAgICB7bGluZS50ZXh0fVxuICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICkpfVxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApfVxuICAgICAgICB7aGFzTHlyaWNzICYmICFpc0ludHJvICYmIChcbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LWxyYy1jb250YWluZXJcIj5cbiAgICAgICAgICAgIHtsaW5lcy5tYXAoKGxpbmUpID0+IChcbiAgICAgICAgICAgICAgPGRpdlxuICAgICAgICAgICAgICAgIGtleT17bGluZS5rZXl9XG4gICAgICAgICAgICAgICAgY2xhc3NOYW1lPXtgb3YtbHJjLWxpbmUgJHtsaW5lLmlzQ3VycmVudCA/ICdjdXJyZW50JyA6ICcnfWB9XG4gICAgICAgICAgICAgID5cbiAgICAgICAgICAgICAgICA8TWFycXVlZUx5cmljVGV4dD5cbiAgICAgICAgICAgICAgICAgIHtsaW5lLmlzQ3VycmVudCAmJiBrYXJhb2tlRW5hYmxlZCAmJiBoYXNTeWxsYWJsZXMgJiYgY3VycmVudExpbmUgPyAoXG4gICAgICAgICAgICAgICAgICAgIDxLYXJhb2tlU3lsbGFibGVMaW5lXG4gICAgICAgICAgICAgICAgICAgICAgc3lsbGFibGVzPXtjdXJyZW50TGluZS5zeWxsYWJsZXMhfVxuICAgICAgICAgICAgICAgICAgICAgIGxpbmVTdGFydE1zPXtjdXJyZW50TGluZS50aW1lX21zfVxuICAgICAgICAgICAgICAgICAgICAgIHBvc01zPXtjdXJyZW50UG9zaXRpb25Nc31cbiAgICAgICAgICAgICAgICAgICAgLz5cbiAgICAgICAgICAgICAgICAgICkgOiAoXG4gICAgICAgICAgICAgICAgICAgIGxpbmUudGV4dFxuICAgICAgICAgICAgICAgICAgKX1cbiAgICAgICAgICAgICAgICA8L01hcnF1ZWVMeXJpY1RleHQ+XG4gICAgICAgICAgICAgIDwvZGl2PlxuICAgICAgICAgICAgKSl9XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICl9XG4gICAgICA8L2Rpdj5cblxuICAgICAgey8qID09PT09PT09PT0g5Y+z5qCP77ya5pe26Ze0L+WkqeawlC/lgJLorqHml7Yv5b6F5YqeID09PT09PT09PT0gKi99XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LXJpZ2h0XCI+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3YtdGltZVwiPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LXRpbWUtY2xvY2tcIj57Zm9ybWF0VGltZShub3cpfTwvc3Bhbj5cbiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJvdi10aW1lLWRheVwiPntkYXlOYW1lfTwvc3Bhbj5cbiAgICAgICAgPC9kaXY+XG4gICAgICAgIHt3ZWF0aGVyICYmIChcbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LXdlYXRoZXJcIj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LXdlYXRoZXItdGVtcFwiPntNYXRoLnJvdW5kKHdlYXRoZXIudGVtcGVyYXR1cmUpfcKwPC9zcGFuPlxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwib3Ytd2VhdGhlci1kZXNjXCI+e2FiYnJldmlhdGVXZWF0aGVyRGVzY3JpcHRpb24od2VhdGhlci5kZXNjcmlwdGlvbiwgdCl9PC9zcGFuPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApfVxuICAgICAgICB7Y291bnRkb3duLmVuYWJsZWQgJiYgKFxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwib3YtY291bnRkb3duXCI+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJvdi1jb3VudGRvd24tbGFiZWxcIj57Y291bnRkb3duLmxhYmVsfTwvc3Bhbj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LWNvdW50ZG93bi12YWx1ZVwiPntmb3JtYXRDb3VudGRvd25SZW1haW5pbmcoY291bnRkb3duLnRhcmdldERhdGUsIHQpfTwvc3Bhbj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgKX1cbiAgICAgICAge3RpbWVyUnVubmluZyAmJiAoXG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi10aW1lclwiPlxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwib3YtdGltZXItdmFsdWVcIj57dGltZXJNTX06e3RpbWVyU1N9PC9zcGFuPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApfVxuICAgICAgPC9kaXY+XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXX0=

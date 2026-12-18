@@ -1,0 +1,12 @@
+[
+  {
+    "createdAt": 1780041872304,
+    "id": 1780041872304,
+    "text": "//插入排序\n#include<iostream>\n\nusing namespace std;\n\nconst int N = 1e5 + 10;\nint n;\nint a[N];\n\nvoid insert_sort()\n{\n\tfor(int i = 2; i <= n; i++)\n\t{\n\t\tint temp = a[i];\n\t\tint j = i - 1;\n\t\twhile(j >= 1 && a[j] > temp)\n\t\t{\n\t\t\ta[j + 1] = a[j];\n\t\t\tj--;\n\t\t}\n\t\t\n\t\ta[j + 1] = temp;\n\t}\n}\n\nint main()\n{\n\tcin >> n;\n\tfor(int i = 1; i <= n; i++)\n\t{\n\t\tcin >> a[i];\n\t}\n\t\n\tinsert_sort();\n\t\n\tfor(int i = 1; i <= n; i++)\n\t{\n\t\tcout << a[i] << \" \";\n\t}\n\t\n\tcout << endl;\n\treturn 0;\n }"
+  },
+  {
+    "createdAt": 1779010283521,
+    "id": 1779010283521,
+    "text": "========================================\n  FFmpeg Auto Installer\n                                                                                                                         正在写入 Web 请求                                                                                                          正在写入请求流... (已写入字节数: 10100486)"
+  }
+]

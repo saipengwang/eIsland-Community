@@ -1,0 +1,55 @@
+﻿
+D:\elsland\eIsland\src\renderer\components\states\guide\hooks\useGuideCardScroll.ts
+  77:0  error  Unexpected undescribed directive comment. Include descriptions to explain why the comment is necessary  eslint-comments/require-description
+  77:5  error  Definition for rule 'react-hooks/exhaustive-deps' was not found                                         react-hooks/exhaustive-deps
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\album\components\albumViewer.tsx
+   87:11  error  JSX props should not use arrow functions                                     react/jsx-no-bind
+   95:11  error  JSX props should not use arrow functions                                     react/jsx-no-bind
+  106:15  error  JSX props should not use arrow functions                                     react/jsx-no-bind
+  115:15  error  JSX props should not use arrow functions                                     react/jsx-no-bind
+  140:13  error  JSX props should not use arrow functions                                     react/jsx-no-bind
+  147:13  error  JSX props should not use arrow functions                                     react/jsx-no-bind
+  166:14  error  Do not nest ternary expressions                                              no-nested-ternary
+  168:17  error  Media elements such as <audio> and <video> must have a <track> for captions  jsx-a11y/media-has-caption
+  231:17  error  Do not nest ternary expressions                                              no-nested-ternary
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\album\hooks\useAlbumViewer.ts
+  204:15  error  Prefer await to then()/catch()/finally()  promise/prefer-await-to-then
+  206:8   error  Prefer await to then()/catch()/finally()  promise/prefer-await-to-then
+  221:17  error  Prefer await to then()/catch()/finally()  promise/prefer-await-to-then
+  223:10  error  Prefer await to then()/catch()/finally()  promise/prefer-await-to-then
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\clipBoardHistory\components\clipboardHistoryBulkBar.tsx
+  80:9  error  JSX props should not use arrow functions  react/jsx-no-bind
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\clipBoardHistory\components\clipboardHistoryHeader.tsx
+  72:15  error  JSX props should not use arrow functions  react/jsx-no-bind
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\mail\components\mailInboxList.tsx
+  70:11  error  JSX props should not use arrow functions  react/jsx-no-bind
+  73:11  error  JSX props should not use arrow functions  react/jsx-no-bind
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\setting\components\mail\mailSettingsSection.tsx
+  159:11   error  JSX props should not use arrow functions  react/jsx-no-bind
+  169:81   error  JSX props should not use arrow functions  react/jsx-no-bind
+  173:86   error  JSX props should not use arrow functions  react/jsx-no-bind
+  178:79   error  JSX props should not use arrow functions  react/jsx-no-bind
+  195:93   error  JSX props should not use arrow functions  react/jsx-no-bind
+  200:100  error  JSX props should not use arrow functions  react/jsx-no-bind
+  205:96   error  JSX props should not use arrow functions  react/jsx-no-bind
+  210:114  error  JSX props should not use arrow functions  react/jsx-no-bind
+  228:90   error  JSX props should not use arrow functions  react/jsx-no-bind
+  234:115  error  JSX props should not use arrow functions  react/jsx-no-bind
+  247:96   error  JSX props should not use arrow functions  react/jsx-no-bind
+  251:96   error  JSX props should not use arrow functions  react/jsx-no-bind
+  255:85   error  JSX props should not use arrow functions  react/jsx-no-bind
+  280:27   error  JSX props should not use arrow functions  react/jsx-no-bind
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\worldClock\components\worldClockCard.tsx
+  74:11  error  JSX props should not use arrow functions  react/jsx-no-bind
+  82:11  error  JSX props should not use arrow functions  react/jsx-no-bind
+  83:18  error  Do not nest ternary expressions           no-nested-ternary
+
+✖ 36 problems (36 errors, 0 warnings)
+

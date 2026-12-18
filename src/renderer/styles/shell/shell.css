@@ -1,0 +1,899 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file shell.css
+ * @description 灵动岛主体容器样式，包含 idle / hover 扩展状态的骨架样式
+ * @author 鸡哥
+ */
+
+/** 灵动岛主体容器 */
+.island-shell {
+  --shell-morph-duration: .68s;
+  --shell-pulse-duration: .55s;
+
+  /* 轮廓可见性：向内 1px 描边。向外描边会被原生 SetWindowRgn 圆角与 clip-path 裁掉，故必须 inset；
+     环色 / 强度由 --island-outline-rgb / --island-outline-alpha 控制（对比度不足时提升，关闭时置 0）。
+     抽成变量是为了让下方各状态规则（原本 box-shadow: none）继续保留描边。
+     模糊半径 1px 是圆弧抗锯齿：纯硬环（blur 0）在圆弧上相邻行出现硬跳变行（1x 6 行 / 1.5x 4 行，
+     过渡带 0px），呈明显阶梯锯齿；加 1px 模糊后硬跳变行归零、过渡带增至 2.3~3px。
+     alpha ×1.05 补偿羽化造成的峰值损失：实测无补偿时纯黑底对比度降到 3.00（刚好卡在 L2 阈值线上），
+     补偿后 1x 为 3.17（改前 3.20）、1.5x 为 3.52（改前 4.01），均不低于 L2 要求的 3.0。
+     alpha 为 0 时补偿后仍为 0，关闭语义不变。 */
+  --island-outline-shadow: inset 0 0 1px 1px rgb(var(--island-outline-rgb, 255, 255, 255), calc(var(--island-outline-alpha, .16) * 1.05));
+
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 260px;
+  height: 42px;
+  margin: 0 auto;
+  overflow: hidden;
+  cursor: default;
+  user-select: none;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+  box-shadow: 0 0 0 rgb(0 0 0 / 0%), var(--island-outline-shadow);
+  opacity: calc(var(--island-opacity, 100) / 100);
+  transition: width .4s ease,
+    height .4s ease,
+    border-radius .4s ease,
+    clip-path .4s ease,
+    padding .4s ease,
+    background .4s ease,
+    box-shadow .4s ease,
+    opacity .8s ease;
+  transform-origin: top center;
+  will-change: width, height, border-radius; /* 勿加 transform：形变动画后 Chromium 会保留放大的栅格比例，整岛文字发虚（#97） */
+  backface-visibility: hidden;
+
+}
+
+/* ── 灵动岛胶囊形态（pill） ── */
+
+.island-shell.shape-pill {
+  --shell-pill-radius: 21px;
+  --shell-pill-inset-block: 6px;
+  --shell-pill-inset-inline: 8px;
+
+  box-sizing: border-box;
+  cursor: grab;
+  border-radius: var(--shell-pill-radius);
+  transform-origin: center center;
+
+}
+
+.island-shell.shape-pill:active {
+  cursor: grabbing;
+
+}
+
+.island-shell.shape-pill.hover,
+.island-shell.shape-pill.lyricsTranslation {
+  --shell-pill-radius: 30px;
+  --shell-pill-inset-block: 6px;
+  --shell-pill-inset-inline: 13px;
+
+}
+
+/* 圆角半径不得超过半高，否则 clip-path 胶囊轮廓两端会画成斜切缺角 */
+.island-shell.shape-pill.notification,
+.island-shell.shape-pill.agent,
+.island-shell.shape-pill.stt {
+  --shell-pill-radius: 22px;
+  --shell-pill-inset-block: 4px;
+  --shell-pill-inset-inline: 20px;
+
+  width: 420px;
+  height: 44px;
+
+}
+
+.island-shell.shape-pill.cli {
+  --shell-pill-radius: 21px;
+  --shell-pill-inset-block: 4px;
+  --shell-pill-inset-inline: 20px;
+
+  width: 420px;
+
+}
+
+.island-shell.shape-pill.expanded,
+.island-shell.shape-pill.fileTransfer,
+.island-shell.shape-pill.maxExpand,
+.island-shell.shape-pill.guide,
+.island-shell.shape-pill.login,
+.island-shell.shape-pill.register,
+.island-shell.shape-pill.resetPassword,
+.island-shell.shape-pill.setPassword,
+.island-shell.shape-pill.payment,
+.island-shell.shape-pill.announcement,
+.island-shell.shape-pill.questionnaire,
+.island-shell.shape-pill[class~="musicProvidersLogin"] {
+  --shell-pill-radius: 34px;
+  --shell-pill-inset-block: 4px;
+  --shell-pill-inset-inline: 19px;
+
+}
+
+/** 语音球需要占满 42px 高度，轮廓留白移到两侧。 */
+.island-shell.shape-pill.agentVoiceInput {
+  --shell-pill-inset-block: 0;
+  --shell-pill-inset-inline: 21px;
+
+  width: 420px;
+  border-radius: var(--shell-pill-radius);
+
+}
+
+.island-shell.spring-animation {
+  transition: width .68s cubic-bezier(.22, 1, .36, 1),
+    height .68s cubic-bezier(.22, 1, .36, 1),
+    border-radius .68s cubic-bezier(.22, 1, .36, 1),
+    clip-path .68s cubic-bezier(.22, 1, .36, 1),
+    padding .68s cubic-bezier(.22, 1, .36, 1),
+    background .45s ease,
+    box-shadow .68s ease;
+
+}
+
+.island-shell::before {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgb(var(--color-text-rgb), .05) 0%,
+    transparent 50%,
+    rgb(0 0 0 / 10%) 100%
+  );
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .35s ease;
+  content: "";
+
+}
+
+.island-bg-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity .4s ease;
+
+}
+
+.island-bg-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  object-fit: cover;
+
+}
+
+.island-shell.hover {
+  width: 500px;
+  height: 60px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+  box-shadow: var(--island-outline-shadow);
+
+}
+
+.island-shell.hover::before {
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+/** 状态切换形变脉冲动画（通用兜底） */
+.island-shell.spring-animation.morphing {
+  animation: shell-morph var(--shell-pulse-duration) cubic-bezier(.25, 1, .5, 1);
+
+}
+
+/* 回弹保留压缩与恢复，不超出原生窗口当前/目标尺寸包络，避免 setShape 裁切边缘。 */
+@keyframes shell-morph {
+  0% { transform: scale(1); }
+  25% { transform: scale(.975, 1); }
+  55% { transform: scale(1, .993); }
+  80% { transform: scale(.998, 1); }
+  100% { transform: scale(1); }
+
+}
+
+/** idle → hover：横向弹性膨胀 */
+.island-shell.spring-animation.hover.morphing.from-idle {
+  animation: shell-expand-from-idle var(--shell-morph-duration) cubic-bezier(.25, 1, .45, 1);
+
+}
+
+@keyframes shell-expand-from-idle {
+  0% { transform: scaleX(.85) scaleY(1); }
+  35% { transform: scaleX(1) scaleY(.97); }
+  65% { transform: scaleX(.995) scaleY(1); }
+  100% { transform: scale(1); }
+
+}
+
+/** expanded / maxExpand → hover：收缩回弹 */
+.island-shell.spring-animation.hover.morphing.from-expanded,
+.island-shell.spring-animation.hover.morphing.from-maxExpand,
+.island-shell.spring-animation.hover.morphing.from-guide,
+.island-shell.spring-animation.hover.morphing.from-announcement,
+.island-shell.spring-animation.hover.morphing.from-questionnaire {
+  animation: shell-contract-to-hover var(--shell-morph-duration) cubic-bezier(.22, 1, .36, 1);
+
+}
+
+@keyframes shell-contract-to-hover {
+  0% { transform: scaleX(1) scaleY(.96); }
+  30% { transform: scaleX(.97) scaleY(1); }
+  60% { transform: scaleX(1) scaleY(.997); }
+  100% { transform: scale(1); }
+
+}
+
+/** idle → notification：弹性横向膨胀 + 纵向伸展 */
+.island-shell.spring-animation.notification.morphing.from-idle,
+.island-shell.spring-animation.agent.morphing.from-idle,
+.island-shell.spring-animation.stt.morphing.from-idle {
+  animation: shell-expand-to-notification var(--shell-morph-duration) cubic-bezier(.25, 1, .45, 1);
+
+}
+
+@keyframes shell-expand-to-notification {
+  0% { transform: scaleX(.86) scaleY(1); }
+  32% { transform: scaleX(1) scaleY(.974); }
+  60% { transform: scaleX(.996) scaleY(1); }
+  80% { transform: scaleX(1) scaleY(.999); }
+  100% { transform: scale(1); }
+
+}
+
+/** hover → notification：小幅纵向伸展 */
+.island-shell.spring-animation.notification.morphing.from-hover,
+.island-shell.spring-animation.agent.morphing.from-hover,
+.island-shell.spring-animation.stt.morphing.from-hover {
+  animation: shell-expand-notif-from-hover var(--shell-morph-duration) cubic-bezier(.25, 1, .45, 1);
+
+}
+
+@keyframes shell-expand-notif-from-hover {
+  0% { transform: scaleY(.92) scaleX(1); }
+  45% { transform: scaleY(1) scaleX(.99); }
+  75% { transform: scaleY(.997) scaleX(1); }
+  100% { transform: scale(1); }
+
+}
+
+/** notification → hover：收缩并轻微回弹 */
+.island-shell.spring-animation.hover.morphing.from-notification,
+.island-shell.spring-animation.hover.morphing.from-agent,
+.island-shell.spring-animation.hover.morphing.from-stt {
+  animation: shell-crossfade var(--shell-morph-duration) cubic-bezier(.22, 1, .36, 1);
+
+}
+
+@keyframes shell-crossfade {
+  0% { transform: scaleY(1) scaleX(.99); }
+  50% { transform: scaleY(.995) scaleX(1); }
+  100% { transform: scale(1); }
+
+}
+
+/** hover → idle：柔和收拢 */
+
+/* stylelint-disable selector-max-class -- 形变动画的状态组合选择器需精确限定 from/to 状态与形态，类数由状态机决定 */
+.island-shell.spring-animation.morphing.from-hover:where(.idle, .minimal, .lyrics, [class~="lyricsTranslation"], [class~="agentVoiceInput"]) {
+  animation: shell-shrink-to-idle var(--shell-morph-duration) cubic-bezier(.22, 1, .36, 1);
+
+}
+
+/** notification → idle：横向收拢 */
+.island-shell.spring-animation.morphing.from-notification:where(.idle, .minimal, .lyrics, [class~="lyricsTranslation"], [class~="agentVoiceInput"]),
+.island-shell.spring-animation.morphing.from-agent:where(.idle, .minimal, .lyrics, [class~="lyricsTranslation"], [class~="agentVoiceInput"]),
+.island-shell.spring-animation.morphing.from-stt:where(.idle, .minimal, .lyrics, [class~="lyricsTranslation"], [class~="agentVoiceInput"]) {
+  animation: shell-shrink-from-notification var(--shell-morph-duration) cubic-bezier(.22, 1, .36, 1);
+
+}
+
+/* stylelint-enable selector-max-class */
+
+@keyframes shell-shrink-from-notification {
+  0% { transform: scaleX(.92) scaleY(1); }
+  38% { transform: scaleX(1) scaleY(.99); }
+  68% { transform: scaleX(.998) scaleY(1); }
+  100% { transform: scale(1); }
+
+}
+
+@keyframes shell-shrink-to-idle {
+  0% { transform: scaleX(.92) scaleY(1); }
+  40% { transform: scaleX(1) scaleY(.99); }
+  70% { transform: scaleX(.998) scaleY(1); }
+  100% { transform: scale(1); }
+
+}
+
+/* ── 动画速度档位 ── */
+
+/** 慢速：基础过渡 */
+.island-shell.speed-slow {
+  --shell-morph-duration: 1.08s;
+  --shell-pulse-duration: .88s;
+
+  transition: width .64s ease,
+    height .64s ease,
+    border-radius .64s ease,
+    clip-path .64s ease,
+    padding .64s ease,
+    background .64s ease,
+    box-shadow .64s ease;
+
+}
+
+.island-shell.spring-animation.speed-slow {
+  transition: width 1.08s cubic-bezier(.22, 1, .36, 1),
+    height 1.08s cubic-bezier(.22, 1, .36, 1),
+    border-radius 1.08s cubic-bezier(.22, 1, .36, 1),
+    clip-path 1.08s cubic-bezier(.22, 1, .36, 1),
+    padding 1.08s cubic-bezier(.22, 1, .36, 1),
+    background .72s ease,
+    box-shadow 1.08s ease;
+
+}
+
+/** 快速：基础过渡 */
+.island-shell.speed-fast {
+  --shell-morph-duration: .34s;
+  --shell-pulse-duration: .28s;
+
+  transition: width .2s ease,
+    height .2s ease,
+    border-radius .2s ease,
+    clip-path .2s ease,
+    padding .2s ease,
+    background .2s ease,
+    box-shadow .2s ease;
+
+}
+
+.island-shell.spring-animation.speed-fast {
+  transition: width .34s cubic-bezier(.22, 1, .36, 1),
+    height .34s cubic-bezier(.22, 1, .36, 1),
+    border-radius .34s cubic-bezier(.22, 1, .36, 1),
+    clip-path .34s cubic-bezier(.22, 1, .36, 1),
+    padding .34s cubic-bezier(.22, 1, .36, 1),
+    background .22s ease,
+    box-shadow .34s ease;
+
+}
+
+/** Idle 内容 */
+.idle-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 0 16px;
+  white-space: nowrap;
+  animation: content-fade-in .45s cubic-bezier(.25, 1, .5, 1);
+
+}
+
+.island-shell.shape-pill .idle-content {
+  padding-inline: 8px;
+
+}
+
+@keyframes content-fade-in {
+  0% {
+    opacity: 0;
+    transform: scale(.92) translateY(4px);
+    filter: blur(2px);
+
+  }
+
+  50% {
+    opacity: .8;
+    filter: blur(0);
+
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+    filter: blur(0);
+
+  }
+
+}
+
+.island-shell.hover .idle-content {
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+/** Expanded 状态 - 单击展开后的快捷操作面板（860x120） */
+.island-shell.expanded,
+.island-shell.fileTransfer {
+  width: 860px;
+  height: 150px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+  box-shadow: var(--island-outline-shadow);
+
+}
+
+.island-shell.expanded::before,
+.island-shell.fileTransfer::before {
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+/** 最大展开模式 - 独立大面板（860x400） */
+.island-shell.maxExpand {
+  width: 860px;
+  height: 400px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+  box-shadow: var(--island-outline-shadow);
+
+}
+
+.island-shell.maxExpand::before {
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+/** 引导模式 - 与 maxExpand 同尺寸（860x400） */
+.island-shell.guide {
+  width: 860px;
+  height: 400px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+  box-shadow: var(--island-outline-shadow);
+
+}
+
+.island-shell.guide::before {
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+.island-shell.login,
+.island-shell.register,
+.island-shell.resetPassword,
+.island-shell.setPassword,
+.island-shell.payment,
+.island-shell.announcement,
+.island-shell.questionnaire,
+.island-shell.musicProvidersLogin {
+  width: 860px;
+  height: 400px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+  box-shadow: var(--island-outline-shadow);
+
+}
+
+.island-shell.login::before,
+.island-shell.register::before,
+.island-shell.resetPassword::before,
+.island-shell.setPassword::before,
+.island-shell.payment::before,
+.island-shell.announcement::before,
+.island-shell.questionnaire::before,
+.island-shell.musicProvidersLogin::before {
+  pointer-events: none;
+  opacity: 0;
+
+}
+
+.island-shell.notification,
+.island-shell.agent,
+.island-shell.stt {
+  width: 500px;
+  height: 88px;
+
+}
+
+/* pill 形态下通知卡窗口 420×44（宽度恢复、高度减半，见 geometry.rs state_size），shell 须同步，避免内容被窗口裁切 */
+
+/* CLI 态窗口物理尺寸为 notch 500×42 / pill 420×42（expandWindowLyrics），shell 高度须与窗口一致，避免内容截断 */
+.island-shell.cli {
+  width: 500px;
+  height: 42px;
+
+}
+
+.island-shell.lyrics {
+  width: 500px;
+  height: 42px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+
+}
+
+.island-shell.shape-pill.lyrics {
+  width: 420px;
+  border-radius: var(--shell-pill-radius);
+
+}
+
+.island-shell.lyricsTranslation {
+  width: 500px;
+  height: 60px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+
+}
+
+.island-shell.agentVoiceInput {
+  width: 500px;
+  height: 42px;
+  background: var(--color-island-bg);
+  border-radius: 0 0 22px 22px;
+
+}
+
+/** 分隔线 */
+.divider {
+  width: 1px;
+  height: 24px;
+  margin: 0 8px;
+  background: rgb(var(--color-text-rgb), .15);
+
+}
+
+.idle-album-cover {
+  flex-shrink: 0;
+  width: 30px;
+  height: 30px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  border-radius: 50%;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 30%);
+  transition: box-shadow .4s ease;
+  animation: idle-vinyl-spin 8s linear infinite;
+
+}
+
+.idle-album-cover.glowing {
+  animation: idle-vinyl-spin 8s linear infinite, idle-cover-glow 3s ease-in-out infinite;
+
+}
+
+@keyframes idle-cover-glow {
+  0%, 100% {
+    filter: brightness(.9);
+
+  }
+
+  50% {
+    filter: brightness(1);
+
+  }
+
+}
+
+.idle-album-cover.paused {
+  animation-play-state: paused;
+
+}
+
+@keyframes idle-vinyl-spin {
+  from {
+    transform: rotate(0deg);
+
+  }
+
+  to {
+    transform: rotate(360deg);
+
+  }
+
+}
+
+@keyframes idle-glow-pulse {
+  0%, 100% {
+    opacity: .6;
+    transform: scale(.8);
+
+  }
+
+  50% {
+    opacity: .9;
+    transform: scale(1.5);
+
+  }
+
+}
+
+/** Idle 专辑主题色光晕 */
+.idle-glow {
+  position: absolute;
+  inset: -50%;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 10% 50%, rgb(0 0 0 / 20%) 0%, transparent 50%);
+  opacity: 0;
+  transition: background .5s ease, opacity .5s ease;
+
+}
+
+.idle-glow.active {
+  opacity: 1;
+  transition: background .5s ease, opacity .5s ease;
+  animation: idle-glow-pulse 3s ease-in-out infinite;
+
+}
+
+.idle-glow.active.paused,
+.idle-album-cover.glowing.paused,
+.idle-album-cover.paused {
+  animation-play-state: paused;
+
+}
+
+/** 注册自定义角度属性用于 conic-gradient 旋转动画 */
+@property --glow-angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+
+}
+
+/** 音乐播放时的主题色描边光效 — 跑马灯旋转 */
+.island-shell.music-glow {
+  --glow-r: 0;
+  --glow-g: 0;
+  --glow-b: 0;
+
+}
+
+/** 旋转光带 — 利用 conic-gradient + mask 实现边框跑马灯 */
+.island-shell.music-glow::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  padding: 3px;
+  pointer-events: none;
+  background: conic-gradient(
+    from var(--glow-angle, 0deg),
+    transparent 0%,
+    rgb(var(--glow-r) var(--glow-g) var(--glow-b) / 5%) 5%,
+    rgb(var(--glow-r) var(--glow-g) var(--glow-b) / 70%) 12%,
+    rgb(var(--glow-r) var(--glow-g) var(--glow-b) / 5%) 19%,
+    transparent 30%
+  );
+  border-radius: inherit;
+  opacity: 1;
+  mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  transition: opacity 180ms ease;
+  animation: music-glow-rotate 2.5s linear infinite;
+  content: "";
+  mask-composite: exclude;
+  clip-path: inset(1px 0 0 0);
+
+}
+
+/** 跑马灯旋转动画 */
+@keyframes music-glow-rotate {
+  to {
+    --glow-angle: 360deg;
+
+  }
+
+}
+
+/** 音乐暂停时隐藏光带并保留恢复位置 */
+.island-shell.music-glow.music-paused::after {
+  opacity: 0;
+  animation-play-state: paused;
+
+}
+
+/**
+ * 反弧光带沿内缩 3px 的轮廓挖空；矩形边框会落在壳层裁切区域外。
+ * 肩部内轮廓半径为 19px，与 y=3 相交于 sqrt(19² - 13²) ≈ 13.856px。
+ */
+.island-shell.shape-notch.corners-concave.music-glow::after {
+  mask: none;
+  clip-path: shape(
+    evenodd from 0 1px,
+    hline to 100%,
+    vline to 100%,
+    hline to 0,
+    close,
+    move to 13.856px 3px,
+    hline to calc(100% - 13.856px),
+    arc to calc(100% - 19px) 16px of 19px ccw,
+    vline to calc(100% - 22px),
+    curve to calc(100% - 38px) calc(100% - 3px) with calc(100% - 19px) calc(100% - 11.506px) / calc(100% - 27.506px) calc(100% - 3px),
+    hline to 38px,
+    curve to 19px calc(100% - 22px) with 27.506px calc(100% - 3px) / 19px calc(100% - 11.506px),
+    vline to 16px,
+    arc to 13.856px 3px of 19px ccw,
+    close
+  );
+
+}
+
+/** 反弧形在原窗口内预留两侧肩部，裁切整个壳层以统一适配图片、视频和透明度。 */
+.island-shell.shape-notch.corners-concave {
+  padding-inline: 16px;
+  border-radius: 0;
+  clip-path: shape(
+    from 0 0,
+    hline to 100%,
+    curve to calc(100% - 16px) 16px with calc(100% - 8.837px) 0 / calc(100% - 16px) 7.163px,
+    vline to calc(100% - 22px),
+    curve to calc(100% - 38px) 100% with calc(100% - 16px) calc(100% - 9.849px) / calc(100% - 25.849px) 100%,
+    hline to 38px,
+    curve to 16px calc(100% - 22px) with 25.849px 100% / 16px calc(100% - 9.849px),
+    vline to 16px,
+    curve to 0 0 with 16px 7.163px / 8.837px 0,
+    close
+  );
+
+}
+
+/**
+ * 标准圆角直接用 border-radius 表达，不再叠加同构的 shape() 裁切。
+ * shape() 走 Mask 渲染路径，边缘只有 1-bit 硬裁剪、过渡带极窄（实测硬边列占 17%），
+ * 而 border-radius 走几何抗锯齿路径，过渡带宽一倍（硬边列降至 13%）。
+ * 两者轮廓逐像素等价（差异 < 0.05%），切换到反弧形时由 .corners-concave 接管裁切。
+ */
+.island-shell.shape-notch.corners-rounded {
+  padding-inline: 0;
+  border-radius: 0 0 22px 22px;
+
+}
+
+/** 胶囊轮廓与自身 border-radius 同构，交由 border-radius 裁切以获得几何抗锯齿。 */
+.island-shell.shape-pill:is(.corners-concave, .corners-rounded) {
+  padding-block: var(--shell-pill-inset-block);
+  padding-inline: var(--shell-pill-inset-inline);
+  border-radius: var(--shell-pill-radius);
+
+}
+
+/* ── minimal 多活动共存：舞台与分离角标 ── */
+
+/** 舞台占满窗口，岛体保持 margin:0 auto 居中，角标以窗口中线为基准贴两侧。 */
+.island-stage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+
+}
+
+/** 分离角标：34px 圆形按钮，背景与描边与岛体一致（shell 外可直接取 :root 轮廓变量）。 */
+.island-detached-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  cursor: pointer;
+  user-select: none;
+  background: var(--color-island-bg);
+  border: none;
+  border-radius: 50%;
+  box-shadow: inset 0 0 1px 1px rgb(var(--island-outline-rgb, 255, 255, 255), calc(var(--island-outline-alpha, .16) * 1.05));
+  opacity: calc(var(--island-opacity, 100) / 100);
+  transition: left .22s ease;
+  animation: detached-badge-in .3s ease;
+
+}
+
+/** 离场角标：主岛与角标互换后向岛体方向收缩淡出，与入场动画共同构成切换过渡。 */
+.island-detached-badge.leaving {
+  pointer-events: none;
+  animation: detached-badge-out .22s ease forwards;
+
+}
+
+/** 待审批红点：活动处于等待权限确认（最高相关性）时提示用户及时处理。 */
+.island-detached-badge-alert {
+  position: absolute;
+  top: 1px;
+  right: 1px;
+  width: 8px;
+  height: 8px;
+  pointer-events: none;
+  background: #ff5f57;
+  border-radius: 50%;
+  box-shadow: 0 0 4px rgb(255 95 87 / 80%);
+
+}
+
+.island-detached-badge-icon {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+/** 彩色品牌图标 / 视频来源图标 / 音乐封面不做单色化。 */
+.island-detached-badge-icon.no-filter {
+  filter: none;
+
+}
+
+.island-detached-badge-icon.cover {
+  border-radius: 50%;
+  object-fit: cover;
+  animation: idle-vinyl-spin 8s linear infinite;
+
+}
+
+/** 暂停时冻结角标封面旋转，与主岛专辑封面行为一致。 */
+.island-detached-badge-icon.cover.paused {
+  animation-play-state: paused;
+
+}
+
+.island-detached-badge-fallback {
+  font-size: 14px;
+  line-height: 1;
+  color: rgb(var(--color-text-rgb), .85);
+
+}
+
+/** 入场动画省略 to 帧，终值回落到元素自身 opacity（跟随 --island-opacity）。 */
+@keyframes detached-badge-in {
+  from {
+    opacity: 0;
+    transform: scale(.6);
+
+  }
+
+}
+
+/** 离场动画省略 from 帧，从元素当前 opacity / scale 起算。 */
+@keyframes detached-badge-out {
+  to {
+    opacity: 0;
+    transform: scale(.5);
+
+  }
+
+}

@@ -1,0 +1,131 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file weather-tab.css
+ * @description 天气 Tab 样式
+ */
+
+.weather-tab {
+  display: flex;
+  flex: 0 0 auto;
+  gap: 12px;
+  align-items: center;
+  color: var(--color-island-text);
+  white-space: nowrap;
+  transform: translateZ(0);
+  contain: layout paint;
+  backface-visibility: hidden;
+
+}
+
+.weather-tab-icon {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  transition: transform .2s ease;
+
+}
+
+.weather-tab-icon-clickable {
+  cursor: pointer;
+  border-radius: 8px;
+
+}
+
+.weather-tab-icon-clickable:hover {
+  transform: scale(1.1);
+
+}
+
+.weather-tab-icon-clickable:active {
+  transform: scale(.95);
+
+}
+
+.weather-tab-icon-spinning {
+  animation: weather-pulse .8s ease-in-out infinite;
+
+}
+
+@keyframes weather-pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(.7); }
+
+}
+
+.weather-tab-left {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+
+}
+
+.weather-tab-current {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+
+}
+
+.weather-tab-temp {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+
+}
+
+.weather-tab-location {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  align-items: center;
+
+}
+
+.weather-tab-divider {
+  width: 1px;
+  height: 28px;
+  background: rgb(var(--color-text-rgb), .2);
+
+}
+
+.weather-tab-forecast {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+}
+
+.weather-tab-forecast-icon {
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+
+}
+
+.weather-tab-forecast-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  white-space: nowrap;
+
+}

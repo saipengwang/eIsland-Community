@@ -1,0 +1,602 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ */
+
+/**
+ * @file settings-world-clock.css
+ * @description 世界时钟 Tab 样式 — 左侧边栏展开布局，实时时钟显示
+ */
+
+/* ══════════════════════════════════════
+   容器：默认全宽纵向，展开时横向分栏
+   ══════════════════════════════════════ */
+.world-clock-container {
+  position: relative;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  color: rgb(var(--color-text-rgb), .88);
+
+}
+
+/* ══════════════════════════════════════
+   左侧 侧边栏（时钟卡片列表）
+   ══════════════════════════════════════ */
+.world-clock-sidebar {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  transition: border-color .35s cubic-bezier(.4, 0, .2, 1);
+  border-right: 1px solid transparent;
+
+}
+
+.world-clock-sidebar--compact {
+  min-width: 240px;
+  border-right-color: rgb(var(--color-text-rgb), .06);
+
+}
+
+/* ══════════════════════════════════════
+   头部
+   ══════════════════════════════════════ */
+.world-clock-header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px 10px;
+
+}
+
+.world-clock-title {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+
+}
+
+.world-clock-add-btn {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .07);
+  border: none;
+  border-radius: 50%;
+  transition: background .18s, transform .25s;
+
+}
+
+.world-clock-add-btn-icon {
+  filter: brightness(0) invert(1);
+  width: 14px;
+  height: 14px;
+  opacity: .55;
+  transition: opacity .18s;
+
+}
+
+.world-clock-add-btn:hover {
+  background: rgb(var(--color-text-rgb), .12);
+
+}
+
+.world-clock-add-btn:hover .world-clock-add-btn-icon {
+  opacity: .85;
+
+}
+
+.world-clock-add-btn:active {
+  transform: scale(.9);
+
+}
+
+.world-clock-add-btn--active {
+  background: rgb(var(--color-text-rgb), .14);
+
+}
+
+.world-clock-add-btn--active .world-clock-add-btn-icon {
+  width: 12px;
+  height: 12px;
+  opacity: .45;
+
+}
+
+.world-clock-add-btn--active:hover .world-clock-add-btn-icon {
+  opacity: .65;
+
+}
+
+.world-clock-card-actions {
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity .18s ease, transform .22s ease, visibility 0s linear .22s;
+  transform: translateY(-50%) scale(.85);
+  visibility: hidden;
+
+}
+
+.world-clock-card:hover .world-clock-card-actions,
+.world-clock-card:has(:focus-visible) .world-clock-card-actions,
+.world-clock-card--remove-highlighted .world-clock-card-actions {
+  pointer-events: auto;
+  opacity: 1;
+  transition-delay: 0s;
+  transform: translateY(-50%) scale(1);
+  visibility: visible;
+
+}
+
+.world-clock-card-add-overview:hover:not(:disabled),
+.world-clock-card-add-overview.world-clock-card-add-overview--selected {
+  background: rgb(var(--color-accent-rgb, 59, 130, 246), .24);
+
+}
+
+.world-clock-card-add-overview--selected .world-clock-card-add-overview-icon {
+  opacity: .9;
+
+}
+
+.world-clock-card-add-overview:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+
+}
+
+/* ══════════════════════════════════════
+   时钟网格
+   ══════════════════════════════════════ */
+.world-clock-grid {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  align-content: start;
+  padding: 0 16px 16px;
+  overflow: hidden auto;
+
+}
+
+.world-clock-grid::-webkit-scrollbar {
+  width: 3px;
+
+}
+
+.world-clock-grid::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 2px;
+
+}
+
+/* ══════════════════════════════════════
+   时钟卡片
+   ══════════════════════════════════════ */
+.world-clock-card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px;
+  column-gap: 14px;
+  padding: 12px 14px 10px;
+  cursor: default;
+  background: rgb(var(--color-text-rgb), .04);
+  border-radius: 12px;
+  transition: background .18s, transform .2s, box-shadow .15s;
+
+}
+
+.world-clock-card:hover {
+  background: rgb(var(--color-text-rgb), .07);
+
+}
+
+.world-clock-card--selected {
+  background: rgb(var(--color-accent-rgb, 59, 130, 246), .08);
+
+}
+
+.world-clock-card--selected:hover {
+  background: rgb(var(--color-accent-rgb, 59, 130, 246), .12);
+
+}
+
+.world-clock-card-header {
+  display: flex;
+  grid-column: 1;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 4px;
+
+}
+
+.world-clock-country-flag {
+  flex-shrink: 0;
+  width: 18px;
+  height: 14px;
+  object-fit: contain;
+  border-radius: 2px;
+
+}
+
+.world-clock-country-flag.no-filter,
+[data-theme="light"] .world-clock-country-flag.no-filter {
+  filter: none;
+  opacity: 1;
+
+}
+
+.world-clock-card-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .7);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.world-clock-card-remove,
+.world-clock-card-add-overview,
+.world-clock-picker-remove {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .1);
+  border: none;
+  border-radius: 50%;
+  transition: background .15s;
+
+}
+
+.world-clock-card-remove,
+.world-clock-card-add-overview {
+  width: 26px;
+  height: 26px;
+
+}
+
+.world-clock-card-remove-icon,
+.world-clock-card-add-overview-icon,
+.world-clock-picker-remove-icon {
+  width: 10px;
+  height: 10px;
+  opacity: .5;
+  transition: opacity .15s;
+
+}
+
+.world-clock-card-remove-icon,
+.world-clock-card-add-overview-icon {
+  width: 14px;
+  height: 14px;
+
+}
+
+.world-clock-card-remove:hover,
+.world-clock-card--remove-highlighted .world-clock-card-remove,
+.world-clock-picker-remove:hover,
+.world-clock-picker-remove:focus-visible {
+  background: rgb(255 59 48 / 24%);
+
+}
+
+.world-clock-card:has(.world-clock-card-remove:hover),
+.world-clock-card--remove-highlighted {
+  box-shadow: inset 0 0 0 1px rgb(255 59 48 / 60%);
+
+}
+
+.world-clock-card-remove:hover .world-clock-card-remove-icon,
+.world-clock-card--remove-highlighted .world-clock-card-remove-icon,
+.world-clock-picker-remove:hover .world-clock-picker-remove-icon,
+.world-clock-picker-remove:focus-visible .world-clock-picker-remove-icon {
+  opacity: 1;
+
+}
+
+.world-clock-card-time {
+  grid-column: 1;
+  font-size: 32px;
+  font-weight: 200;
+  line-height: 1.15;
+  letter-spacing: -.02em;
+  color: rgb(var(--color-text-rgb), .92);
+  transition: font-size .35s cubic-bezier(.4, 0, .2, 1);
+  font-variant-numeric: tabular-nums;
+
+}
+
+.world-clock-card-meta {
+  display: flex;
+  grid-column: 1;
+  gap: 8px;
+  align-items: center;
+  margin-top: 4px;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .4);
+  transition: font-size .35s cubic-bezier(.4, 0, .2, 1);
+
+}
+
+/* 表盘复用每秒 tick，仅更新指针 transform，不添加独立定时器。 */
+.world-clock-card-dial {
+  position: relative;
+  box-sizing: border-box;
+  grid-column: 2;
+  grid-row: 1 / 4;
+  align-self: center;
+  width: 64px;
+  height: 64px;
+  pointer-events: none;
+  background: rgb(var(--color-text-rgb), .035);
+  border: 1px solid rgb(var(--color-text-rgb), .2);
+  border-radius: 50%;
+  transition: transform .22s ease;
+  will-change: transform;
+
+}
+
+.world-clock-card:hover .world-clock-card-dial,
+.world-clock-card:has(:focus-visible) .world-clock-card-dial,
+.world-clock-card--remove-highlighted .world-clock-card-dial {
+  transform: translateX(-36px);
+
+}
+
+.world-clock-card-hand {
+  position: absolute;
+  bottom: 50%;
+  left: 50%;
+  background: rgb(var(--color-text-rgb), .88);
+  border-radius: 2px;
+  transform-origin: 50% 100%;
+
+}
+
+.world-clock-card-hand--hour {
+  width: 3px;
+  height: 17px;
+  margin-left: -1.5px;
+
+}
+
+.world-clock-card-hand--minute {
+  width: 2px;
+  height: 24px;
+  margin-left: -1px;
+
+}
+
+.world-clock-card-hand--second {
+  width: 1px;
+  height: 26px;
+  margin-left: -.5px;
+  background: rgb(255 59 48);
+
+}
+
+.world-clock-card-dial::after {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 5px;
+  height: 5px;
+  background: rgb(255 59 48);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  content: "";
+
+}
+
+.world-clock-card-offset {
+  font-variant-numeric: tabular-nums;
+
+}
+
+.world-clock-card-dst {
+  color: rgb(var(--color-accent-rgb, 59, 130, 246), .7);
+
+}
+
+/* 侧边栏紧凑模式：仅水平压缩，垂直不变 */
+.world-clock-sidebar--compact .world-clock-card {
+  border-radius: 8px;
+
+}
+
+/* ══════════════════════════════════════
+   右侧 城市选择器面板
+   ══════════════════════════════════════ */
+.world-clock-picker-sidebar {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  width: 0;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  transition: width .35s cubic-bezier(.4, 0, .2, 1),
+    opacity .28s .06s cubic-bezier(.4, 0, .2, 1);
+
+}
+
+.world-clock-picker-sidebar--visible {
+  width: 260px;
+  pointer-events: auto;
+  opacity: 1;
+
+}
+
+.world-clock-picker-header {
+  display: flex;
+  flex-shrink: 0;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 8px 16px 10px;
+
+}
+
+.world-clock-picker-title {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: rgb(var(--color-text-rgb), .85);
+
+}
+
+.world-clock-picker-search {
+  padding: 8px 12px;
+  margin: 0 12px 8px;
+  font-size: 13px;
+  color: rgb(var(--color-text-rgb), .88);
+  background: rgb(var(--color-text-rgb), .04);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .18s;
+
+}
+
+.world-clock-picker-search::placeholder {
+  color: rgb(var(--color-text-rgb), .3);
+
+}
+
+.world-clock-picker-search:focus {
+  border-color: rgb(var(--color-accent-rgb, 59, 130, 246), .5);
+
+}
+
+.world-clock-picker-list {
+  flex: 1;
+  padding: 0 4px 8px;
+  overflow: hidden auto;
+
+}
+
+.world-clock-picker-list::-webkit-scrollbar {
+  width: 3px;
+
+}
+
+.world-clock-picker-list::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .1);
+  border-radius: 2px;
+
+}
+
+.world-clock-picker-empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+.world-clock-picker-item {
+  box-sizing: border-box;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  width: 100%;
+  padding: 8px 12px;
+  margin: 0 4px;
+  font-size: 13px;
+  color: rgb(var(--color-text-rgb), .88);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: background .15s;
+  content-visibility: auto;
+  contain-intrinsic-size: auto 32px;
+
+}
+
+.world-clock-picker-item:not(.world-clock-picker-item--added):hover {
+  background: rgb(var(--color-text-rgb), .06);
+
+}
+
+.world-clock-picker-select {
+  display: flex;
+  flex: 1;
+  gap: 8px;
+  align-items: center;
+  min-width: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+
+}
+
+.world-clock-picker-item--added .world-clock-picker-select {
+  cursor: default;
+  opacity: .35;
+
+}
+
+.world-clock-picker-item-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  font-weight: 500;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.world-clock-picker-item-tz {
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .35);
+  white-space: nowrap;
+
+}
+
+.world-clock-picker-remove-icon {
+  filter: brightness(0) invert(1);
+
+}
+
+[data-theme="light"] .world-clock-add-btn-icon,
+[data-theme="light"] .world-clock-picker-remove-icon {
+  filter: brightness(0) invert(0);
+
+}

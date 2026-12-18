@@ -1,0 +1,177 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file guide/lyric-mode.css
+ * @description 引导配置窗口 — 歌词模式设置步骤样式
+ * @author 鸡哥
+ */
+
+.guide-lyric-mode-content {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+
+}
+
+/* ===== Lyric Mode Card List ===== */
+
+.guide-lyric-mode-card-list {
+  display: flex;
+  gap: 16px;
+  margin-top: 8px;
+
+}
+
+.guide-lyric-mode-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: center;
+  width: 280px;
+  padding: 24px 20px 20px;
+  cursor: pointer;
+  background: rgb(255 255 255 / 4%);
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 14px;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+
+}
+
+.guide-lyric-mode-card:hover {
+  background: rgb(255 255 255 / 7%);
+  border-color: rgb(255 255 255 / 20%);
+
+}
+
+.guide-lyric-mode-card.selected {
+  background: rgb(255 255 255 / 10%);
+  border-color: rgb(255 255 255 / 60%);
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 30%);
+
+}
+
+/* ===== Lyric Mode Preview ===== */
+
+.guide-lyric-mode-preview {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+
+}
+
+.guide-lyric-mode-preview-box {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  width: 240px;
+  height: 110px;
+  padding: 10px 16px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 3%);
+  border: 1px solid rgb(255 255 255 / 8%);
+  border-radius: 10px;
+
+}
+
+/* ===== Lyric Lines ===== */
+
+.guide-lyric-mode-line {
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.guide-lyric-mode-line.dim {
+  color: rgb(255 255 255 / 20%);
+
+}
+
+.guide-lyric-mode-line.dimmer {
+  font-size: 11px;
+  color: rgb(255 255 255 / 10%);
+
+}
+
+.guide-lyric-mode-line.current {
+  font-size: 13px;
+  font-weight: 600;
+  color: rgb(255 255 255 / 85%);
+
+}
+
+/* ===== Karaoke Sweep Animation — 与实际歌词扫光完全一致 ===== */
+
+@property --guide-syl-prog {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+
+}
+
+.guide-lyric-mode-line.sweep {
+  --guide-syl-prog: 0%;
+
+  font-size: 13px;
+  font-weight: 600;
+  color: transparent;
+  background: linear-gradient(
+    to right,
+    rgb(var(--color-text-rgb), .95) var(--guide-syl-prog),
+    rgb(var(--color-text-rgb), .28) var(--guide-syl-prog)
+  );
+  animation: guide-lyric-sweep 2.8s ease-in-out infinite;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+}
+
+@keyframes guide-lyric-sweep {
+  0% { --guide-syl-prog: 0%; }
+  45% { --guide-syl-prog: 100%; }
+  55% { --guide-syl-prog: 100%; }
+  100% { --guide-syl-prog: 0%; }
+
+}
+
+/* ===== Card Text ===== */
+
+.guide-lyric-mode-card-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgb(255 255 255 / 85%);
+
+}
+
+.guide-lyric-mode-card-desc {
+  font-size: 12px;
+  line-height: 1.5;
+  color: rgb(255 255 255 / 40%);
+  text-align: center;
+
+}

@@ -1,0 +1,5 @@
+{
+  "cpu": "all",
+  "gpu": "gpu:1",
+  "disk": "all"
+}

@@ -1,0 +1,16 @@
+[
+  {
+    "enabled": true,
+    "icon": "../svg/app/PROLONGED_SITTING.svg",
+    "id": "1779010333329-afb3ge",
+    "intervalMinutes": 60,
+    "name": "起来动动"
+  },
+  {
+    "enabled": true,
+    "icon": "../svg/app/DRINKING_WATER.svg",
+    "id": "1779010333329-jiz81b",
+    "intervalMinutes": 120,
+    "name": "喝水"
+  }
+]

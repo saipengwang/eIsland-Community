@@ -1,0 +1,12 @@
+{
+  "enabled": false,
+  "events": [],
+  "hookScriptPath": "D:\\elsland\\eIsland\\src-tauri\\target\\debug\\eisland.exe",
+  "receiverRunning": true,
+  "receiverUrl": "http://127.0.0.1:17861/claude-code/hook",
+  "revision": 2,
+  "sessions": [],
+  "settingsPath": "C:\\Users\\saipeng\\.claude/settings.json",
+  "updatedAt": 1797079005383,
+  "version": 1
+}

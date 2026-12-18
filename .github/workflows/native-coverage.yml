@@ -1,0 +1,79 @@
+name: Native coverage
+
+'on':
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: Frontend coverage
+        run: node scripts/native/toolbox-coverage.mjs --scope refactor
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: frontend-coverage-report
+          path: reports/
+
+  native:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    env:
+      EISLAND_TEST_IDENTIFIER: eisland.refactor-test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: llvm-tools-preview
+      - name: Initialize temporary Cargo target
+        shell: pwsh
+        run: |
+          $target = Join-Path $env:RUNNER_TEMP 'eisland-refactor-coverage-target'
+          New-Item -ItemType Directory -Force -Path $target | Out-Null
+          "EISLAND_REFACTOR_RUST_TARGET_DIR=$target" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+      - uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: 'src-tauri -> ${{ env.EISLAND_REFACTOR_RUST_TARGET_DIR }}'
+      - name: Install cargo-llvm-cov
+        run: cargo install cargo-llvm-cov --locked --version 0.9.1
+      - name: Build renderer
+        run: npm run build:web
+      - name: Build packaged native resources
+        run: npm run plugins:build
+      - name: Prepare temporary signing identity
+        run: node scripts/test-signing.mjs prepare
+      - name: Instrument native sources
+        id: instrument
+        run: node scripts/native/toolbox-coverage.mjs --scope refactor --prepare
+      - name: Run desktop tests under instrumentation
+        shell: pwsh
+        run: |
+          node scripts/native/toolbox-coverage.mjs --scope refactor --env-pwsh | Out-String | Invoke-Expression
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run test:e2e
+      - name: Report native coverage
+        if: always() && steps.instrument.outcome == 'success'
+        run: node scripts/native/toolbox-coverage.mjs --scope refactor --report
+      - name: Cleanup temporary signing identity
+        if: always()
+        run: node scripts/test-signing.mjs cleanup
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: native-coverage-report
+          path: reports/

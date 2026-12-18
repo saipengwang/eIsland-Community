@@ -1,0 +1,215 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file expanded-base.css
+ * @description Expanded 基础容器与导航样式
+ */
+
+/** Expanded 内容容器 - 垂直布局：Tab 内容 + 底部导航点 */
+.expanded-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px 6px;
+  animation: expand-fade-in .3s cubic-bezier(.25, 1, .5, 1) forwards;
+
+}
+
+/** Expanded Tab 内容区域 */
+.expand-tab-content {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  overflow: hidden;
+
+}
+
+.expand-tab-transition {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+}
+
+.expand-tab-slide-right {
+  animation: expand-slide-right .2s ease-out forwards;
+
+}
+
+.expand-tab-slide-left {
+  animation: expand-slide-left .2s ease-out forwards;
+
+}
+
+@keyframes expand-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+
+  }
+
+}
+
+@keyframes expand-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+
+  }
+
+  to {
+    opacity: 1;
+    transform: translateX(0);
+
+  }
+
+}
+
+@keyframes expand-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+
+}
+
+/** Expanded Tab 面板通用容器 */
+.expand-tab-panel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+
+}
+
+/** Expanded 底部导航点容器 — 水平居中 */
+.expand-nav-dots {
+  display: flex;
+  flex-direction: row;
+  flex-shrink: 0;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  padding: 4px 0;
+
+}
+
+/** Expanded 单个导航点 */
+.expand-nav-dot {
+  width: 5px;
+  height: 5px;
+  padding: 0;
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .25);
+  border: none;
+  border-radius: 50%;
+  transition: background .25s ease,
+    transform .25s cubic-bezier(.25, 1, .5, 1),
+    box-shadow .25s ease;
+
+}
+
+.expand-nav-dot:hover {
+  background: rgb(var(--color-text-rgb), .5);
+  transform: scale(1.25);
+
+}
+
+.expand-nav-dot.active {
+  background: var(--color-island-text);
+  box-shadow: 0 0 6px rgb(var(--color-text-rgb), .5);
+  transform: scale(1.2);
+
+}
+
+/** Expanded 分隔线 */
+.expanded-divider {
+  flex-shrink: 0;
+  width: 1px;
+  height: 28px;
+  background: rgb(var(--color-text-rgb), .1);
+
+}
+
+.expanded-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: center;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 12px;
+  transition: background .3s ease,
+    transform .3s cubic-bezier(.25, 1, .5, 1);
+
+}
+
+.expanded-item:hover {
+  background: rgb(var(--color-text-rgb), .08);
+  transform: scale(1.04);
+
+}
+
+.expanded-item:active {
+  transform: scale(.95);
+
+}
+
+.expanded-item .label {
+  font-size: 10px;
+  letter-spacing: .5px;
+  color: rgb(var(--color-text-rgb), .5);
+  text-transform: uppercase;
+
+}
+
+.expanded-item .value {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--color-island-text);
+
+}
+
+/** Expanded 图标样式 */
+.expanded-icon {
+  width: 18px;
+  height: 18px;
+  opacity: .85;
+  transition: opacity .2s ease;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+.expanded-item:hover .expanded-icon {
+  opacity: 1;
+
+}

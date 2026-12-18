@@ -1,0 +1,13 @@
+{
+  "codexHookConfigured": false,
+  "enabled": false,
+  "events": [],
+  "heatmap": {},
+  "hookScriptPath": "",
+  "receiverRunning": true,
+  "receiverUrl": null,
+  "revision": 1,
+  "sessions": [],
+  "settingsPath": "C:\\Users\\saipeng\\.codex\\hooks.json",
+  "updatedAt": 1797079001804
+}

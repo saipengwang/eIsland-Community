@@ -1,0 +1,106 @@
+﻿
+D:\elsland\eIsland\src\renderer\api\ai\ollamaLocalAgent.ts
+   88:5   error  §3.3：对象简写属性必须放在其他属性之前。                                       project/shorthand-first
+   89:5   error  §3.3：对象简写属性必须放在其他属性之前。                                       project/shorthand-first
+  123:12  error  Returning an awaited promise is not allowed in this context  @typescript-eslint/return-await
+  136:12  error  Returning an awaited promise is not allowed in this context  @typescript-eslint/return-await
+  148:12  error  Returning an awaited promise is not allowed in this context  @typescript-eslint/return-await
+  246:52  error  Prefer await to then()/catch()/finally()                     promise/prefer-await-to-then
+  259:7   error  §3.3：对象简写属性必须放在其他属性之前。                                       project/shorthand-first
+
+D:\elsland\eIsland\src\renderer\components\components\DynamicIslandGuidePages\lyric-mode\components\lyricModeStep.tsx
+  48:1   error  Missing JSDoc @param "root0" declaration         jsdoc/require-param
+  48:1   error  Missing JSDoc @param "root0.lyrics" declaration  jsdoc/require-param
+  48:1   error  Missing JSDoc @returns declaration               jsdoc/require-returns
+  60:1   error  Missing JSDoc @param "root0" declaration         jsdoc/require-param
+  60:1   error  Missing JSDoc @param "root0.lyrics" declaration  jsdoc/require-param
+  60:1   error  Missing JSDoc @returns declaration               jsdoc/require-returns
+  72:1   error  Missing JSDoc @param "root0" declaration         jsdoc/require-param
+  72:1   error  Missing JSDoc @param "root0.onNext" declaration  jsdoc/require-param
+  72:1   error  Missing JSDoc @param "root0.onPrev" declaration  jsdoc/require-param
+  72:1   error  Missing JSDoc @returns declaration               jsdoc/require-returns
+  95:17  error  JSX props should not use arrow functions         react/jsx-no-bind
+
+D:\elsland\eIsland\src\renderer\components\components\DynamicIslandGuidePages\smtc-test\utils\smtcActions.ts
+   34:1   error  Missing JSDoc @param "info" declaration                                 jsdoc/require-param
+   34:1   error  Missing JSDoc @param "coverImage" declaration                           jsdoc/require-param
+   34:1   error  Missing JSDoc @param "dominantColor" declaration                        jsdoc/require-param
+   34:1   error  Missing JSDoc @param "sourceAppId" declaration                          jsdoc/require-param
+   34:1   error  Missing JSDoc @returns declaration                                      jsdoc/require-returns
+   45:5   error  §3.3：对象简写属性必须放在其他属性之前。                                                  project/shorthand-first
+   46:5   error  §3.3：对象简写属性必须放在其他属性之前。                                                  project/shorthand-first
+   48:5   error  §3.3：对象简写属性必须放在其他属性之前。                                                  project/shorthand-first
+   52:1   error  Missing JSDoc @param "thumbnail" declaration                            jsdoc/require-param
+   52:1   error  Missing JSDoc @param "hasThumbnail" declaration                         jsdoc/require-param
+   52:1   error  Missing JSDoc @returns declaration                                      jsdoc/require-returns
+   69:1   error  Missing JSDoc @returns declaration                                      jsdoc/require-returns
+   81:1   error  Missing JSDoc @param "info" declaration                                 jsdoc/require-param
+  114:36  error  Prefer await to then()/catch()/finally()                                promise/prefer-await-to-then
+  117:6   error  Prefer await to then()/catch()/finally()                                promise/prefer-await-to-then
+  118:53  error  Promise returned in function argument where a void return was expected  @typescript-eslint/no-misused-promises
+
+D:\elsland\eIsland\src\renderer\components\states\expand\pages\overviewTab\components\widgets\shortcutsWidget.tsx
+  44:1   error  Missing JSDoc @param "root0" declaration                                                                                                                                                           jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.apps" declaration                                                                                                                                                      jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.dragIndex" declaration                                                                                                                                                 jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.dragOverIndex" declaration                                                                                                                                             jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.onOpenApp" declaration                                                                                                                                                 jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.onDragStart" declaration                                                                                                                                               jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.onDragOver" declaration                                                                                                                                                jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.onDrop" declaration                                                                                                                                                    jsdoc/require-param
+  44:1   error  Missing JSDoc @param "root0.onDragEnd" declaration                                                                                                                                                 jsdoc/require-param
+  44:1   error  Missing JSDoc @returns declaration                                                                                                                                                                 jsdoc/require-returns
+  63:9   error  Visible, non-interactive elements with click handlers must have at least one keyboard listener                                                                                                     jsx-a11y/click-events-have-key-events
+  63:9   error  Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element  jsx-a11y/no-static-element-interactions
+  63:56  error  JSX props should not use arrow functions                                                                                                                                                           react/jsx-no-bind
+  71:11  error  Visible, non-interactive elements with click handlers must have at least one keyboard listener                                                                                                     jsx-a11y/click-events-have-key-events
+  71:11  error  Avoid non-native interactive elements. If using native HTML is not possible, add an appropriate role and support for tabbing, mouse, keyboard, and touch inputs to an interactive content element  jsx-a11y/no-static-element-interactions
+  73:13  error  JSX props should not use arrow functions                                                                                                                                                           react/jsx-no-bind
+  76:13  error  JSX props should not use arrow functions                                                                                                                                                           react/jsx-no-bind
+  77:13  error  JSX props should not use arrow functions                                                                                                                                                           react/jsx-no-bind
+  78:13  error  JSX props should not use arrow functions                                                                                                                                                           react/jsx-no-bind
+
+D:\elsland\eIsland\src\renderer\components\states\guide\hooks\useGuideNavigation.ts
+  52:1  error  Missing JSDoc @param "params.guidePages" declaration              jsdoc/require-param
+  52:1  error  Missing JSDoc @param "params.interactionCardsLength" declaration  jsdoc/require-param
+  52:1  error  Missing JSDoc @param "params.musicCardsLength" declaration        jsdoc/require-param
+  52:1  error  Missing JSDoc @param "params.toolCardsLength" declaration         jsdoc/require-param
+  52:1  error  Missing JSDoc @param "params.settingCardsLength" declaration      jsdoc/require-param
+  54:1  error  Missing @param "params.guidePages"                                jsdoc/check-param-names
+  54:1  error  Missing @param "params.interactionCardsLength"                    jsdoc/check-param-names
+  54:1  error  Missing @param "params.musicCardsLength"                          jsdoc/check-param-names
+  54:1  error  Missing @param "params.toolCardsLength"                           jsdoc/check-param-names
+  54:1  error  Missing @param "params.settingCardsLength"                        jsdoc/check-param-names
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\agent\utils\sessionUtils.ts
+  32:1  error  Missing JSDoc @param "params.sessionId" declaration              jsdoc/require-param
+  32:1  error  Missing JSDoc @param "params.streamingSessionIds" declaration    jsdoc/require-param
+  32:1  error  Missing JSDoc @param "params.webAccessPrompt" declaration        jsdoc/require-param
+  32:1  error  Missing JSDoc @param "params.localToolAccessPrompt" declaration  jsdoc/require-param
+  32:1  error  Missing JSDoc @param "params.session" declaration                jsdoc/require-param
+  34:1  error  Missing @param "params.sessionId"                                jsdoc/check-param-names
+  34:1  error  Missing @param "params.streamingSessionIds"                      jsdoc/check-param-names
+  34:1  error  Missing @param "params.webAccessPrompt"                          jsdoc/check-param-names
+  34:1  error  Missing @param "params.localToolAccessPrompt"                    jsdoc/check-param-names
+  34:1  error  Missing @param "params.session"                                  jsdoc/check-param-names
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\alarm\utils\alarmUtils.ts
+  31:1   error  Missing JSDoc @param "items" declaration  jsdoc/require-param
+  33:43  error  Prefer await to then()/catch()/finally()  promise/prefer-await-to-then
+  36:1   error  Missing JSDoc @param "items" declaration  jsdoc/require-param
+  36:1   error  Missing JSDoc @returns declaration        jsdoc/require-returns
+  52:1   error  Missing JSDoc @param "h" declaration      jsdoc/require-param
+  52:1   error  Missing JSDoc @param "m" declaration      jsdoc/require-param
+  52:1   error  Missing JSDoc @param "s" declaration      jsdoc/require-param
+  52:1   error  Missing JSDoc @returns declaration        jsdoc/require-returns
+  57:1   error  Missing JSDoc @param "list" declaration   jsdoc/require-param
+  57:1   error  Missing JSDoc @param "day" declaration    jsdoc/require-param
+  57:1   error  Missing JSDoc @returns declaration        jsdoc/require-returns
+
+D:\elsland\eIsland\src\renderer\components\states\maxExpand\components\todo\components\todoInputBar.tsx
+  60:9   error  JSX props should not use arrow functions  react/jsx-no-bind
+  69:13  error  JSX props should not use arrow functions  react/jsx-no-bind
+  83:13  error  JSX props should not use arrow functions  react/jsx-no-bind
+
+✖ 87 problems (87 errors, 0 warnings)
+

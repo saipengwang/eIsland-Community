@@ -1,0 +1,4606 @@
+{
+  "total": 2643,
+  "fileCount": 394,
+  "batches": [
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/appSettingsSection.tsx",
+        "total": 220,
+        "rules": {
+          "jsdoc/require-param": 110,
+          "jsdoc/check-param-names": 110
+        },
+        "lines": [
+          53,
+          55
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/themeSettingsPage.tsx",
+        "total": 112,
+        "rules": {
+          "jsdoc/require-param": 56,
+          "jsdoc/check-param-names": 56
+        },
+        "lines": [
+          123,
+          125
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/utils/albumUtils.ts",
+        "total": 50,
+        "rules": {
+          "jsdoc/require-param": 33,
+          "jsdoc/require-returns": 17
+        },
+        "lines": [
+          39,
+          50,
+          57,
+          65,
+          72,
+          79,
+          109,
+          115,
+          124,
+          135,
+          149,
+          157,
+          164,
+          206,
+          235,
+          293,
+          304,
+          317,
+          327,
+          346
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/memo/components/memoEditor.tsx",
+        "total": 45,
+        "rules": {
+          "jsdoc/require-param": 22,
+          "jsdoc/check-param-names": 22,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/memo/components/memoSidebar.tsx",
+        "total": 43,
+        "rules": {
+          "jsdoc/require-param": 21,
+          "jsdoc/check-param-names": 21,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/update/updateSettingsSection.tsx",
+        "total": 43,
+        "rules": {
+          "jsdoc/require-param": 20,
+          "jsdoc/check-param-names": 20,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          65,
+          67,
+          97,
+          181,
+          242
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesItem.tsx",
+        "total": 40,
+        "rules": {
+          "jsdoc/require-param": 20,
+          "jsdoc/check-param-names": 20
+        },
+        "lines": [
+          33,
+          35
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/api/user/userAccountApi.wallpaper.ts",
+        "total": 38,
+        "rules": {
+          "jsdoc/require-param": 19,
+          "jsdoc/check-param-names": 19
+        },
+        "lines": [
+          64,
+          66,
+          87,
+          89,
+          212,
+          214,
+          278,
+          280
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/components/eventStreamPanel.tsx",
+        "total": 36,
+        "rules": {
+          "jsdoc/require-param": 18,
+          "jsdoc/check-param-names": 18
+        },
+        "lines": [
+          36,
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/components/alarmSidebar.tsx",
+        "total": 34,
+        "rules": {
+          "jsdoc/require-param": 17,
+          "jsdoc/check-param-names": 17
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/decrypt/qrcDes.ts",
+        "total": 33,
+        "rules": {
+          "jsdoc/require-param": 23,
+          "jsdoc/require-returns": 9,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          28,
+          89,
+          100,
+          107,
+          114,
+          122,
+          174,
+          201,
+          224,
+          314,
+          328,
+          344,
+          357
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/utils/clipboardHistoryUtils.ts",
+        "total": 31,
+        "rules": {
+          "jsdoc/require-param": 20,
+          "jsdoc/require-returns": 11
+        },
+        "lines": [
+          30,
+          35,
+          43,
+          64,
+          69,
+          77,
+          93,
+          103,
+          110,
+          117,
+          126,
+          134,
+          150
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/components/sessionSidebar.tsx",
+        "total": 30,
+        "rules": {
+          "jsdoc/require-param": 15,
+          "jsdoc/check-param-names": 15
+        },
+        "lines": [
+          32,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/calcDisplay.tsx",
+        "total": 24,
+        "rules": {
+          "jsdoc/require-param": 12,
+          "jsdoc/check-param-names": 12
+        },
+        "lines": [
+          49,
+          51
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/positionSettingsPage.tsx",
+        "total": 24,
+        "rules": {
+          "jsdoc/require-param": 12,
+          "jsdoc/check-param-names": 12
+        },
+        "lines": [
+          48,
+          50
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/components/alarmEditor.tsx",
+        "total": 23,
+        "rules": {
+          "jsdoc/require-param": 22,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/ai/aiSettingsSection.tsx",
+        "total": 23,
+        "rules": {
+          "jsdoc/require-param": 11,
+          "jsdoc/check-param-names": 11,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          74,
+          76,
+          604
+        ]
+      },
+      {
+        "path": "src/renderer/api/miniGame/miniGameScoreApi.ts",
+        "total": 22,
+        "rules": {
+          "jsdoc/require-param": 17,
+          "jsdoc/require-returns": 5
+        },
+        "lines": [
+          56,
+          84,
+          97,
+          110,
+          125,
+          138
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchConfigPanel.tsx",
+        "total": 22,
+        "rules": {
+          "jsdoc/require-param": 21,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoItem.tsx",
+        "total": 22,
+        "rules": {
+          "jsdoc/require-param": 21,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoList.tsx",
+        "total": 22,
+        "rules": {
+          "jsdoc/require-param": 21,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/components/announcementHeader.tsx",
+        "total": 20,
+        "rules": {
+          "jsdoc/require-param": 10,
+          "jsdoc/check-param-names": 10
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/hideProcessSettingsPage.tsx",
+        "total": 20,
+        "rules": {
+          "jsdoc/require-param": 10,
+          "jsdoc/check-param-names": 10
+        },
+        "lines": [
+          45,
+          47
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesImportExportPanel.tsx",
+        "total": 20,
+        "rules": {
+          "jsdoc/require-param": 10,
+          "jsdoc/check-param-names": 10
+        },
+        "lines": [
+          32,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/appleMusic.ts",
+        "total": 19,
+        "rules": {
+          "jsdoc/require-param": 11,
+          "jsdoc/require-returns": 7,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25,
+          54,
+          68,
+          96,
+          136,
+          156,
+          184,
+          207
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandAgentProcessComponents/todo/utils/todoIcons.tsx",
+        "total": 19,
+        "rules": {
+          "jsdoc/require-param": 12,
+          "jsdoc/require-returns": 7
+        },
+        "lines": [
+          31,
+          34,
+          43,
+          52,
+          61,
+          92,
+          101
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/hooks/useTodos.ts",
+        "total": 19,
+        "rules": {
+          "jsdoc/require-param": 18,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33,
+          128,
+          133,
+          138,
+          144,
+          152,
+          159,
+          168,
+          173,
+          182,
+          197,
+          205
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/components/webAccessPanel.tsx",
+        "total": 18,
+        "rules": {
+          "jsdoc/require-param": 16,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          47,
+          145
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumOverview.tsx",
+        "total": 18,
+        "rules": {
+          "jsdoc/require-param": 17,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/settingsPageNavigation.tsx",
+        "total": 18,
+        "rules": {
+          "jsdoc/require-param": 9,
+          "jsdoc/check-param-names": 9
+        },
+        "lines": [
+          45,
+          47,
+          74,
+          76
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/dynamicIslandBackground.tsx",
+        "total": 17,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 8,
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          42,
+          44
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/utils/worldClockUtils.ts",
+        "total": 17,
+        "rules": {
+          "jsdoc/require-param": 12,
+          "jsdoc/require-returns": 5
+        },
+        "lines": [
+          39,
+          44,
+          55,
+          88,
+          96,
+          179
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/components/announcementVideo.tsx",
+        "total": 16,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 8
+        },
+        "lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/components/guideFooter.tsx",
+        "total": 16,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 8
+        },
+        "lines": [
+          41,
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryItemRow.tsx",
+        "total": 16,
+        "rules": {
+          "jsdoc/require-param": 15,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/urlParserSettingsPage.tsx",
+        "total": 16,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 8
+        },
+        "lines": [
+          55,
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesFolderPanel.tsx",
+        "total": 16,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 8
+        },
+        "lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesInputBar.tsx",
+        "total": 16,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 8
+        },
+        "lines": [
+          31,
+          33
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/components/dynamicIslandStateContent.tsx",
+        "total": 15,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/check-param-names": 7,
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          57,
+          59
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/components/announcementBody.tsx",
+        "total": 15,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/check-param-names": 7
+        },
+        "lines": [
+          35,
+          37,
+          61
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumGridItem.tsx",
+        "total": 15,
+        "rules": {
+          "jsdoc/require-param": 13,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          33,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumHeader.tsx",
+        "total": 15,
+        "rules": {
+          "jsdoc/require-param": 14,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/notification/notificationContent.tsx",
+        "total": 15,
+        "rules": {
+          "jsdoc/require-param": 14,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          50
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/utils/cliFormatters.ts",
+        "total": 14,
+        "rules": {
+          "jsdoc/require-param": 9,
+          "jsdoc/require-returns": 5
+        },
+        "lines": [
+          30,
+          36,
+          44,
+          49,
+          65
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/layoutPreviewSettingsPage.tsx",
+        "total": 14,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/check-param-names": 7
+        },
+        "lines": [
+          41,
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/utils/todoCalendarUtils.ts",
+        "total": 14,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/require-returns": 6
+        },
+        "lines": [
+          29,
+          34,
+          42,
+          47,
+          57,
+          65
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/components/alarmCard.tsx",
+        "total": 13,
+        "rules": {
+          "jsdoc/require-param": 11,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          33,
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/calculatorUtils.ts",
+        "total": 13,
+        "rules": {
+          "project/method-jsdoc": 13
+        },
+        "lines": [
+          74,
+          81,
+          90,
+          103,
+          110,
+          116,
+          125,
+          151,
+          159,
+          167,
+          173,
+          180,
+          184
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/utils/board.ts",
+        "total": 13,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 6
+        },
+        "lines": [
+          34,
+          41,
+          59,
+          69,
+          127,
+          134,
+          146
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/components/gameGomokuBoard.tsx",
+        "total": 13,
+        "rules": {
+          "jsdoc/require-param": 12,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          46
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/mail/mailSettingsSection.tsx",
+        "total": 13,
+        "rules": {
+          "jsdoc/require-param": 12,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          86
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/hooks/useGuideCardScroll.ts",
+        "total": 12,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/check-param-names": 6
+        },
+        "lines": [
+          45,
+          47
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumViewer.tsx",
+        "total": 12,
+        "rules": {
+          "jsdoc/require-param": 10,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          35,
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryBulkBar.tsx",
+        "total": 12,
+        "rules": {
+          "jsdoc/require-param": 11,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryHeader.tsx",
+        "total": 12,
+        "rules": {
+          "jsdoc/require-param": 11,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/mail/components/mailInboxList.tsx",
+        "total": 12,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/check-param-names": 6
+        },
+        "lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/components/worldClockCard.tsx",
+        "total": 12,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/check-param-names": 6
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumViewer.ts",
+        "total": 11,
+        "rules": {
+          "jsdoc/require-param": 10,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32,
+          136,
+          144,
+          155,
+          163,
+          244
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoInputBar.tsx",
+        "total": 11,
+        "rules": {
+          "jsdoc/require-param": 10,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/ollamaLocalAgent.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 5
+        },
+        "lines": [
+          36,
+          66,
+          110,
+          121,
+          132,
+          144
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/lyric-mode/components/lyricModeStep.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          48,
+          60,
+          72
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/utils/smtcActions.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          34,
+          52,
+          69,
+          81
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/shortcutsWidget.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 9,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          44
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/hooks/useGuideNavigation.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          52,
+          54
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/utils/sessionUtils.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          32,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/utils/alarmUtils.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          31,
+          36,
+          52,
+          57
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumSelectionBar.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 9,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/calculatorHistory.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          69,
+          70
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/mail/components/mailAccountTabs.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          30,
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/about/components/aboutSettingsPageDots.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          41,
+          44
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/ai/aiSettingsPageDots.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          55,
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/appSettingsPageDots.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          55,
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/test/wallpaperMarketSection.test.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 10
+        },
+        "lines": [
+          62
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/update/updateSettingsPageDots.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          55,
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/stock/config/klineChartOptions.ts",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          40,
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/questionnaire/components/questionnaireQuestion.tsx",
+        "total": 10,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 5
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/todoWidget.tsx",
+        "total": 9,
+        "rules": {
+          "jsdoc/require-param": 8,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/utils/chatUtils.ts",
+        "total": 9,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 4,
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          31,
+          83,
+          103,
+          118,
+          129
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/hooks/useAlarmState.ts",
+        "total": 9,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          93,
+          201,
+          240,
+          246,
+          254
+        ]
+      },
+      {
+        "path": "src/renderer/utils/theme/index.ts",
+        "total": 9,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          44,
+          49,
+          56,
+          61,
+          142,
+          153
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandAgentInputBall/components/liquidOrbCanvas.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandAgentProcessComponents/thinking/components/thinkingReasoning.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          33,
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/utils/agentRunnerPreparation.ts",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-description": 4,
+          "jsdoc/require-returns": 3,
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          48,
+          71,
+          101,
+          112
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/hooks/useAnnouncementToc.ts",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32,
+          43,
+          45,
+          84
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/hooks/useExpandWheelNav.ts",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 8
+        },
+        "lines": [
+          42
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/utils/pomodoro.ts",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          29,
+          42,
+          56
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/components/messageTimeline.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/coordinateGraph.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          43,
+          44
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/matrixEditor.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          34,
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/expressionUtils.ts",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 4
+        },
+        "lines": [
+          113,
+          122,
+          157,
+          166
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/formulaKatexCompiler.ts",
+        "total": 8,
+        "rules": {
+          "project/method-jsdoc": 8
+        },
+        "lines": [
+          83,
+          87,
+          91,
+          102,
+          115,
+          130,
+          201,
+          207
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/components/game2048Board.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          72
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchQueryRow.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 7,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/mail/components/mailHeaderActions.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/behaviorSettingsPage.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          44,
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoTitleInput.tsx",
+        "total": 8,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/check-param-names": 4
+        },
+        "lines": [
+          38,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/spotify.ts",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25,
+          270,
+          299
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/components/markdownSiteLink.tsx",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          71
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumGridConfig.ts",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/utils/test/board.test.ts",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          61
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/screenshotSettingsPage.tsx",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          45,
+          47
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/tagInput.tsx",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          61
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoHeader.tsx",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoSubItem.tsx",
+        "total": 7,
+        "rules": {
+          "jsdoc/require-param": 6,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/api/user/userAccountApi.auth.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          216,
+          220
+        ]
+      },
+      {
+        "path": "src/renderer/api/user/userAccountApi.feedback.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          69,
+          71
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/shape/components/shapeStep.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-returns": 3,
+          "jsdoc/require-param": 3
+        },
+        "lines": [
+          33,
+          45,
+          63
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/components/DynamicIslandQuestionnaireBanner/components/questionnaireBanner.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          32,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandSharedWaveEffect/components/waveEffect.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          33,
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/agentUsageTab/utils/agentUsageUtils.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          151,
+          155
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/utils/album.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          29,
+          54,
+          75
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/components/guideStaticPage.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          50,
+          52
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyrics/components/karaokeSyllableLine.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          36,
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyrics/components/scrollingText.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          36,
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/utils/chatHelpers.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-returns": 3,
+          "jsdoc/require-param": 3
+        },
+        "lines": [
+          32,
+          41,
+          108,
+          121
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/components/wheelPicker.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/hooks/useWheelPicker.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumSelection.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/calculatorSidebar.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          44
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/formulaExpression.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          52,
+          54
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/matrixCell.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          30,
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/components/calendarHolidayDetails.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          19,
+          21
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/components/cliDetailsPage.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          28
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/components/cliProviderSwitch.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          32,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/utils/board.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          29,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/utils/test/ai.test.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          43,
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/stock/components/stockKlineChart.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          40,
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoScheduleEditor.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesHeader.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          31,
+          33
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/hooks/useWheelNavigation.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 5,
+          "jsdoc/check-param-names": 1
+        },
+        "lines": [
+          78,
+          80
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/sliderCaptcha/sliderCaptchaContent.tsx",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/check-param-names": 3
+        },
+        "lines": [
+          36,
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/utils/SvgIcon/dev-icon.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          122,
+          129,
+          135
+        ]
+      },
+      {
+        "path": "src/renderer/utils/performanceMonitorColors.ts",
+        "total": 6,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 3
+        },
+        "lines": [
+          72,
+          79,
+          91
+        ]
+      },
+      {
+        "path": "scripts/check-i18n-completeness.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          64,
+          74
+        ]
+      },
+      {
+        "path": "src/renderer/api/announcement/announcementApi.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-jsdoc": 4,
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          43,
+          52,
+          60,
+          69,
+          80
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/moeKoe.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-returns": 2,
+          "jsdoc/require-param": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25,
+          44,
+          103
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/matcher.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26,
+          78,
+          101
+        ]
+      },
+      {
+        "path": "src/renderer/api/weather/adcodeApi.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          96,
+          98,
+          152
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/github/components/githubStep.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/standaloneWindowViewport.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2,
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          83,
+          85
+        ]
+      },
+      {
+        "path": "src/renderer/components/config/dynamicIslandUpdateSource.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-description": 3,
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34,
+          48,
+          57,
+          81
+        ]
+      },
+      {
+        "path": "src/renderer/components/config/test/dynamicIslandUpdateSource.test.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumMetaPanel.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/hooks/useGame2048Engine.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          50
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/hooks/useGameGomokuEngine.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          49
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchResults.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchRootRow.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperMarketSection.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          66
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/utils/todoUtils.ts",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          31,
+          43,
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/maxExpandContentShell.tsx",
+        "total": 5,
+        "rules": {
+          "jsdoc/require-param": 4,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          63
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/mihtnelisAgentStream.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-jsdoc": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          168,
+          204,
+          254,
+          290
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/decrypt/inflate.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-tag-names": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          27,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/appleMusic.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-tag-names": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          25,
+          150
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandAgentProcessComponents/todo/components/todoList.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/language/components/languageStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/components/marqueeText.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/components/smtcStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-white-list/components/whitelistStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/sponsors/components/sponsorStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/theme/components/themeStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/update/components/updateStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/welcome/components/welcomeStep.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandProcessIndicator/components/processIndicator.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/alarmWidget.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33,
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/pages/lyric/components/silkyWave.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          31,
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/pages/time/components/actionButtons.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/pages/time/components/mediaButtons.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          37,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/pages/time/components/timeTab.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          35,
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/components/markdownCodeBlock.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          62
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/hooks/test/useWheelPicker.test.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          69,
+          77,
+          87
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumViewerActions.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/complexCalculator.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          34,
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/equationSolver.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          35,
+          36
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/graphSetResults.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          34,
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/matrixCalculator.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          39,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/unitConversion.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          35,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/formulaKatexPosition.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          76,
+          78
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/utils/heatmapGrid.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          62
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/utils/random.ts",
+        "total": 4,
+        "rules": {
+          "project/method-jsdoc": 3,
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          27,
+          35,
+          41,
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/utils/ai.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          574
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/mail/components/emptyMailGuide.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/mail/components/mailReader.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          31,
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/about/aboutSettingsSection.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          127,
+          129
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/autostartSettingsPage.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/expandLayoutSettingsPage.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          38,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/languageSettingsPage.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          35,
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/maxExpandLayoutSettingsPage.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          38,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/preview/musicBgWavePreview.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          38,
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/utils/performanceSettings.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          31,
+          38,
+          52
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/downloadToolSection.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/fileCompressionToolSection.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          74
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/formatFactoryToolSection.tsx",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 3,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          91
+        ]
+      },
+      {
+        "path": "src/renderer/components/test/elementHarness.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-jsdoc": 4
+        },
+        "lines": [
+          53,
+          66,
+          67,
+          68
+        ]
+      },
+      {
+        "path": "src/renderer/utils/SvgIcon/country-icon.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          76,
+          83
+        ]
+      },
+      {
+        "path": "src/renderer/utils/audio/alarmSound.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/check-param-names": 2
+        },
+        "lines": [
+          163,
+          165
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/utils/lrcParser/index.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          87,
+          120
+        ]
+      },
+      {
+        "path": "web/eisland-web-docs/src/.vuepress/utils/simplexFlow.ts",
+        "total": 4,
+        "rules": {
+          "jsdoc/require-jsdoc": 4
+        },
+        "lines": [
+          71,
+          120,
+          127,
+          134
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/customDirectAgent.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          46,
+          83
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/decrypt/krc.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/check-tag-names": 1,
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          26,
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/decrypt/test/inflate.test.ts",
+        "total": 3,
+        "rules": {
+          "project/method-jsdoc": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35,
+          68,
+          89
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/index.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-returns": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26,
+          119,
+          128
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/qqmusic.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-jsdoc": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26,
+          242,
+          273
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/sodaMusic.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-jsdoc": 2,
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26,
+          86,
+          108
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/translation.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-description": 3
+        },
+        "lines": [
+          30,
+          35,
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandProcessIndicator/hooks/useProcessIndicator.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/islandClockContent.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-returns": 2,
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          35,
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/albumCarouselWidget.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          45
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/breakReminderWidget.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/urlFavoritesWidget.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/components/miniIsland.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/components/miniMusicIsland.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/components/miniSettingIsland.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/components/miniToolIsland.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/utils/guideContentUtils.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1,
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          32,
+          53
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/hooks/useChatSend.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          104
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/utils/graphSetUtils.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          96
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/utils/position.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          29
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchHeader.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperContributionSection.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-returns": 2,
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          98,
+          222
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/pluginMarket/wallpaperEditSection.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          56
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/softwareToolSection.tsx",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/utils/logger/index.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-jsdoc": 3
+        },
+        "lines": [
+          41,
+          45,
+          49
+        ]
+      },
+      {
+        "path": "src/renderer/utils/weatherText/index.ts",
+        "total": 3,
+        "rules": {
+          "jsdoc/require-param": 2,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          29
+        ]
+      },
+      {
+        "path": "scripts/lint/project-rules.mjs",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-jsdoc": 2
+        },
+        "lines": [
+          97,
+          167
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/index.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-jsdoc": 2
+        },
+        "lines": [
+          134,
+          167
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/qqmusic.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/check-tag-names": 1,
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          26,
+          184
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/sodaMusic.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/check-tag-names": 1,
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          26,
+          84
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/netease.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-jsdoc": 2
+        },
+        "lines": [
+          94,
+          109
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/request.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-jsdoc": 2
+        },
+        "lines": [
+          30,
+          58
+        ]
+      },
+      {
+        "path": "src/renderer/api/user/userAccountApi.client.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          69
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandAgentInputBall/hooks/test/useWebGPURendererRuntime.test.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "project/method-jsdoc": 1
+        },
+        "lines": [
+          147,
+          172
+        ]
+      },
+      {
+        "path": "src/renderer/components/config/dynamicIslandBackgroundMedia.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-description": 2
+        },
+        "lines": [
+          51,
+          82
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandEscapeNavigation.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-description": 2
+        },
+        "lines": [
+          44,
+          67
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/utils/agentMode.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-description": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          29
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/utils/test/agentRunnerEventHandler.test.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          95
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/worldClockWidget.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 2
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/components/hoverContent.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/components/hoverForm.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/hooks/useHover.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/hover/pages/time/components/countdownEdit.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/check-param-names": 1
+        },
+        "lines": [
+          41,
+          45
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/idle/components/idleForm.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/idle/hooks/useIdle.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/idle/idleContent.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/idle/utils/padZero.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          27
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/components/chatInputBar.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          125
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/config/overviewAlarmConfig.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumDrag.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calculator/components/historyMath.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/check-param-names": 1
+        },
+        "lines": [
+          31,
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/calendar/utils/calendarScrollDamping.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 2
+        },
+        "lines": [
+          41,
+          74
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/cli/hooks/useCliEvents.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/hooks/useGame2048Keyboard.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 2
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/2048/utils/storage.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30,
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/games/gomoku/utils/storage.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/utils/localFileSearchUtils.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          27
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/preview/overviewPreview.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/check-param-names": 1
+        },
+        "lines": [
+          70,
+          72
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/music/musicSettingsSection.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          53
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/config/test/settingsTabConfig.test.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          245
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/hooks/useSettingsVideo.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/stock/components/stockMetrics.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/check-param-names": 1
+        },
+        "lines": [
+          34,
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/utils/downloadFormatters.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          59
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/urlFavorites/components/urlFavoritesStatus.tsx",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/check-param-names": 1
+        },
+        "lines": [
+          30,
+          32
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/maxExpandContentEagerLoader.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          35,
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/store/constants/defaults.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-returns": 2
+        },
+        "lines": [
+          29,
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/weatherSlice.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/utils/backgroundVideoPlayback.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          27
+        ]
+      },
+      {
+        "path": "src/renderer/utils/userAccount/index.ts",
+        "total": 2,
+        "rules": {
+          "jsdoc/require-param": 1,
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/api/ai/tencentRealtimeStt.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          56
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcApi.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          24
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/decrypt/qrc.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/parsers.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/kugou.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/providers/netease.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/karaoke/types.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/kugou.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          90
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/lrclib.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/moeKoe.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/providers/spotifyTotp.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          26
+        ]
+      },
+      {
+        "path": "src/renderer/api/lyrics/lrcs/normal/searchTypes.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/check-tag-names": 1
+        },
+        "lines": [
+          25
+        ]
+      },
+      {
+        "path": "src/renderer/api/tools/toolboxSoftwareApi.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/api/weather/weatherApi.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          208
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/language/hooks/useLanguageSelect.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/lyric-mode/hooks/useLyricModeSetting.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/shape/hooks/useShapeSetting.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          37
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/hooks/useMarqueeOverflow.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/hooks/useSmtcAccentColor.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-test/hooks/useSmtcTest.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/smtc-white-list/hooks/useWhitelistSelect.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/theme/hooks/useThemeSetting.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/DynamicIslandGuidePages/update/hooks/useUpdateSourceSelect.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/standaloneWindowBackground.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/components/standaloneWindowChrome.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          39
+        ]
+      },
+      {
+        "path": "src/renderer/components/config/dynamicIslandStateConfig.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          197
+        ]
+      },
+      {
+        "path": "src/renderer/components/config/dynamicIslandWindowUtils.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          27
+        ]
+      },
+      {
+        "path": "src/renderer/components/config/standaloneWindowAuth.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          29
+        ]
+      },
+      {
+        "path": "src/renderer/components/dynamicIsland.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          43
+        ]
+      },
+      {
+        "path": "src/renderer/components/dynamicIslandGuide.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          49
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useClaudeCliSessionStatus.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          67
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useDynamicIslandShell.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          68
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandAutoDim.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandBackgroundMediaController.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          53
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandBackgroundVideoSync.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandDominantColor.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandHoverInteraction.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          58
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandNotificationSubscriptions.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandNowPlayingSync.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          97
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/hooks/useIslandRuntimeRefs.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          51
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandSettingsSync.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          68
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandShellPresentation.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          55
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandStartupAnnouncements.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          93
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandStateBridges.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandTimeStrings.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          44
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useIslandTimerAndAlarm.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          62
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useMailVerificationCodeWatcher.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          61
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useSplash.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useSplashFadeOut.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          29
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useSplashVideo.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          29
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useStandaloneWindowBackgroundSettingsSync.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          61
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useStandaloneWindowBackgroundVideoSync.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          45
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useStandaloneWindowShell.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          56
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useStandaloneWindowTabSync.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/hooks/useTraeIslandBridge.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          55
+        ]
+      },
+      {
+        "path": "src/renderer/components/splashScreen.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/components/standaloneWindow.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/agentVoiceInputContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/components/agentVoiceInputView.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/hooks/useAgentVoiceInputAutoScroll.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/hooks/useAgentVoiceInputRuntime.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          49
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/utils/agentVoiceInputAudio.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          27
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agentVoiceInput/utils/agentVoiceInputPcm.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/agentContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          39
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/components/agentContentView.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/hooks/useAgentAuthDecision.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/hooks/useAgentAutoScroll.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/hooks/useAgentDisplayState.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          50
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/hooks/useAgentRunner.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          58
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/utils/agentRunnerEventHandler.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          50
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/agent/utils/renderInlineMarkdown.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          29
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/announcement/announcementContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          102
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/hooks/useExpandNavLayout.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/mokugyoWidget.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/pomodoroWidget.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          107
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/pages/overviewTab/components/widgets/songWidget.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          39
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/expand/utils/test/getNavLabel.test.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/guide/guideContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          49
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/hover/pages/time/components/toolButtons.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/idle/utils/checkP0Count.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          27
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyricsTranslation/components/albumCover.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyricsTranslation/components/beijingClock.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyricsTranslation/components/glowBackground.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          37
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/lyricsTranslation/components/lyricsTranslationContentView.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyricsTranslation/components/lyricsWithTranslation.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyricsTranslation/lyricsTranslationContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/lyrics/lyricsContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/agent/hooks/useChatState.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          172
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/components/alarmTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/alarm/hooks/useOverviewAlarmConfig.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/components/albumTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/test/useAlbumItemsRuntime.test.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-param": 1
+        },
+        "lines": [
+          111
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/album/hooks/useAlbumItems.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          53
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/components/clipboardHistoryTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/hooks/useClipboardHistoryFeedback.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          31
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/hooks/useClipboardHistoryItems.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/clipBoardHistory/hooks/useClipboardHistorySelection.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/components/localFileSearchTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/localFileSearch/hooks/useLocalFileSearch.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/memo/components/memoEditorEmpty.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          30
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/memo/components/memoTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/albumSettingsPage.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          77
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/performanceMonitorSettingsPage.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          144
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/setting/components/app/components/performanceSettingsPage.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          42
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/stock/utils/theme.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          27
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/components/states/maxExpand/components/todo/components/todoTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/encodingServiceToolSection.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          48
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/fileServiceToolSection.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          39
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/networkServiceToolSection.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          54
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/components/translateToolSection.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          119
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/hooks/useDownloadTasks.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          38
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/tools/hooks/useTranslateTool.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          46
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/components/worldClockTab.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          40
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/hooks/useCitiesPersistence.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          33
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/components/worldClock/hooks/useWorldClockState.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/maxExpandContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          41
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/maxExpandContentEager.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          74
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/maxExpand/maxExpandContentLazy.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          77
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/musicProvidersLogin/components/musicProvidersLoginContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          32
+        ]
+      },
+      {
+        "path": "src/renderer/components/states/stt/sttContent.tsx",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          34
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/aiSlice.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          400
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/islandSlice.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          57
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/notificationSlice.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/pomodoroSlice.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          37
+        ]
+      },
+      {
+        "path": "src/renderer/store/slices/timerSlice.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          36
+        ]
+      },
+      {
+        "path": "src/renderer/store/utils/aiChatStorage.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-description": 1
+        },
+        "lines": [
+          117
+        ]
+      },
+      {
+        "path": "src/renderer/utils/audio/volume.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-jsdoc": 1
+        },
+        "lines": [
+          54
+        ]
+      }
+    ],
+    [
+      {
+        "path": "src/renderer/utils/oauthWindow.ts",
+        "total": 1,
+        "rules": {
+          "jsdoc/require-returns": 1
+        },
+        "lines": [
+          35
+        ]
+      }
+    ]
+  ]
+}

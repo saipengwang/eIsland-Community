@@ -1,0 +1,254 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/hover/pages/weather/components/WeatherTab.tsx");const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport7_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file WeatherTab.tsx
+* @description 天气 Tab 内容组件
+* @author 鸡哥
+*/
+import __vite__cjsImport0_react from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react.js?v=c860625b";
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import useIslandStore from "/store/slices/index.ts";
+import { abbreviateWeatherDescription } from "/utils/weatherText/index.ts";
+import "/styles/hover/weather-tab.css";
+import { FALLBACK_WEATHER_ICON } from "/components/states/hover/pages/weather/config/weatherConfig.ts";
+import { getWeekLabel, getWeatherIconPath, getWeatherSmallIconPath, formatPrecipitationText, formatWindText } from "/components/states/hover/pages/weather/utils/weatherUtils.ts";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/hover/pages/weather/components/WeatherTab.tsx";
+import __vite__cjsImport7_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* 天气 Tab 内容
+* @description 显示当前天气及未来两天预报
+* @returns 天气 Tab 元素
+*/
+export function WeatherTab() {
+	_s();
+	const { t } = useTranslation();
+	const weather = useIslandStore((s) => s.weather);
+	const location = useIslandStore((s) => s.location);
+	const fetchWeatherData = useIslandStore((s) => s.fetchWeatherData);
+	const [refreshing, setRefreshing] = useState(false);
+	const hour = new Date().getHours();
+	const isDay = hour >= 6 && hour < 18;
+	const currentWeatherDesc = abbreviateWeatherDescription(weather.description, t);
+	const handleIconError = (event) => {
+		event.currentTarget.onerror = null;
+		event.currentTarget.src = FALLBACK_WEATHER_ICON;
+	};
+	const handleRefresh = async () => {
+		if (refreshing) return;
+		setRefreshing(true);
+		try {
+			await fetchWeatherData(undefined, true);
+		} finally {
+			setRefreshing(false);
+		}
+	};
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "weather-tab",
+		children: [
+			/* @__PURE__ */ _jsxDEV("img", {
+				src: getWeatherIconPath(weather.iconCode, isDay),
+				alt: currentWeatherDesc,
+				className: `weather-tab-icon weather-tab-icon-clickable${refreshing ? " weather-tab-icon-spinning" : ""}`,
+				onClick: handleRefresh,
+				onError: handleIconError,
+				title: t("hover.weather.refreshTitle", { defaultValue: "点击刷新天气" })
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 74,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "weather-tab-left",
+				children: [/* @__PURE__ */ _jsxDEV("div", {
+					className: "weather-tab-current",
+					children: [/* @__PURE__ */ _jsxDEV("span", {
+						className: "text-[10px] opacity-60 leading-tight",
+						children: t("hover.weather.today", { defaultValue: "今日天气" })
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 86,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("div", {
+						className: "weather-tab-temp",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-xl font-medium leading-none tabular-nums",
+							children: [weather.temperature, "°"]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 88,
+							columnNumber: 13
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							className: "text-[10px] opacity-60 leading-tight",
+							children: currentWeatherDesc
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 91,
+							columnNumber: 13
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 87,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 85,
+					columnNumber: 9
+				}, this), /* @__PURE__ */ _jsxDEV("div", {
+					className: "weather-tab-location",
+					children: [/* @__PURE__ */ _jsxDEV("span", {
+						className: "text-[10px] opacity-60 leading-tight",
+						children: location?.city ?? t("hover.weather.unknownCity", { defaultValue: "未知" })
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 97,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("span", {
+						className: "text-[10px] opacity-40 leading-tight tabular-nums",
+						children: location ? `${location.latitude.toFixed(2)}°N ${location.longitude.toFixed(2)}°E` : ""
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 100,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 96,
+					columnNumber: 9
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 84,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", { className: "weather-tab-divider" }, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 107,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "weather-tab-forecast",
+				children: weather.forecast.map((day, index) => /* @__PURE__ */ _jsxDEV("div", {
+					className: "weather-tab-forecast-row",
+					children: [
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-xs opacity-60 w-6 leading-none",
+							children: getWeekLabel(index, t)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 113,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("img", {
+							src: getWeatherSmallIconPath(day.iconCode, isDay),
+							alt: abbreviateWeatherDescription(day.description, t),
+							className: "weather-tab-forecast-icon",
+							onError: handleIconError
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 114,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-xs leading-none",
+							children: abbreviateWeatherDescription(day.description, t)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 120,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-[10px] opacity-40 leading-none",
+							children: [t("hover.weather.rainPrefix", { defaultValue: "雨" }), formatPrecipitationText(day.precipitationProbability, t)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 121,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-[10px] opacity-40 leading-none",
+							children: [t("hover.weather.windPrefix", { defaultValue: "风" }), formatWindText(day.windSpeed, t)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 122,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "text-xs tabular-nums leading-none",
+							children: [(day.temperatureMin + day.temperatureMax) / 2, "℃"]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 123,
+							columnNumber: 13
+						}, this)
+					]
+				}, `${getWeekLabel(index, t)}-${day.description}-${day.iconCode}-${day.temperatureMin}-${day.temperatureMax}`, true, {
+					fileName: _jsxFileName,
+					lineNumber: 112,
+					columnNumber: 11
+				}, this))
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 110,
+				columnNumber: 7
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 72,
+		columnNumber: 5
+	}, this);
+}
+_s(WeatherTab, "KdnKY9Oz+HDlMreiAOBFq2unuU0=", false, function() {
+	return [
+		useTranslation,
+		useIslandStore,
+		useIslandStore,
+		useIslandStore
+	];
+});
+_c = WeatherTab;
+var _c;
+$RefreshReg$(_c, "WeatherTab");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/hover/pages/weather/components/WeatherTab.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/hover/pages/weather/components/WeatherTab.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/hover/pages/weather/components/WeatherTab.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/hover/pages/weather/components/WeatherTab.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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T0FBTSxXQUFVO2lCQUFoQixDQUF1RCxFQUFFLDRCQUE0QixFQUFFLGNBQWMsSUFBSSxDQUFDLEdBQUcsd0JBQXdCLElBQUksMEJBQTBCLENBQUMsQ0FBUTs7Ozs7O01BQzVLLHdCQUFDLFFBQUQ7T0FBTSxXQUFVO2lCQUFoQixDQUF1RCxFQUFFLDRCQUE0QixFQUFFLGNBQWMsSUFBSSxDQUFDLEdBQUcsZUFBZSxJQUFJLFdBQVcsQ0FBQyxDQUFROzs7Ozs7TUFDcEosd0JBQUMsUUFBRDtPQUFNLFdBQVU7aUJBQWhCLEVBQ0ksSUFBSSxpQkFBaUIsSUFBSSxrQkFBa0IsR0FBRSxHQUMzQzs7Ozs7O0tBQ0g7T0FkSyxHQUFHLGFBQWEsT0FBTyxDQUFDLEVBQUUsR0FBRyxJQUFJLFlBQVksR0FBRyxJQUFJLFNBQVMsR0FBRyxJQUFJLGVBQWUsR0FBRyxJQUFJOzs7O1dBYy9GLENBQ047R0FDRTs7Ozs7RUFDRjs7Ozs7O0FBRVQiLCJuYW1lcyI6W10sInNvdXJjZXMiOlsiV2VhdGhlclRhYi50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIGVJc2xhbmQgLSBBIHNsZWVrLCBBcHBsZSBEeW5hbWljIElzbGFuZCBpbnNwaXJlZCBmbG9hdGluZyB3aWRnZXQgZm9yIFdpbmRvd3MsIGJ1aWx0IHdpdGggRWxlY3Ryb24uXG4gKiBodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0vZUlzbGFuZFxuICpcbiAqIENvcHlyaWdodCAoQykgMjAyNiBKTlRNVE1UTVxuICogQ29weXJpZ2h0IChDKSAyMDI2IHB5aXNsYW5kLmNvbVxuICpcbiAqIE9yaWdpbmFsIGF1dGhvcjogSk5UTVRNVE1bXShodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0pXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnlcbiAqIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5XG4gKiB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvclxuICogKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi5cbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCxcbiAqIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mXG4gKiBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlXG4gKiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLlxuICovXG5cbi8qKlxuICogQGZpbGUgV2VhdGhlclRhYi50c3hcbiAqIEBkZXNjcmlwdGlvbiDlpKnmsJQgVGFiIOWGheWuuee7hOS7tlxuICogQGF1dGhvciDpuKHlk6VcbiAqL1xuXG5pbXBvcnQgeyB0eXBlIFN5bnRoZXRpY0V2ZW50LCB1c2VTdGF0ZSB9IGZyb20gJ3JlYWN0JztcbmltcG9ydCB7IHVzZVRyYW5zbGF0aW9uIH0gZnJvbSAncmVhY3QtaTE4bmV4dCc7XG5pbXBvcnQgdXNlSXNsYW5kU3RvcmUgZnJvbSAnLi4vLi4vLi4vLi4vLi4vLi4vc3RvcmUvc2xpY2VzJztcbmltcG9ydCB7IGFiYnJldmlhdGVXZWF0aGVyRGVzY3JpcHRpb24gfSBmcm9tICcuLi8uLi8uLi8uLi8uLi8uLi91dGlscy93ZWF0aGVyVGV4dCc7XG5pbXBvcnQgJy4uLy4uLy4uLy4uLy4uLy4uL3N0eWxlcy9ob3Zlci93ZWF0aGVyLXRhYi5jc3MnO1xuaW1wb3J0IHsgRkFMTEJBQ0tfV0VBVEhFUl9JQ09OIH0gZnJvbSAnLi4vY29uZmlnL3dlYXRoZXJDb25maWcnO1xuaW1wb3J0IHtcbiAgZ2V0V2Vla0xhYmVsLFxuICBnZXRXZWF0aGVySWNvblBhdGgsXG4gIGdldFdlYXRoZXJTbWFsbEljb25QYXRoLFxuICBmb3JtYXRQcmVjaXBpdGF0aW9uVGV4dCxcbiAgZm9ybWF0V2luZFRleHQsXG59IGZyb20gJy4uL3V0aWxzL3dlYXRoZXJVdGlscyc7XG5cbi8qKlxuICog5aSp5rCUIFRhYiDlhoXlrrlcbiAqIEBkZXNjcmlwdGlvbiDmmL7npLrlvZPliY3lpKnmsJTlj4rmnKrmnaXkuKTlpKnpooTmiqVcbiAqIEByZXR1cm5zIOWkqeawlCBUYWIg5YWD57SgXG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBXZWF0aGVyVGFiKCk6IFJlYWN0LlJlYWN0RWxlbWVudCB7XG4gIGNvbnN0IHsgdCB9ID0gdXNlVHJhbnNsYXRpb24oKTtcbiAgY29uc3Qgd2VhdGhlciA9IHVzZUlzbGFuZFN0b3JlKHMgPT4gcy53ZWF0aGVyKTtcbiAgY29uc3QgbG9jYXRpb24gPSB1c2VJc2xhbmRTdG9yZShzID0+IHMubG9jYXRpb24pO1xuICBjb25zdCBmZXRjaFdlYXRoZXJEYXRhID0gdXNlSXNsYW5kU3RvcmUocyA9PiBzLmZldGNoV2VhdGhlckRhdGEpO1xuICBjb25zdCBbcmVmcmVzaGluZywgc2V0UmVmcmVzaGluZ10gPSB1c2VTdGF0ZShmYWxzZSk7XG4gIGNvbnN0IGhvdXIgPSBuZXcgRGF0ZSgpLmdldEhvdXJzKCk7XG4gIGNvbnN0IGlzRGF5ID0gaG91ciA+PSA2ICYmIGhvdXIgPCAxODtcbiAgY29uc3QgY3VycmVudFdlYXRoZXJEZXNjID0gYWJicmV2aWF0ZVdlYXRoZXJEZXNjcmlwdGlvbih3ZWF0aGVyLmRlc2NyaXB0aW9uLCB0KTtcblxuICBjb25zdCBoYW5kbGVJY29uRXJyb3IgPSAoZXZlbnQ6IFN5bnRoZXRpY0V2ZW50PEhUTUxJbWFnZUVsZW1lbnQ+KTogdm9pZCA9PiB7XG4gICAgZXZlbnQuY3VycmVudFRhcmdldC5vbmVycm9yID0gbnVsbDtcbiAgICBldmVudC5jdXJyZW50VGFyZ2V0LnNyYyA9IEZBTExCQUNLX1dFQVRIRVJfSUNPTjtcbiAgfTtcblxuICBjb25zdCBoYW5kbGVSZWZyZXNoID0gYXN5bmMgKCk6IFByb21pc2U8dm9pZD4gPT4ge1xuICAgIGlmIChyZWZyZXNoaW5nKSByZXR1cm47XG4gICAgc2V0UmVmcmVzaGluZyh0cnVlKTtcbiAgICB0cnkge1xuICAgICAgYXdhaXQgZmV0Y2hXZWF0aGVyRGF0YSh1bmRlZmluZWQsIHRydWUpO1xuICAgIH0gZmluYWxseSB7XG4gICAgICBzZXRSZWZyZXNoaW5nKGZhbHNlKTtcbiAgICB9XG4gIH07XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cIndlYXRoZXItdGFiXCI+XG4gICAgICB7Lyog5bem5L6n77ya5b2T5YmN5aSp5rCU5aSn5Zu+5qCH77yI54K55Ye75Yi35paw77yJICovfVxuICAgICAgPGltZ1xuICAgICAgICBzcmM9e2dldFdlYXRoZXJJY29uUGF0aCh3ZWF0aGVyLmljb25Db2RlLCBpc0RheSl9XG4gICAgICAgIGFsdD17Y3VycmVudFdlYXRoZXJEZXNjfVxuICAgICAgICBjbGFzc05hbWU9e2B3ZWF0aGVyLXRhYi1pY29uIHdlYXRoZXItdGFiLWljb24tY2xpY2thYmxlJHtyZWZyZXNoaW5nID8gJyB3ZWF0aGVyLXRhYi1pY29uLXNwaW5uaW5nJyA6ICcnfWB9XG4gICAgICAgIG9uQ2xpY2s9e2hhbmRsZVJlZnJlc2h9XG4gICAgICAgIG9uRXJyb3I9e2hhbmRsZUljb25FcnJvcn1cbiAgICAgICAgdGl0bGU9e3QoJ2hvdmVyLndlYXRoZXIucmVmcmVzaFRpdGxlJywgeyBkZWZhdWx0VmFsdWU6ICfngrnlh7vliLfmlrDlpKnmsJQnIH0pfVxuICAgICAgLz5cblxuICAgICAgey8qIOW3puS+p++8muS7iuaXpeWkqeawlOagh+mimCArIOW9k+WJjeWkqeawlO+8iOWeguebtOaOkuWIl++8iSArIOS9jee9ruS/oeaBryAqL31cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwid2VhdGhlci10YWItbGVmdFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cIndlYXRoZXItdGFiLWN1cnJlbnRcIj5cbiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LVsxMHB4XSBvcGFjaXR5LTYwIGxlYWRpbmctdGlnaHRcIj57dCgnaG92ZXIud2VhdGhlci50b2RheScsIHsgZGVmYXVsdFZhbHVlOiAn5LuK5pel5aSp5rCUJyB9KX08L3NwYW4+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3ZWF0aGVyLXRhYi10ZW1wXCI+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LXhsIGZvbnQtbWVkaXVtIGxlYWRpbmctbm9uZSB0YWJ1bGFyLW51bXNcIj5cbiAgICAgICAgICAgICAge3dlYXRoZXIudGVtcGVyYXR1cmV9wrBcbiAgICAgICAgICAgIDwvc3Bhbj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtWzEwcHhdIG9wYWNpdHktNjAgbGVhZGluZy10aWdodFwiPlxuICAgICAgICAgICAgICB7Y3VycmVudFdlYXRoZXJEZXNjfVxuICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ3ZWF0aGVyLXRhYi1sb2NhdGlvblwiPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtWzEwcHhdIG9wYWNpdHktNjAgbGVhZGluZy10aWdodFwiPlxuICAgICAgICAgICAge2xvY2F0aW9uPy5jaXR5ID8/IHQoJ2hvdmVyLndlYXRoZXIudW5rbm93bkNpdHknLCB7IGRlZmF1bHRWYWx1ZTogJ+acquefpScgfSl9XG4gICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQtWzEwcHhdIG9wYWNpdHktNDAgbGVhZGluZy10aWdodCB0YWJ1bGFyLW51bXNcIj5cbiAgICAgICAgICAgIHtsb2NhdGlvbiA/IGAke2xvY2F0aW9uLmxhdGl0dWRlLnRvRml4ZWQoMil9wrBOICR7bG9jYXRpb24ubG9uZ2l0dWRlLnRvRml4ZWQoMil9wrBFYCA6ICcnfVxuICAgICAgICAgIDwvc3Bhbj5cbiAgICAgICAgPC9kaXY+XG4gICAgICA8L2Rpdj5cblxuICAgICAgey8qIOWIhumalOe6vyAqL31cbiAgICAgIDxkaXYgY2xhc3NOYW1lPVwid2VhdGhlci10YWItZGl2aWRlclwiIC8+XG5cbiAgICAgIHsvKiDlj7PkvqfvvJrmnKrmnaXkuKTlpKnpooTmiqUgLSDkuIrkuIvmjpLliJfvvIzlrozmlbTlj4LmlbAgKi99XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cIndlYXRoZXItdGFiLWZvcmVjYXN0XCI+XG4gICAgICAgIHt3ZWF0aGVyLmZvcmVjYXN0Lm1hcCgoZGF5LCBpbmRleCkgPT4gKFxuICAgICAgICAgIDxkaXYga2V5PXtgJHtnZXRXZWVrTGFiZWwoaW5kZXgsIHQpfS0ke2RheS5kZXNjcmlwdGlvbn0tJHtkYXkuaWNvbkNvZGV9LSR7ZGF5LnRlbXBlcmF0dXJlTWlufS0ke2RheS50ZW1wZXJhdHVyZU1heH1gfSBjbGFzc05hbWU9XCJ3ZWF0aGVyLXRhYi1mb3JlY2FzdC1yb3dcIj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQteHMgb3BhY2l0eS02MCB3LTYgbGVhZGluZy1ub25lXCI+e2dldFdlZWtMYWJlbChpbmRleCwgdCl9PC9zcGFuPlxuICAgICAgICAgICAgPGltZ1xuICAgICAgICAgICAgICBzcmM9e2dldFdlYXRoZXJTbWFsbEljb25QYXRoKGRheS5pY29uQ29kZSwgaXNEYXkpfVxuICAgICAgICAgICAgICBhbHQ9e2FiYnJldmlhdGVXZWF0aGVyRGVzY3JpcHRpb24oZGF5LmRlc2NyaXB0aW9uLCB0KX1cbiAgICAgICAgICAgICAgY2xhc3NOYW1lPVwid2VhdGhlci10YWItZm9yZWNhc3QtaWNvblwiXG4gICAgICAgICAgICAgIG9uRXJyb3I9e2hhbmRsZUljb25FcnJvcn1cbiAgICAgICAgICAgIC8+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LXhzIGxlYWRpbmctbm9uZVwiPnthYmJyZXZpYXRlV2VhdGhlckRlc2NyaXB0aW9uKGRheS5kZXNjcmlwdGlvbiwgdCl9PC9zcGFuPlxuICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwidGV4dC1bMTBweF0gb3BhY2l0eS00MCBsZWFkaW5nLW5vbmVcIj57dCgnaG92ZXIud2VhdGhlci5yYWluUHJlZml4JywgeyBkZWZhdWx0VmFsdWU6ICfpm6gnIH0pfXtmb3JtYXRQcmVjaXBpdGF0aW9uVGV4dChkYXkucHJlY2lwaXRhdGlvblByb2JhYmlsaXR5LCB0KX08L3NwYW4+XG4gICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJ0ZXh0LVsxMHB4XSBvcGFjaXR5LTQwIGxlYWRpbmctbm9uZVwiPnt0KCdob3Zlci53ZWF0aGVyLndpbmRQcmVmaXgnLCB7IGRlZmF1bHRWYWx1ZTogJ+mjjicgfSl9e2Zvcm1hdFdpbmRUZXh0KGRheS53aW5kU3BlZWQsIHQpfTwvc3Bhbj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInRleHQteHMgdGFidWxhci1udW1zIGxlYWRpbmctbm9uZVwiPlxuICAgICAgICAgICAgICB7KGRheS50ZW1wZXJhdHVyZU1pbiArIGRheS50ZW1wZXJhdHVyZU1heCkgLyAyfeKEg1xuICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApKX1cbiAgICAgIDwvZGl2PlxuICAgIDwvZGl2PlxuICApO1xufVxuIl19

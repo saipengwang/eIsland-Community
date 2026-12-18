@@ -1,0 +1,151 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file stt.css
+ * @description STT 识别结果状态样式
+ */
+
+.stt-content {
+  position: relative;
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  justify-content: flex-start;
+  width: 100%;
+  height: 100%;
+  padding: 3px 16px 8px;
+  animation: stt-enter .4s cubic-bezier(.22, 1, .36, 1) both;
+
+}
+
+.stt-icon {
+  flex-shrink: 0;
+  width: 74px;
+  height: 74px;
+  object-fit: contain;
+
+}
+
+.stt-text-area {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 1px;
+  align-items: flex-start;
+  min-width: 0;
+
+}
+
+.stt-text-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .45);
+  white-space: nowrap;
+
+}
+
+.stt-text-body {
+  max-height: calc(1.4em * 2);
+  padding: 1px 4px;
+  margin: -1px -4px;
+  overflow-y: auto;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  color: rgb(var(--color-text-rgb), .9);
+  text-align: left;
+  word-break: break-all;
+  cursor: text;
+  border-radius: 4px;
+  outline: none;
+  transition: background .2s;
+
+}
+
+.stt-text-body::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.stt-text-body::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .12);
+  border-radius: 2px;
+
+}
+
+.stt-text-body::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-rgb), .22);
+
+}
+
+.stt-text-body:focus {
+  background: rgb(var(--color-text-rgb), .06);
+
+}
+
+.stt-actions {
+  position: absolute;
+  right: 16px;
+  bottom: 8px;
+  display: flex;
+  gap: 4px;
+
+}
+
+.stt-action-btn {
+  padding: 2px 6px;
+  font-size: 11px;
+  font-weight: 500;
+  color: rgb(var(--color-text-rgb), .35);
+  cursor: pointer;
+  background: none;
+  border: none;
+  border-radius: 4px;
+  transition: color .2s, background .2s;
+
+}
+
+.stt-action-btn:hover {
+  color: rgb(var(--color-text-rgb), .7);
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+/** pill 模式下 stt 内容容器收窄高度 */
+.island-shell.shape-pill .stt-content {
+  height: 80px;
+
+}
+
+@keyframes stt-enter {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+
+  }
+
+}

@@ -1,0 +1,89 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file guide/base.css
+ * @description 引导配置窗口 — 基础布局与容器样式
+ * @author 鸡哥
+ */
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+
+}
+
+/* stylelint-disable-next-line selector-max-id -- React 框架根挂载点 */
+#root {
+  width: 100%;
+  height: 100%;
+
+}
+
+.guide-container {
+  --color-text-rgb: 255, 255, 255;
+
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #000;
+  border-radius: 0;
+  -webkit-app-region: drag;
+
+}
+
+.splash-wave-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+
+}
+
+.guide-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  color: #fff;
+  -webkit-app-region: drag;
+
+}
+
+/* stylelint-disable-next-line selector-max-type -- 表单控件统一重置，类型数由控件种类决定 */
+.guide-content :is(button, input, textarea, select, a) {
+  -webkit-app-region: no-drag;
+
+}

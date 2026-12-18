@@ -1,0 +1,260 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/expand/pages/PerformanceMonitorTab/components/PerformanceMonitorTab.tsx");const _jsxDEV = __vite__cjsImport4_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file PerformanceMonitorTab.tsx
+* @description Expanded 性能监控 Tab
+* @author 鸡哥
+*/
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { usePerformanceMonitorTab } from "/components/states/expand/pages/PerformanceMonitorTab/hooks/usePerformanceMonitorTab.ts";
+import { buildPerformanceDashboard } from "/components/states/expand/pages/PerformanceMonitorTab/utils/performanceMonitorUtils.ts";
+import { MetricCard } from "/components/states/expand/pages/PerformanceMonitorTab/components/MetricCard.tsx";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/expand/pages/PerformanceMonitorTab/components/PerformanceMonitorTab.tsx";
+import __vite__cjsImport4_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* 性能监控 Tab
+* @description 展开状态下展示 CPU/GPU/内存/磁盘 4 个仪表盘
+* @returns 性能监控面板
+*/
+export function PerformanceMonitorTab() {
+	_s();
+	const { t } = useTranslation();
+	const { snapshot, monitoringEnabled, failed, chartColors, startMonitoring, stopMonitoring, handleHidePage, openHardwareSettings } = usePerformanceMonitorTab();
+	if (!snapshot) {
+		return /* @__PURE__ */ _jsxDEV("div", {
+			className: "expand-tab-panel pm-tab-panel",
+			children: /* @__PURE__ */ _jsxDEV("div", {
+				className: "pm-panel-wrap pm-panel-loading",
+				children: /* @__PURE__ */ _jsxDEV("div", {
+					className: `pm-loading${monitoringEnabled ? "" : " pm-loading--idle"}`,
+					children: [
+						monitoringEnabled && !failed && /* @__PURE__ */ _jsxDEV("span", {
+							className: "pm-loading-spinner",
+							"aria-hidden": "true"
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 56,
+							columnNumber: 46
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "pm-loading-text",
+							children: !monitoringEnabled ? t("expanded.performanceMonitor.startHint", { defaultValue: "首次进入请点击开始监控" }) : failed ? t("expanded.performanceMonitor.error", { defaultValue: "系统性能数据暂不可用" }) : t("expanded.performanceMonitor.loading", { defaultValue: "正在读取系统性能数据..." })
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 57,
+							columnNumber: 13
+						}, this),
+						!monitoringEnabled && /* @__PURE__ */ _jsxDEV("div", {
+							className: "pm-start-actions",
+							children: [/* @__PURE__ */ _jsxDEV("button", {
+								className: "pm-start-monitor-btn",
+								type: "button",
+								onClick: startMonitoring,
+								children: t("expanded.performanceMonitor.startMonitor", { defaultValue: "开始监控" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 66,
+								columnNumber: 17
+							}, this), /* @__PURE__ */ _jsxDEV("button", {
+								className: "pm-start-monitor-btn pm-start-monitor-btn--secondary",
+								type: "button",
+								onClick: handleHidePage,
+								children: t("expanded.performanceMonitor.hidePage", { defaultValue: "隐藏本页面" })
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 69,
+								columnNumber: 17
+							}, this)]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 65,
+							columnNumber: 15
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 55,
+					columnNumber: 11
+				}, this)
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 54,
+				columnNumber: 9
+			}, this)
+		}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 53,
+			columnNumber: 7
+		}, this);
+	}
+	const { metrics, infoItems } = buildPerformanceDashboard(snapshot, chartColors, t);
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "expand-tab-panel pm-tab-panel",
+		children: /* @__PURE__ */ _jsxDEV("div", {
+			className: "pm-panel-wrap",
+			children: [/* @__PURE__ */ _jsxDEV("div", {
+				className: "pm-dashboard-head",
+				children: [/* @__PURE__ */ _jsxDEV("div", {
+					className: "pm-title-group",
+					children: [/* @__PURE__ */ _jsxDEV("span", {
+						className: "pm-title",
+						children: t("expanded.performanceMonitor.title", { defaultValue: "系统性能" })
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 87,
+						columnNumber: 13
+					}, this), /* @__PURE__ */ _jsxDEV("div", {
+						className: "pm-subtitle-row",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "pm-subtitle",
+							children: t("expanded.performanceMonitor.subtitle", { defaultValue: "实时硬件状态与温度" })
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 89,
+							columnNumber: 15
+						}, this), /* @__PURE__ */ _jsxDEV("button", {
+							className: `pm-monitor-toggle-btn${monitoringEnabled ? " pm-monitor-toggle-btn--stop" : ""}`,
+							type: "button",
+							onClick: monitoringEnabled ? stopMonitoring : startMonitoring,
+							children: monitoringEnabled ? t("expanded.performanceMonitor.stopMonitor", { defaultValue: "停止监控" }) : t("expanded.performanceMonitor.startMonitor", { defaultValue: "开始监控" })
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 90,
+							columnNumber: 15
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 88,
+						columnNumber: 13
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 86,
+					columnNumber: 11
+				}, this), /* @__PURE__ */ _jsxDEV("button", {
+					className: "pm-hardware-settings-link",
+					type: "button",
+					onClick: openHardwareSettings,
+					children: t("expanded.performanceMonitor.hardwareSettingsLink", { defaultValue: "和您的硬件不一样？点击前往调整" })
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 101,
+					columnNumber: 11
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 85,
+				columnNumber: 9
+			}, this), /* @__PURE__ */ _jsxDEV("div", {
+				className: "pm-dashboard-body",
+				children: [/* @__PURE__ */ _jsxDEV("div", {
+					className: "pm-info-panel",
+					children: infoItems.map((item) => /* @__PURE__ */ _jsxDEV("div", {
+						className: "pm-info-row",
+						children: [/* @__PURE__ */ _jsxDEV("span", {
+							className: "pm-info-label",
+							children: item.label
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 109,
+							columnNumber: 17
+						}, this), /* @__PURE__ */ _jsxDEV("span", {
+							className: "pm-info-value",
+							children: item.value
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 110,
+							columnNumber: 17
+						}, this)]
+					}, item.label, true, {
+						fileName: _jsxFileName,
+						lineNumber: 108,
+						columnNumber: 15
+					}, this))
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 106,
+					columnNumber: 11
+				}, this), /* @__PURE__ */ _jsxDEV("div", {
+					className: "pm-metrics-grid",
+					children: metrics.map((metric) => /* @__PURE__ */ _jsxDEV(MetricCard, {
+						label: metric.label,
+						value: metric.value,
+						valueText: metric.valueText,
+						detail: metric.detail,
+						temperature: metric.temperature,
+						accent: metric.accent
+					}, metric.label, false, {
+						fileName: _jsxFileName,
+						lineNumber: 116,
+						columnNumber: 15
+					}, this))
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 114,
+					columnNumber: 11
+				}, this)]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 105,
+				columnNumber: 9
+			}, this)]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 84,
+			columnNumber: 7
+		}, this)
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 83,
+		columnNumber: 5
+	}, this);
+}
+_s(PerformanceMonitorTab, "SI0P+hhRNU9GsbmUFyzkRMl8rmw=", false, function() {
+	return [useTranslation, usePerformanceMonitorTab];
+});
+_c = PerformanceMonitorTab;
+var _c;
+$RefreshReg$(_c, "PerformanceMonitorTab");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/expand/pages/PerformanceMonitorTab/components/PerformanceMonitorTab.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/expand/pages/PerformanceMonitorTab/components/PerformanceMonitorTab.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/expand/pages/PerformanceMonitorTab/components/PerformanceMonitorTab.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/expand/pages/PerformanceMonitorTab/components/PerformanceMonitorTab.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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Wix3QkFBQyxZQUFEO01BRUUsT0FBTyxPQUFPO01BQ2QsT0FBTyxPQUFPO01BQ2QsV0FBVyxPQUFPO01BQ2xCLFFBQVEsT0FBTztNQUNmLGFBQWEsT0FBTztNQUNwQixRQUFRLE9BQU87S0FDaEIsR0FQTSxPQUFPOzs7O1lBT2IsQ0FDRjtJQUNFOzs7O1lBQ0Y7Ozs7O1dBQ0Y7Ozs7OztDQUNGOzs7OztBQUVUIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIlBlcmZvcm1hbmNlTW9uaXRvclRhYi50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIGVJc2xhbmQgLSBBIHNsZWVrLCBBcHBsZSBEeW5hbWljIElzbGFuZCBpbnNwaXJlZCBmbG9hdGluZyB3aWRnZXQgZm9yIFdpbmRvd3MsIGJ1aWx0IHdpdGggRWxlY3Ryb24uXG4gKiBodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0vZUlzbGFuZFxuICpcbiAqIENvcHlyaWdodCAoQykgMjAyNiBKTlRNVE1UTVxuICogQ29weXJpZ2h0IChDKSAyMDI2IHB5aXNsYW5kLmNvbVxuICpcbiAqIE9yaWdpbmFsIGF1dGhvcjogSk5UTVRNVE1bXShodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0pXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnlcbiAqIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5XG4gKiB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvclxuICogKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi5cbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCxcbiAqIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mXG4gKiBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlXG4gKiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLlxuICovXG5cbi8qKlxuICogQGZpbGUgUGVyZm9ybWFuY2VNb25pdG9yVGFiLnRzeFxuICogQGRlc2NyaXB0aW9uIEV4cGFuZGVkIOaAp+iDveebkeaOpyBUYWJcbiAqIEBhdXRob3Ig6bih5ZOlXG4gKi9cblxuaW1wb3J0IHsgdXNlVHJhbnNsYXRpb24gfSBmcm9tICdyZWFjdC1pMThuZXh0JztcbmltcG9ydCB7IHVzZVBlcmZvcm1hbmNlTW9uaXRvclRhYiB9IGZyb20gJy4uL2hvb2tzL3VzZVBlcmZvcm1hbmNlTW9uaXRvclRhYic7XG5pbXBvcnQgeyBidWlsZFBlcmZvcm1hbmNlRGFzaGJvYXJkIH0gZnJvbSAnLi4vdXRpbHMvcGVyZm9ybWFuY2VNb25pdG9yVXRpbHMnO1xuaW1wb3J0IHsgTWV0cmljQ2FyZCB9IGZyb20gJy4vTWV0cmljQ2FyZCc7XG5pbXBvcnQgdHlwZSB7IFJlYWN0RWxlbWVudCB9IGZyb20gJ3JlYWN0JztcblxuLyoqXG4gKiDmgKfog73nm5HmjqcgVGFiXG4gKiBAZGVzY3JpcHRpb24g5bGV5byA54q25oCB5LiL5bGV56S6IENQVS9HUFUv5YaF5a2YL+ejgeebmCA0IOS4quS7quihqOebmFxuICogQHJldHVybnMg5oCn6IO955uR5o6n6Z2i5p2/XG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBQZXJmb3JtYW5jZU1vbml0b3JUYWIoKTogUmVhY3RFbGVtZW50IHtcbiAgY29uc3QgeyB0IH0gPSB1c2VUcmFuc2xhdGlvbigpO1xuICBjb25zdCB7XG4gICAgc25hcHNob3QsXG4gICAgbW9uaXRvcmluZ0VuYWJsZWQsXG4gICAgZmFpbGVkLFxuICAgIGNoYXJ0Q29sb3JzLFxuICAgIHN0YXJ0TW9uaXRvcmluZyxcbiAgICBzdG9wTW9uaXRvcmluZyxcbiAgICBoYW5kbGVIaWRlUGFnZSxcbiAgICBvcGVuSGFyZHdhcmVTZXR0aW5ncyxcbiAgfSA9IHVzZVBlcmZvcm1hbmNlTW9uaXRvclRhYigpO1xuXG4gIGlmICghc25hcHNob3QpIHtcbiAgICByZXR1cm4gKFxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJleHBhbmQtdGFiLXBhbmVsIHBtLXRhYi1wYW5lbFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInBtLXBhbmVsLXdyYXAgcG0tcGFuZWwtbG9hZGluZ1wiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPXtgcG0tbG9hZGluZyR7bW9uaXRvcmluZ0VuYWJsZWQgPyAnJyA6ICcgcG0tbG9hZGluZy0taWRsZSd9YH0+XG4gICAgICAgICAgICB7bW9uaXRvcmluZ0VuYWJsZWQgJiYgIWZhaWxlZCAmJiA8c3BhbiBjbGFzc05hbWU9XCJwbS1sb2FkaW5nLXNwaW5uZXJcIiBhcmlhLWhpZGRlbj1cInRydWVcIiAvPn1cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInBtLWxvYWRpbmctdGV4dFwiPlxuICAgICAgICAgICAgICB7IW1vbml0b3JpbmdFbmFibGVkXG4gICAgICAgICAgICAgICAgPyB0KCdleHBhbmRlZC5wZXJmb3JtYW5jZU1vbml0b3Iuc3RhcnRIaW50JywgeyBkZWZhdWx0VmFsdWU6ICfpppbmrKHov5vlhaXor7fngrnlh7vlvIDlp4vnm5HmjqcnIH0pXG4gICAgICAgICAgICAgICAgOiBmYWlsZWRcbiAgICAgICAgICAgICAgICAgID8gdCgnZXhwYW5kZWQucGVyZm9ybWFuY2VNb25pdG9yLmVycm9yJywgeyBkZWZhdWx0VmFsdWU6ICfns7vnu5/mgKfog73mlbDmja7mmoLkuI3lj6/nlKgnIH0pXG4gICAgICAgICAgICAgICAgICA6IHQoJ2V4cGFuZGVkLnBlcmZvcm1hbmNlTW9uaXRvci5sb2FkaW5nJywgeyBkZWZhdWx0VmFsdWU6ICfmraPlnKjor7vlj5bns7vnu5/mgKfog73mlbDmja4uLi4nIH0pfVxuICAgICAgICAgICAgPC9zcGFuPlxuICAgICAgICAgICAgeyFtb25pdG9yaW5nRW5hYmxlZCAmJiAoXG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicG0tc3RhcnQtYWN0aW9uc1wiPlxuICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwicG0tc3RhcnQtbW9uaXRvci1idG5cIiB0eXBlPVwiYnV0dG9uXCIgb25DbGljaz17c3RhcnRNb25pdG9yaW5nfT5cbiAgICAgICAgICAgICAgICAgIHt0KCdleHBhbmRlZC5wZXJmb3JtYW5jZU1vbml0b3Iuc3RhcnRNb25pdG9yJywgeyBkZWZhdWx0VmFsdWU6ICflvIDlp4vnm5HmjqcnIH0pfVxuICAgICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPVwicG0tc3RhcnQtbW9uaXRvci1idG4gcG0tc3RhcnQtbW9uaXRvci1idG4tLXNlY29uZGFyeVwiIHR5cGU9XCJidXR0b25cIiBvbkNsaWNrPXtoYW5kbGVIaWRlUGFnZX0+XG4gICAgICAgICAgICAgICAgICB7dCgnZXhwYW5kZWQucGVyZm9ybWFuY2VNb25pdG9yLmhpZGVQYWdlJywgeyBkZWZhdWx0VmFsdWU6ICfpmpDol4/mnKzpobXpnaInIH0pfVxuICAgICAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICAgICl9XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgIDwvZGl2PlxuICAgICAgPC9kaXY+XG4gICAgKTtcbiAgfVxuXG4gIGNvbnN0IHsgbWV0cmljcywgaW5mb0l0ZW1zIH0gPSBidWlsZFBlcmZvcm1hbmNlRGFzaGJvYXJkKHNuYXBzaG90LCBjaGFydENvbG9ycywgdCk7XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cImV4cGFuZC10YWItcGFuZWwgcG0tdGFiLXBhbmVsXCI+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cInBtLXBhbmVsLXdyYXBcIj5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJwbS1kYXNoYm9hcmQtaGVhZFwiPlxuICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicG0tdGl0bGUtZ3JvdXBcIj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInBtLXRpdGxlXCI+e3QoJ2V4cGFuZGVkLnBlcmZvcm1hbmNlTW9uaXRvci50aXRsZScsIHsgZGVmYXVsdFZhbHVlOiAn57O757uf5oCn6IO9JyB9KX08L3NwYW4+XG4gICAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInBtLXN1YnRpdGxlLXJvd1wiPlxuICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJwbS1zdWJ0aXRsZVwiPnt0KCdleHBhbmRlZC5wZXJmb3JtYW5jZU1vbml0b3Iuc3VidGl0bGUnLCB7IGRlZmF1bHRWYWx1ZTogJ+WunuaXtuehrOS7tueKtuaAgeS4jua4qeW6picgfSl9PC9zcGFuPlxuICAgICAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICAgICAgY2xhc3NOYW1lPXtgcG0tbW9uaXRvci10b2dnbGUtYnRuJHttb25pdG9yaW5nRW5hYmxlZCA/ICcgcG0tbW9uaXRvci10b2dnbGUtYnRuLS1zdG9wJyA6ICcnfWB9XG4gICAgICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgICAgICAgICAgb25DbGljaz17bW9uaXRvcmluZ0VuYWJsZWQgPyBzdG9wTW9uaXRvcmluZyA6IHN0YXJ0TW9uaXRvcmluZ31cbiAgICAgICAgICAgICAgPlxuICAgICAgICAgICAgICAgIHttb25pdG9yaW5nRW5hYmxlZFxuICAgICAgICAgICAgICAgICAgPyB0KCdleHBhbmRlZC5wZXJmb3JtYW5jZU1vbml0b3Iuc3RvcE1vbml0b3InLCB7IGRlZmF1bHRWYWx1ZTogJ+WBnOatouebkeaOpycgfSlcbiAgICAgICAgICAgICAgICAgIDogdCgnZXhwYW5kZWQucGVyZm9ybWFuY2VNb25pdG9yLnN0YXJ0TW9uaXRvcicsIHsgZGVmYXVsdFZhbHVlOiAn5byA5aeL55uR5o6nJyB9KX1cbiAgICAgICAgICAgICAgPC9idXR0b24+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8YnV0dG9uIGNsYXNzTmFtZT1cInBtLWhhcmR3YXJlLXNldHRpbmdzLWxpbmtcIiB0eXBlPVwiYnV0dG9uXCIgb25DbGljaz17b3BlbkhhcmR3YXJlU2V0dGluZ3N9PlxuICAgICAgICAgICAge3QoJ2V4cGFuZGVkLnBlcmZvcm1hbmNlTW9uaXRvci5oYXJkd2FyZVNldHRpbmdzTGluaycsIHsgZGVmYXVsdFZhbHVlOiAn5ZKM5oKo55qE56Gs5Lu25LiN5LiA5qC377yf54K55Ye75YmN5b6A6LCD5pW0JyB9KX1cbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgPC9kaXY+XG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicG0tZGFzaGJvYXJkLWJvZHlcIj5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInBtLWluZm8tcGFuZWxcIj5cbiAgICAgICAgICAgIHtpbmZvSXRlbXMubWFwKChpdGVtKSA9PiAoXG4gICAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwicG0taW5mby1yb3dcIiBrZXk9e2l0ZW0ubGFiZWx9PlxuICAgICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cInBtLWluZm8tbGFiZWxcIj57aXRlbS5sYWJlbH08L3NwYW4+XG4gICAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwicG0taW5mby12YWx1ZVwiPntpdGVtLnZhbHVlfTwvc3Bhbj5cbiAgICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgICApKX1cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInBtLW1ldHJpY3MtZ3JpZFwiPlxuICAgICAgICAgICAge21ldHJpY3MubWFwKChtZXRyaWMpID0+IChcbiAgICAgICAgICAgICAgPE1ldHJpY0NhcmRcbiAgICAgICAgICAgICAgICBrZXk9e21ldHJpYy5sYWJlbH1cbiAgICAgICAgICAgICAgICBsYWJlbD17bWV0cmljLmxhYmVsfVxuICAgICAgICAgICAgICAgIHZhbHVlPXttZXRyaWMudmFsdWV9XG4gICAgICAgICAgICAgICAgdmFsdWVUZXh0PXttZXRyaWMudmFsdWVUZXh0fVxuICAgICAgICAgICAgICAgIGRldGFpbD17bWV0cmljLmRldGFpbH1cbiAgICAgICAgICAgICAgICB0ZW1wZXJhdHVyZT17bWV0cmljLnRlbXBlcmF0dXJlfVxuICAgICAgICAgICAgICAgIGFjY2VudD17bWV0cmljLmFjY2VudH1cbiAgICAgICAgICAgICAgLz5cbiAgICAgICAgICAgICkpfVxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICA8L2Rpdj5cbiAgICAgIDwvZGl2PlxuICAgIDwvZGl2PlxuICApO1xufVxuIl19

@@ -1,0 +1,416 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file expanded-translation-panel.css
+ * @description Expanded 翻译面板样式
+ */
+
+.translation-tab {
+  align-items: stretch;
+  justify-content: stretch;
+  padding: 0 14px 8px;
+
+}
+
+.translation-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  gap: 12px;
+  align-items: stretch;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: visible;
+
+}
+
+.translation-pane {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: visible;
+
+}
+
+.translation-pane-toolbar {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-shrink: 0;
+  gap: 10px;
+  align-items: flex-start;
+  justify-content: space-between;
+  height: 35px;
+
+}
+
+.translation-pane-result .translation-pane-toolbar {
+  justify-content: flex-end;
+
+}
+
+.translation-pane-result .translation-language-block {
+  align-items: flex-end;
+  order: 1;
+
+}
+
+.translation-language-block {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  width: min(160px, 100%);
+  min-width: 0;
+  padding-top: 3px;
+
+}
+
+.translation-lang-dropdown {
+  position: relative;
+  z-index: 30;
+  width: 100%;
+  min-width: 0;
+
+}
+
+.translation-lang-dropdown-trigger {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  height: 26px;
+  padding: 0 8px;
+  font-family: inherit;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .86);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .05);
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 8px;
+  outline: none;
+  transition: border-color .15s, background .15s;
+
+}
+
+.translation-lang-dropdown-trigger:hover,
+.translation-lang-dropdown-trigger:focus-visible {
+  background: rgb(var(--color-text-rgb), .065);
+  border-color: rgb(var(--color-text-rgb), .22);
+
+}
+
+.translation-lang-flag {
+  flex-shrink: 0;
+  width: 18px;
+  height: 13px;
+  border-radius: 2px;
+  opacity: 1;
+  object-fit: cover;
+  filter: none;
+
+}
+
+.translation-lang-ai-icon {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+
+}
+
+[data-theme="light"] .translation-lang-ai-icon {
+  filter: brightness(0) invert(0);
+
+}
+
+.translation-lang-flag-placeholder {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 18px;
+  height: 13px;
+
+}
+
+.translation-lang-dropdown-label {
+  flex: 1;
+  min-width: 0;
+  overflow: visible;
+  text-align: left;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.translation-pane-result .translation-lang-dropdown-label {
+  text-align: right;
+
+}
+
+.translation-lang-dropdown-arrow {
+  flex-shrink: 0;
+  font-size: 10px;
+  line-height: 1;
+  opacity: .5;
+
+}
+
+.translation-lang-dropdown-menu {
+  z-index: 10000;
+  padding: 4px;
+  overflow-y: auto;
+  background: #2a2a2d;
+  border: 1px solid rgb(var(--color-text-rgb), .12);
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 32%);
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-text-rgb), .15) transparent;
+
+}
+
+.translation-lang-dropdown-menu::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.translation-lang-dropdown-menu::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .15);
+  border-radius: 2px;
+
+}
+
+.translation-lang-dropdown-menu::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-rgb), .25);
+
+}
+
+[data-theme="light"] .translation-lang-dropdown-menu {
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
+
+}
+
+.translation-lang-dropdown-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  width: 100%;
+  padding: 5px 8px;
+  font-family: inherit;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .86);
+  text-align: left;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  border-radius: 6px;
+  transition: background .1s;
+
+}
+
+.translation-lang-dropdown-item:hover {
+  background: rgb(var(--color-text-rgb), .08);
+
+}
+
+.translation-lang-dropdown-item.active {
+  font-weight: 600;
+  background: rgb(var(--color-text-rgb), .12);
+
+}
+
+.translation-editor-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  padding: 8px 10px 10px;
+  font-family: inherit;
+  font-size: 12px;
+  line-height: 1.58;
+  color: rgb(var(--color-text-rgb), .9);
+  background: rgb(var(--color-text-rgb), .025);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 10px;
+  outline: none;
+  resize: none;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--color-text-rgb), .15) transparent;
+  overscroll-behavior: contain;
+
+}
+
+.translation-editor-textarea::-webkit-scrollbar {
+  width: 4px;
+
+}
+
+.translation-editor-textarea::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-text-rgb), .15);
+  border-radius: 2px;
+
+}
+
+.translation-editor-textarea::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-rgb), .25);
+
+}
+
+.translation-editor-textarea::-webkit-scrollbar-track {
+  background: transparent;
+
+}
+
+.translation-editor-textarea:focus {
+  background: rgb(var(--color-text-rgb), .035);
+  border-color: rgb(120 200 255 / 42%);
+
+}
+
+.translation-editor-textarea::placeholder {
+  color: rgb(var(--color-text-rgb), .28);
+
+}
+
+.translation-editor-textarea-result {
+  text-align: right;
+  cursor: default;
+
+}
+
+.translation-center-actions {
+  display: grid;
+  grid-template-columns: repeat(2, 28px);
+  grid-auto-rows: 28px;
+  gap: 8px;
+  place-content: center center;
+  min-height: 0;
+  padding-top: 0;
+  transform: translateY(16px);
+
+}
+
+.translation-swap-btn {
+  display: inline-flex;
+  flex-shrink: 0;
+  gap: 6px;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .55);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 6px;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+
+}
+
+.translation-swap-btn:hover:not(:disabled) {
+  color: rgb(var(--color-text-rgb), .9);
+  background: rgb(var(--color-text-rgb), .1);
+
+}
+
+.translation-swap-btn:disabled {
+  cursor: not-allowed;
+  opacity: .35;
+
+}
+
+.translation-action-icon {
+  width: 14px;
+  height: 14px;
+  object-fit: contain;
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+.translation-swap-btn .translation-action-icon,
+.translation-primary-btn .translation-action-icon {
+  width: 16px;
+  height: 16px;
+
+}
+
+.translation-primary-btn,
+.translation-secondary-btn,
+.translation-copy-btn {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  align-self: center;
+  justify-content: center;
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 11px;
+  color: rgb(var(--color-text-rgb), .55);
+  cursor: pointer;
+  background: rgb(var(--color-text-rgb), .06);
+  border: 1px solid rgb(var(--color-text-rgb), .1);
+  border-radius: 6px;
+  transition: background .15s, color .15s, border-color .15s, box-shadow .15s;
+
+}
+
+.translation-primary-btn:hover:not(:disabled),
+.translation-secondary-btn:hover:not(:disabled),
+.translation-copy-btn:hover:not(:disabled) {
+  color: rgb(var(--color-text-rgb), .8);
+  background: rgb(var(--color-text-rgb), .1);
+
+}
+
+.translation-primary-btn:disabled,
+.translation-secondary-btn:disabled,
+.translation-copy-btn:disabled {
+  color: rgb(var(--color-text-rgb), .35);
+  cursor: not-allowed;
+  pointer-events: none;
+  background: rgb(var(--color-text-rgb), .03);
+  border-color: rgb(var(--color-text-rgb), .08);
+  opacity: .6;
+
+}
+
+@media (width <= 640px) {
+  .translation-workspace {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+
+  }
+
+  .translation-center-actions {
+    padding-top: 0;
+
+  }
+
+}

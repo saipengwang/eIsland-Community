@@ -1,0 +1,236 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/maxExpand/components/countdown/components/CountdownCard.tsx");const useEffect = __vite__cjsImport0_react["useEffect"]; const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport4_react_jsxDevRuntime["jsxDEV"]; const _Fragment = __vite__cjsImport4_react_jsxDevRuntime["Fragment"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file CountdownCard.tsx
+* @description 主页面、预览和 expand 共用的倒数日卡片。
+* @author 鸡哥
+*/
+import __vite__cjsImport0_react from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react.js?v=c860625b";
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { Pin, Repeat2 } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/lucide-react.js?v=c860625b";
+import { countdownText, occurrenceDate, normalizeImageSource, diffDays } from "/components/states/maxExpand/components/countdown/utils/countdownUtils.ts";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/maxExpand/components/countdown/components/CountdownCard.tsx";
+import __vite__cjsImport4_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* 渲染以天数为主视觉的共享卡片。
+* @param props - 事件、当前日期及紧凑模式
+* @param props.item - 事件及计时规则
+* @param props.now - 当前本地日期
+* @param props.compact - 是否使用小组件紧凑布局
+* @param props.onClick - 打开事件的回调
+* @returns 卡片内容
+*/
+export function CountdownCard({ item, now, compact, onClick }) {
+	_s();
+	const { t, i18n } = useTranslation();
+	const [background, setBackground] = useState();
+	useEffect(() => {
+		let cancelled = false;
+		normalizeImageSource(item.backgroundImage).then((image) => {
+			if (!cancelled) setBackground(image);
+		}).catch(() => {
+			if (!cancelled) setBackground(undefined);
+		});
+		return () => {
+			cancelled = true;
+		};
+	}, [item.backgroundImage]);
+	const date = new Date(`${occurrenceDate(item, now)}T00:00:00`);
+	const dateText = new Intl.DateTimeFormat(i18n.language, {
+		year: "numeric",
+		month: "short",
+		day: "numeric",
+		weekday: "short"
+	}).format(date);
+	const dayDifference = diffDays(occurrenceDate(item, now), now);
+	const countingUp = item.mode === "up" && dayDifference <= 0;
+	const dayNumber = Math.abs(dayDifference) + Number(countingUp && Boolean(item.includeToday));
+	const showNumber = countingUp || Math.abs(dayDifference) > 1;
+	const captionKey = countingUp ? "countdown.days.elapsedUnit" : dayDifference > 0 ? "countdown.days.remainingUnit" : "countdown.days.pastUnit";
+	const content = /* @__PURE__ */ _jsxDEV(_Fragment, { children: [
+		background && /* @__PURE__ */ _jsxDEV("div", {
+			className: "cd-card-bg",
+			style: {
+				backgroundImage: `url(${background})`,
+				opacity: item.backgroundOpacity ?? .35
+			}
+		}, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 68,
+			columnNumber: 22
+		}, this),
+		/* @__PURE__ */ _jsxDEV("div", { className: "cd-card-overlay" }, void 0, false, {
+			fileName: _jsxFileName,
+			lineNumber: 69,
+			columnNumber: 7
+		}, this),
+		/* @__PURE__ */ _jsxDEV("div", {
+			className: "cd-card-content",
+			children: [
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "cd-card-top-row",
+					children: [/* @__PURE__ */ _jsxDEV("span", {
+						className: "cd-card-type-badge",
+						children: t(`countdown.types.${item.type}`)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 72,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("span", {
+						className: "cd-card-markers",
+						children: [item.pinned && /* @__PURE__ */ _jsxDEV(Pin, {
+							size: 12,
+							"aria-label": t("countdown.manage.pinned")
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 74,
+							columnNumber: 29
+						}, this), item.repeat === "yearly" && /* @__PURE__ */ _jsxDEV(Repeat2, {
+							size: 12,
+							"aria-label": t("countdown.manage.yearly")
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 75,
+							columnNumber: 42
+						}, this)]
+					}, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 73,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 71,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "cd-card-days",
+					"aria-label": countdownText(item, t, now),
+					children: showNumber ? /* @__PURE__ */ _jsxDEV(_Fragment, { children: [/* @__PURE__ */ _jsxDEV("span", { children: dayNumber }, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 79,
+						columnNumber: 27
+					}, this), /* @__PURE__ */ _jsxDEV("span", {
+						className: "cd-day-caption",
+						children: t(captionKey)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 79,
+						columnNumber: 51
+					}, this)] }, void 0, true, {
+						fileName: _jsxFileName,
+						lineNumber: 79,
+						columnNumber: 25
+					}, this) : countdownText(item, t, now)
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 78,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "cd-card-name",
+					title: item.name,
+					children: item.name
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 81,
+					columnNumber: 9
+				}, this),
+				!compact && item.description && /* @__PURE__ */ _jsxDEV("div", {
+					className: "cd-card-desc",
+					title: item.description,
+					children: item.description
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 82,
+					columnNumber: 42
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "cd-card-date",
+					children: dateText
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 83,
+					columnNumber: 9
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 70,
+			columnNumber: 7
+		}, this)
+	] }, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 67,
+		columnNumber: 5
+	}, this);
+	const className = `cd-card cd-card-${item.type}${compact ? " ov-cd-card" : ""}`;
+	return onClick ? /* @__PURE__ */ _jsxDEV("button", {
+		className,
+		type: "button",
+		style: { borderColor: `var(--cd-card-action-border, ${item.color})` },
+		onClick,
+		title: `${item.name} · ${countdownText(item, t, now)} · ${dateText}`,
+		children: content
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 89,
+		columnNumber: 5
+	}, this) : /* @__PURE__ */ _jsxDEV("div", {
+		className,
+		style: { borderColor: `var(--cd-card-action-border, ${item.color})` },
+		children: content
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 91,
+		columnNumber: 7
+	}, this);
+}
+_s(CountdownCard, "dWPW2JZFJNlO/H+hTkyKnm5zxyk=", false, function() {
+	return [useTranslation];
+});
+_c = CountdownCard;
+var _c;
+$RefreshReg$(_c, "CountdownCard");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/maxExpand/components/countdown/components/CountdownCard.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/maxExpand/components/countdown/components/CountdownCard.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/maxExpand/components/countdown/components/CountdownCard.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/maxExpand/components/countdown/components/CountdownCard.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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Z0JBQWdCO0NBQzNFLE9BQU8sVUFDTCx3QkFBQyxVQUFEO0VBQW1CO0VBQVcsTUFBSztFQUFTLE9BQU8sRUFBRSxhQUFhLGdDQUFnQyxLQUFLLE1BQU0sR0FBRztFQUFZO0VBQzFILE9BQU8sR0FBRyxLQUFLLEtBQUssS0FBSyxjQUFjLE1BQU0sR0FBRyxHQUFHLEVBQUUsS0FBSztZQUFhO0NBQWdCOzs7O1lBQ3ZGLHdCQUFDLE9BQUQ7RUFBZ0I7RUFBVyxPQUFPLEVBQUUsYUFBYSxnQ0FBZ0MsS0FBSyxNQUFNLEdBQUc7WUFBSTtDQUFhOzs7OztBQUN0SCIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJDb3VudGRvd25DYXJkLnRzeCJdLCJ2ZXJzaW9uIjozLCJzb3VyY2VzQ29udGVudCI6WyIvKlxuICogZUlzbGFuZCAtIEEgc2xlZWssIEFwcGxlIER5bmFtaWMgSXNsYW5kIGluc3BpcmVkIGZsb2F0aW5nIHdpZGdldCBmb3IgV2luZG93cywgYnVpbHQgd2l0aCBFbGVjdHJvbi5cbiAqIGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTS9lSXNsYW5kXG4gKlxuICogQ29weXJpZ2h0IChDKSAyMDI2IEpOVE1UTVRNXG4gKiBDb3B5cmlnaHQgKEMpIDIwMjYgcHlpc2xhbmQuY29tXG4gKlxuICogT3JpZ2luYWwgYXV0aG9yOiBKTlRNVE1UTVtdKGh0dHBzOi8vZ2l0aHViLmNvbS9KTlRNVE1UTSlcbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZnJlZSBzb2Z0d2FyZTogeW91IGNhbiByZWRpc3RyaWJ1dGUgaXQgYW5kL29yIG1vZGlmeVxuICogaXQgdW5kZXIgdGhlIHRlcm1zIG9mIHRoZSBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBhcyBwdWJsaXNoZWQgYnlcbiAqIHRoZSBGcmVlIFNvZnR3YXJlIEZvdW5kYXRpb24sIGVpdGhlciB2ZXJzaW9uIDMgb2YgdGhlIExpY2Vuc2UsIG9yXG4gKiAoYXQgeW91ciBvcHRpb24pIGFueSBsYXRlciB2ZXJzaW9uLlxuICpcbiAqIFRoaXMgcHJvZ3JhbSBpcyBkaXN0cmlidXRlZCBpbiB0aGUgaG9wZSB0aGF0IGl0IHdpbGwgYmUgdXNlZnVsLFxuICogYnV0IFdJVEhPVVQgQU5ZIFdBUlJBTlRZOyB3aXRob3V0IGV2ZW4gdGhlIGltcGxpZWQgd2FycmFudHkgb2ZcbiAqIE1FUkNIQU5UQUJJTElUWSBvciBGSVRORVNTIEZPUiBBIFBBUlRJQ1VMQVIgUFVSUE9TRS4gIFNlZSB0aGVcbiAqIEdOVSBHZW5lcmFsIFB1YmxpYyBMaWNlbnNlIGZvciBtb3JlIGRldGFpbHMuXG4gKi9cblxuLyoqXG4gKiBAZmlsZSBDb3VudGRvd25DYXJkLnRzeFxuICogQGRlc2NyaXB0aW9uIOS4u+mhtemdouOAgemihOiniOWSjCBleHBhbmQg5YWx55So55qE5YCS5pWw5pel5Y2h54mH44CCXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IHVzZUVmZmVjdCwgdXNlU3RhdGUsIHR5cGUgUmVhY3RFbGVtZW50IH0gZnJvbSAncmVhY3QnO1xuaW1wb3J0IHsgdXNlVHJhbnNsYXRpb24gfSBmcm9tICdyZWFjdC1pMThuZXh0JztcbmltcG9ydCB7IFBpbiwgUmVwZWF0MiB9IGZyb20gJ2x1Y2lkZS1yZWFjdCc7XG5pbXBvcnQgeyBjb3VudGRvd25UZXh0LCBvY2N1cnJlbmNlRGF0ZSwgbm9ybWFsaXplSW1hZ2VTb3VyY2UsIGRpZmZEYXlzIH0gZnJvbSAnLi4vdXRpbHMvY291bnRkb3duVXRpbHMnO1xuaW1wb3J0IHR5cGUgeyBDb3VudGRvd25JdGVtIH0gZnJvbSAnLi4vdHlwZXMvY291bnRkb3duVHlwZXMnO1xuXG5pbnRlcmZhY2UgQ291bnRkb3duQ2FyZFByb3BzIHtcbiAgaXRlbTogQ291bnRkb3duSXRlbTtcbiAgbm93OiBEYXRlO1xuICBjb21wYWN0PzogYm9vbGVhbjtcbiAgb25DbGljaz86ICgpID0+IHZvaWQ7XG59XG5cbi8qKlxuICog5riy5p+T5Lul5aSp5pWw5Li65Li76KeG6KeJ55qE5YWx5Lqr5Y2h54mH44CCXG4gKiBAcGFyYW0gcHJvcHMgLSDkuovku7bjgIHlvZPliY3ml6XmnJ/lj4rntKflh5HmqKHlvI9cbiAqIEBwYXJhbSBwcm9wcy5pdGVtIC0g5LqL5Lu25Y+K6K6h5pe26KeE5YiZXG4gKiBAcGFyYW0gcHJvcHMubm93IC0g5b2T5YmN5pys5Zyw5pel5pyfXG4gKiBAcGFyYW0gcHJvcHMuY29tcGFjdCAtIOaYr+WQpuS9v+eUqOWwj+e7hOS7tue0p+WHkeW4g+WxgFxuICogQHBhcmFtIHByb3BzLm9uQ2xpY2sgLSDmiZPlvIDkuovku7bnmoTlm57osINcbiAqIEByZXR1cm5zIOWNoeeJh+WGheWuuVxuICovXG5leHBvcnQgZnVuY3Rpb24gQ291bnRkb3duQ2FyZCh7IGl0ZW0sIG5vdywgY29tcGFjdCwgb25DbGljayB9OiBDb3VudGRvd25DYXJkUHJvcHMpOiBSZWFjdEVsZW1lbnQge1xuICBjb25zdCB7IHQsIGkxOG4gfSA9IHVzZVRyYW5zbGF0aW9uKCk7XG4gIGNvbnN0IFtiYWNrZ3JvdW5kLCBzZXRCYWNrZ3JvdW5kXSA9IHVzZVN0YXRlPHN0cmluZz4oKTtcbiAgdXNlRWZmZWN0KCgpID0+IHtcbiAgICBsZXQgY2FuY2VsbGVkID0gZmFsc2U7XG4gICAgbm9ybWFsaXplSW1hZ2VTb3VyY2UoaXRlbS5iYWNrZ3JvdW5kSW1hZ2UpLnRoZW4oKGltYWdlKSA9PiB7XG4gICAgICBpZiAoIWNhbmNlbGxlZCkgc2V0QmFja2dyb3VuZChpbWFnZSk7XG4gICAgfSkuY2F0Y2goKCkgPT4geyBpZiAoIWNhbmNlbGxlZCkgc2V0QmFja2dyb3VuZCh1bmRlZmluZWQpOyB9KTtcbiAgICByZXR1cm4gKCkgPT4geyBjYW5jZWxsZWQgPSB0cnVlOyB9O1xuICB9LCBbaXRlbS5iYWNrZ3JvdW5kSW1hZ2VdKTtcbiAgY29uc3QgZGF0ZSA9IG5ldyBEYXRlKGAke29jY3VycmVuY2VEYXRlKGl0ZW0sIG5vdyl9VDAwOjAwOjAwYCk7XG4gIGNvbnN0IGRhdGVUZXh0ID0gbmV3IEludGwuRGF0ZVRpbWVGb3JtYXQoaTE4bi5sYW5ndWFnZSwgeyB5ZWFyOiAnbnVtZXJpYycsIG1vbnRoOiAnc2hvcnQnLCBkYXk6ICdudW1lcmljJywgd2Vla2RheTogJ3Nob3J0JyB9KS5mb3JtYXQoZGF0ZSk7XG4gIGNvbnN0IGRheURpZmZlcmVuY2UgPSBkaWZmRGF5cyhvY2N1cnJlbmNlRGF0ZShpdGVtLCBub3cpLCBub3cpO1xuICBjb25zdCBjb3VudGluZ1VwID0gaXRlbS5tb2RlID09PSAndXAnICYmIGRheURpZmZlcmVuY2UgPD0gMDtcbiAgY29uc3QgZGF5TnVtYmVyID0gTWF0aC5hYnMoZGF5RGlmZmVyZW5jZSkgKyBOdW1iZXIoY291bnRpbmdVcCAmJiBCb29sZWFuKGl0ZW0uaW5jbHVkZVRvZGF5KSk7XG4gIGNvbnN0IHNob3dOdW1iZXIgPSBjb3VudGluZ1VwIHx8IE1hdGguYWJzKGRheURpZmZlcmVuY2UpID4gMTtcbiAgY29uc3QgY2FwdGlvbktleSA9IGNvdW50aW5nVXAgPyAnY291bnRkb3duLmRheXMuZWxhcHNlZFVuaXQnIDogZGF5RGlmZmVyZW5jZSA+IDAgPyAnY291bnRkb3duLmRheXMucmVtYWluaW5nVW5pdCcgOiAnY291bnRkb3duLmRheXMucGFzdFVuaXQnO1xuICBjb25zdCBjb250ZW50ID0gKFxuICAgIDw+XG4gICAgICB7YmFja2dyb3VuZCAmJiA8ZGl2IGNsYXNzTmFtZT1cImNkLWNhcmQtYmdcIiBzdHlsZT17eyBiYWNrZ3JvdW5kSW1hZ2U6IGB1cmwoJHtiYWNrZ3JvdW5kfSlgLCBvcGFjaXR5OiBpdGVtLmJhY2tncm91bmRPcGFjaXR5ID8/IDAuMzUgfX0gLz59XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImNkLWNhcmQtb3ZlcmxheVwiIC8+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImNkLWNhcmQtY29udGVudFwiPlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImNkLWNhcmQtdG9wLXJvd1wiPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImNkLWNhcmQtdHlwZS1iYWRnZVwiPnt0KGBjb3VudGRvd24udHlwZXMuJHtpdGVtLnR5cGV9YCl9PC9zcGFuPlxuICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImNkLWNhcmQtbWFya2Vyc1wiPlxuICAgICAgICAgICAge2l0ZW0ucGlubmVkICYmIDxQaW4gc2l6ZT17MTJ9IGFyaWEtbGFiZWw9e3QoJ2NvdW50ZG93bi5tYW5hZ2UucGlubmVkJyl9IC8+fVxuICAgICAgICAgICAge2l0ZW0ucmVwZWF0ID09PSAneWVhcmx5JyAmJiA8UmVwZWF0MiBzaXplPXsxMn0gYXJpYS1sYWJlbD17dCgnY291bnRkb3duLm1hbmFnZS55ZWFybHknKX0gLz59XG4gICAgICAgICAgPC9zcGFuPlxuICAgICAgICA8L2Rpdj5cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJjZC1jYXJkLWRheXNcIiBhcmlhLWxhYmVsPXtjb3VudGRvd25UZXh0KGl0ZW0sIHQsIG5vdyl9PlxuICAgICAgICAgIHtzaG93TnVtYmVyID8gPD48c3Bhbj57ZGF5TnVtYmVyfTwvc3Bhbj48c3BhbiBjbGFzc05hbWU9XCJjZC1kYXktY2FwdGlvblwiPnt0KGNhcHRpb25LZXkpfTwvc3Bhbj48Lz4gOiBjb3VudGRvd25UZXh0KGl0ZW0sIHQsIG5vdyl9XG4gICAgICAgIDwvZGl2PlxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cImNkLWNhcmQtbmFtZVwiIHRpdGxlPXtpdGVtLm5hbWV9PntpdGVtLm5hbWV9PC9kaXY+XG4gICAgICAgIHshY29tcGFjdCAmJiBpdGVtLmRlc2NyaXB0aW9uICYmIDxkaXYgY2xhc3NOYW1lPVwiY2QtY2FyZC1kZXNjXCIgdGl0bGU9e2l0ZW0uZGVzY3JpcHRpb259PntpdGVtLmRlc2NyaXB0aW9ufTwvZGl2Pn1cbiAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJjZC1jYXJkLWRhdGVcIj57ZGF0ZVRleHR9PC9kaXY+XG4gICAgICA8L2Rpdj5cbiAgICA8Lz5cbiAgKTtcbiAgY29uc3QgY2xhc3NOYW1lID0gYGNkLWNhcmQgY2QtY2FyZC0ke2l0ZW0udHlwZX0ke2NvbXBhY3QgPyAnIG92LWNkLWNhcmQnIDogJyd9YDtcbiAgcmV0dXJuIG9uQ2xpY2sgPyAoXG4gICAgPGJ1dHRvbiBjbGFzc05hbWU9e2NsYXNzTmFtZX0gdHlwZT1cImJ1dHRvblwiIHN0eWxlPXt7IGJvcmRlckNvbG9yOiBgdmFyKC0tY2QtY2FyZC1hY3Rpb24tYm9yZGVyLCAke2l0ZW0uY29sb3J9KWAgfX0gb25DbGljaz17b25DbGlja31cbiAgICAgIHRpdGxlPXtgJHtpdGVtLm5hbWV9IMK3ICR7Y291bnRkb3duVGV4dChpdGVtLCB0LCBub3cpfSDCtyAke2RhdGVUZXh0fWB9Pntjb250ZW50fTwvYnV0dG9uPlxuICApIDogPGRpdiBjbGFzc05hbWU9e2NsYXNzTmFtZX0gc3R5bGU9e3sgYm9yZGVyQ29sb3I6IGB2YXIoLS1jZC1jYXJkLWFjdGlvbi1ib3JkZXIsICR7aXRlbS5jb2xvcn0pYCB9fT57Y29udGVudH08L2Rpdj47XG59XG4iXX0=

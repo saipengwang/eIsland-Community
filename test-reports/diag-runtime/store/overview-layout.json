@@ -1,0 +1,10 @@
+{
+  "left": "pomodoro",
+  "right": "breakReminder",
+  "clockStyle": "minimal",
+  "gradientColors": {
+    "start": "#7be4ff",
+    "middle": "#8da8ff",
+    "end": "#ffd28a"
+  }
+}

@@ -1,0 +1,214 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/expand/pages/OverviewTab/components/widgets/AlarmWidget.tsx");const useEffect = __vite__cjsImport0_react["useEffect"]; const useRef = __vite__cjsImport0_react["useRef"]; const useState = __vite__cjsImport0_react["useState"];const _jsxDEV = __vite__cjsImport5_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file AlarmWidget.tsx
+* @description Overview 闹钟小组件，展示所选闹钟的时间及启用状态。
+* @author 鸡哥
+*/
+import __vite__cjsImport0_react from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react.js?v=c860625b";
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { useOverviewAlarmConfig } from "/components/states/maxExpand/components/alarm/hooks/useOverviewAlarmConfig.ts";
+import { STORE_KEY } from "/components/states/maxExpand/components/alarm/types/alarmTypes.ts";
+import { formatTime, normalizeAlarms } from "/components/states/maxExpand/components/alarm/utils/alarmUtils.ts";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/expand/pages/OverviewTab/components/widgets/AlarmWidget.tsx";
+import __vite__cjsImport5_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/** 渲染选中的闹钟，并通过标题进入闹钟管理页。 */
+export function AlarmWidget({ onOpenAlarmPage }) {
+	_s();
+	const { t } = useTranslation();
+	const { alarmIds } = useOverviewAlarmConfig();
+	const [alarms, setAlarms] = useState([]);
+	const [pendingId, setPendingId] = useState(null);
+	const pendingRef = useRef(false);
+	const [toggleFailed, setToggleFailed] = useState(false);
+	/** 由主进程更新单个闹钟，两个界面统一通过存储广播接收结果。 */
+	const toggleEnabled = async (alarm) => {
+		if (pendingRef.current) return;
+		pendingRef.current = true;
+		setPendingId(alarm.id);
+		setToggleFailed(false);
+		try {
+			const saved = await window.api.setAlarmEnabled(alarm.id, !alarm.enabled);
+			setToggleFailed(!saved);
+		} catch {
+			setToggleFailed(true);
+		} finally {
+			pendingRef.current = false;
+			setPendingId(null);
+		}
+	};
+	useEffect(() => {
+		let cancelled = false;
+		let updated = false;
+		const apply = (value) => {
+			if (!cancelled) setAlarms(Array.isArray(value) ? normalizeAlarms(value) : []);
+		};
+		const unsubscribe = window.api.onSettingsChanged((channel, value) => {
+			if (channel !== `store:${STORE_KEY}`) return;
+			updated = true;
+			apply(value);
+		});
+		window.api.storeRead(STORE_KEY).then((value) => {
+			if (!updated) apply(value);
+		}).catch(() => {});
+		return () => {
+			cancelled = true;
+			unsubscribe();
+		};
+	}, []);
+	const selected = alarmIds.flatMap((id) => {
+		const alarm = alarms.find((item) => item.id === id);
+		return alarm ? [alarm] : [];
+	});
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "ov-dash-widget ov-dash-alarm-widget",
+		children: [
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "ov-dash-widget-header",
+				children: /* @__PURE__ */ _jsxDEV("button", {
+					className: "ov-dash-widget-title ov-dash-widget-title--link ov-dash-alarm-title",
+					type: "button",
+					onClick: onOpenAlarmPage,
+					children: t("overview.alarm.title")
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 82,
+					columnNumber: 9
+				}, this)
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 81,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "ov-dash-world-clock-list",
+				children: [selected.length === 0 && /* @__PURE__ */ _jsxDEV("span", {
+					className: "ov-dash-world-clock-empty",
+					children: t("overview.alarm.empty")
+				}, void 0, false, {
+					fileName: _jsxFileName,
+					lineNumber: 87,
+					columnNumber: 35
+				}, this), selected.map((alarm) => /* @__PURE__ */ _jsxDEV("div", {
+					className: `ov-dash-world-clock-item ov-dash-alarm-item${alarm.enabled ? "" : " ov-dash-alarm-item--disabled"}`,
+					children: [
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-dash-world-clock-city",
+							children: alarm.label || t("overview.alarm.title")
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 90,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "ov-dash-world-clock-time",
+							children: formatTime(alarm.hour, alarm.minute, alarm.second)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 91,
+							columnNumber: 13
+						}, this),
+						/* @__PURE__ */ _jsxDEV("button", {
+							className: `alarm-toggle ov-dash-alarm-toggle${alarm.enabled ? " alarm-toggle--on" : ""}`,
+							type: "button",
+							role: "switch",
+							"aria-checked": alarm.enabled,
+							"aria-busy": pendingId === alarm.id,
+							"aria-label": `${alarm.label || t("overview.alarm.title")} ${alarm.enabled ? t("maxExpand.alarm.turnOff") : t("maxExpand.alarm.turnOn")}`,
+							title: alarm.enabled ? t("maxExpand.alarm.turnOff") : t("maxExpand.alarm.turnOn"),
+							disabled: pendingId !== null,
+							onClick: () => {
+								void toggleEnabled(alarm);
+							},
+							children: /* @__PURE__ */ _jsxDEV("span", {
+								className: "alarm-toggle-track",
+								children: /* @__PURE__ */ _jsxDEV("span", { className: "alarm-toggle-thumb" }, void 0, false, {
+									fileName: _jsxFileName,
+									lineNumber: 103,
+									columnNumber: 52
+								}, this)
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 103,
+								columnNumber: 15
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 92,
+							columnNumber: 13
+						}, this)
+					]
+				}, alarm.id, true, {
+					fileName: _jsxFileName,
+					lineNumber: 89,
+					columnNumber: 11
+				}, this))]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 86,
+				columnNumber: 7
+			}, this),
+			toggleFailed && /* @__PURE__ */ _jsxDEV("span", {
+				className: "ov-dash-alarm-error",
+				role: "alert",
+				children: t("overview.alarm.syncError")
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 108,
+				columnNumber: 24
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 80,
+		columnNumber: 5
+	}, this);
+}
+_s(AlarmWidget, "bpUnNFdbfb0SndiSLG4xHXcZrUw=", false, function() {
+	return [useTranslation, useOverviewAlarmConfig];
+});
+_c = AlarmWidget;
+var _c;
+$RefreshReg$(_c, "AlarmWidget");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/expand/pages/OverviewTab/components/widgets/AlarmWidget.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/expand/pages/OverviewTab/components/widgets/AlarmWidget.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/expand/pages/OverviewTab/components/widgets/AlarmWidget.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/expand/pages/OverviewTab/components/widgets/AlarmWidget.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBMEJBLFNBQVMsV0FBVyxRQUFRLGdCQUFtQztBQUMvRCxTQUFTLHNCQUFzQjtBQUMvQixTQUFTLDhCQUE4QjtBQUN2QyxTQUFTLGlCQUFpQztBQUMxQyxTQUFTLFlBQVksdUJBQXVCOzs7OztBQUc1QyxPQUFPLFNBQVMsWUFBWSxFQUFFLG1CQUFrRTs7Q0FDOUYsTUFBTSxFQUFFLE1BQU0sZUFBZTtDQUM3QixNQUFNLEVBQUUsYUFBYSx1QkFBdUI7Q0FDNUMsTUFBTSxDQUFDLFFBQVEsYUFBYSxTQUFzQixDQUFDLENBQUM7Q0FDcEQsTUFBTSxDQUFDLFdBQVcsZ0JBQWdCLFNBQXdCLElBQUk7Q0FDOUQsTUFBTSxhQUFhLE9BQU8sS0FBSztDQUMvQixNQUFNLENBQUMsY0FBYyxtQkFBbUIsU0FBUyxLQUFLOztDQUd0RCxNQUFNLGdCQUFnQixPQUFPLFVBQW9DO0VBQy9ELElBQUksV0FBVyxTQUFTO0VBQ3hCLFdBQVcsVUFBVTtFQUNyQixhQUFhLE1BQU0sRUFBRTtFQUNyQixnQkFBZ0IsS0FBSztFQUNyQixJQUFJO0dBQ0YsTUFBTSxRQUFRLE1BQU0sT0FBTyxJQUFJLGdCQUFnQixNQUFNLElBQUksQ0FBQyxNQUFNLE9BQU87R0FDdkUsZ0JBQWdCLENBQUMsS0FBSztFQUN4QixRQUFRO0dBQ04sZ0JBQWdCLElBQUk7RUFDdEIsVUFBVTtHQUNSLFdBQVcsVUFBVTtHQUNyQixhQUFhLElBQUk7RUFDbkI7Q0FDRjtDQUVBLGdCQUFnQjtFQUNkLElBQUksWUFBWTtFQUNoQixJQUFJLFVBQVU7RUFDZCxNQUFNLFNBQVMsVUFBeUI7R0FDdEMsSUFBSSxDQUFDLFdBQVcsVUFBVSxNQUFNLFFBQVEsS0FBSyxJQUFJLGdCQUFnQixLQUFLLElBQUksQ0FBQyxDQUFDO0VBQzlFO0VBQ0EsTUFBTSxjQUFjLE9BQU8sSUFBSSxtQkFBbUIsU0FBaUIsVUFBbUI7R0FDcEYsSUFBSSxZQUFZLFNBQVMsYUFBYTtHQUN0QyxVQUFVO0dBQ1YsTUFBTSxLQUFLO0VBQ2IsQ0FBQztFQUNELE9BQU8sSUFBSSxVQUFVLFNBQVMsQ0FBQyxDQUFDLE1BQU0sVUFBVTtHQUFFLElBQUksQ0FBQyxTQUFTLE1BQU0sS0FBSztFQUFHLENBQUMsQ0FBQyxDQUFDLFlBQVksQ0FBQyxDQUFDO0VBQy9GLGFBQWE7R0FBRSxZQUFZO0dBQU0sWUFBWTtFQUFHO0NBQ2xELEdBQUcsQ0FBQyxDQUFDO0NBRUwsTUFBTSxXQUFXLFNBQVMsU0FBUyxPQUFPO0VBQ3hDLE1BQU0sUUFBUSxPQUFPLE1BQU0sU0FBUyxLQUFLLE9BQU8sRUFBRTtFQUNsRCxPQUFPLFFBQVEsQ0FBQyxLQUFLLElBQUksQ0FBQztDQUM1QixDQUFDO0NBRUQsT0FDRSx3QkFBQyxPQUFEO0VBQUssV0FBVTtZQUFmO0dBQ0Usd0JBQUMsT0FBRDtJQUFLLFdBQVU7Y0FDYix3QkFBQyxVQUFEO0tBQVEsV0FBVTtLQUFzRSxNQUFLO0tBQVMsU0FBUztlQUM1RyxFQUFFLHNCQUFzQjtJQUNuQjs7Ozs7R0FDTDs7Ozs7R0FDTCx3QkFBQyxPQUFEO0lBQUssV0FBVTtjQUFmLENBQ0csU0FBUyxXQUFXLEtBQUssd0JBQUMsUUFBRDtLQUFNLFdBQVU7ZUFBNkIsRUFBRSxzQkFBc0I7SUFBUTs7OztjQUN0RyxTQUFTLEtBQUssVUFDYix3QkFBQyxPQUFEO0tBQW9CLFdBQVcsOENBQThDLE1BQU0sVUFBVSxLQUFLO2VBQWxHO01BQ0Usd0JBQUMsUUFBRDtPQUFNLFdBQVU7aUJBQTRCLE1BQU0sU0FBUyxFQUFFLHNCQUFzQjtNQUFROzs7OztNQUMzRix3QkFBQyxRQUFEO09BQU0sV0FBVTtpQkFBNEIsV0FBVyxNQUFNLE1BQU0sTUFBTSxRQUFRLE1BQU0sTUFBTTtNQUFROzs7OztNQUNyRyx3QkFBQyxVQUFEO09BQ0UsV0FBVyxvQ0FBb0MsTUFBTSxVQUFVLHNCQUFzQjtPQUNyRixNQUFLO09BQ0wsTUFBSztPQUNMLGdCQUFjLE1BQU07T0FDcEIsYUFBVyxjQUFjLE1BQU07T0FDL0IsY0FBWSxHQUFHLE1BQU0sU0FBUyxFQUFFLHNCQUFzQixFQUFFLEdBQUcsTUFBTSxVQUFVLEVBQUUseUJBQXlCLElBQUksRUFBRSx3QkFBd0I7T0FDcEksT0FBTyxNQUFNLFVBQVUsRUFBRSx5QkFBeUIsSUFBSSxFQUFFLHdCQUF3QjtPQUNoRixVQUFVLGNBQWM7T0FDeEIsZUFBZTtRQUFFLEtBQUssY0FBYyxLQUFLO09BQUc7aUJBRTVDLHdCQUFDLFFBQUQ7UUFBTSxXQUFVO2tCQUFxQix3QkFBQyxRQUFELEVBQU0sV0FBVSxxQkFBc0I7Ozs7O09BQU87Ozs7O01BQzVFOzs7OztLQUNMO09BaEJLLE1BQU07Ozs7V0FnQlgsQ0FDTixDQUNFOzs7Ozs7R0FDSixnQkFBZ0Isd0JBQUMsUUFBRDtJQUFNLFdBQVU7SUFBc0IsTUFBSztjQUFTLEVBQUUsMEJBQTBCO0dBQVE7Ozs7O0VBQ3RHOzs7Ozs7QUFFVCIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJBbGFybVdpZGdldC50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIGVJc2xhbmQgLSBBIHNsZWVrLCBBcHBsZSBEeW5hbWljIElzbGFuZCBpbnNwaXJlZCBmbG9hdGluZyB3aWRnZXQgZm9yIFdpbmRvd3MsIGJ1aWx0IHdpdGggRWxlY3Ryb24uXG4gKiBodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0vZUlzbGFuZFxuICpcbiAqIENvcHlyaWdodCAoQykgMjAyNiBKTlRNVE1UTVxuICogQ29weXJpZ2h0IChDKSAyMDI2IHB5aXNsYW5kLmNvbVxuICpcbiAqIE9yaWdpbmFsIGF1dGhvcjogSk5UTVRNVE1bXShodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0pXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnlcbiAqIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5XG4gKiB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvclxuICogKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi5cbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCxcbiAqIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mXG4gKiBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlXG4gKiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLlxuICovXG5cbi8qKlxuICogQGZpbGUgQWxhcm1XaWRnZXQudHN4XG4gKiBAZGVzY3JpcHRpb24gT3ZlcnZpZXcg6Ze56ZKf5bCP57uE5Lu277yM5bGV56S65omA6YCJ6Ze56ZKf55qE5pe26Ze05Y+K5ZCv55So54q25oCB44CCXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IHVzZUVmZmVjdCwgdXNlUmVmLCB1c2VTdGF0ZSwgdHlwZSBSZWFjdEVsZW1lbnQgfSBmcm9tICdyZWFjdCc7XG5pbXBvcnQgeyB1c2VUcmFuc2xhdGlvbiB9IGZyb20gJ3JlYWN0LWkxOG5leHQnO1xuaW1wb3J0IHsgdXNlT3ZlcnZpZXdBbGFybUNvbmZpZyB9IGZyb20gJy4uLy4uLy4uLy4uLy4uL21heEV4cGFuZC9jb21wb25lbnRzL2FsYXJtL2hvb2tzL3VzZU92ZXJ2aWV3QWxhcm1Db25maWcnO1xuaW1wb3J0IHsgU1RPUkVfS0VZLCB0eXBlIEFsYXJtSXRlbSB9IGZyb20gJy4uLy4uLy4uLy4uLy4uL21heEV4cGFuZC9jb21wb25lbnRzL2FsYXJtL3R5cGVzL2FsYXJtVHlwZXMnO1xuaW1wb3J0IHsgZm9ybWF0VGltZSwgbm9ybWFsaXplQWxhcm1zIH0gZnJvbSAnLi4vLi4vLi4vLi4vLi4vbWF4RXhwYW5kL2NvbXBvbmVudHMvYWxhcm0vdXRpbHMvYWxhcm1VdGlscyc7XG5cbi8qKiDmuLLmn5PpgInkuK3nmoTpl7npkp/vvIzlubbpgJrov4fmoIfpopjov5vlhaXpl7npkp/nrqHnkIbpobXjgIIgKi9cbmV4cG9ydCBmdW5jdGlvbiBBbGFybVdpZGdldCh7IG9uT3BlbkFsYXJtUGFnZSB9OiB7IG9uT3BlbkFsYXJtUGFnZTogKCkgPT4gdm9pZCB9KTogUmVhY3RFbGVtZW50IHtcbiAgY29uc3QgeyB0IH0gPSB1c2VUcmFuc2xhdGlvbigpO1xuICBjb25zdCB7IGFsYXJtSWRzIH0gPSB1c2VPdmVydmlld0FsYXJtQ29uZmlnKCk7XG4gIGNvbnN0IFthbGFybXMsIHNldEFsYXJtc10gPSB1c2VTdGF0ZTxBbGFybUl0ZW1bXT4oW10pO1xuICBjb25zdCBbcGVuZGluZ0lkLCBzZXRQZW5kaW5nSWRdID0gdXNlU3RhdGU8bnVtYmVyIHwgbnVsbD4obnVsbCk7XG4gIGNvbnN0IHBlbmRpbmdSZWYgPSB1c2VSZWYoZmFsc2UpO1xuICBjb25zdCBbdG9nZ2xlRmFpbGVkLCBzZXRUb2dnbGVGYWlsZWRdID0gdXNlU3RhdGUoZmFsc2UpO1xuXG4gIC8qKiDnlLHkuLvov5vnqIvmm7TmlrDljZXkuKrpl7npkp/vvIzkuKTkuKrnlYzpnaLnu5/kuIDpgJrov4flrZjlgqjlub/mkq3mjqXmlLbnu5PmnpzjgIIgKi9cbiAgY29uc3QgdG9nZ2xlRW5hYmxlZCA9IGFzeW5jIChhbGFybTogQWxhcm1JdGVtKTogUHJvbWlzZTx2b2lkPiA9PiB7XG4gICAgaWYgKHBlbmRpbmdSZWYuY3VycmVudCkgcmV0dXJuO1xuICAgIHBlbmRpbmdSZWYuY3VycmVudCA9IHRydWU7XG4gICAgc2V0UGVuZGluZ0lkKGFsYXJtLmlkKTtcbiAgICBzZXRUb2dnbGVGYWlsZWQoZmFsc2UpO1xuICAgIHRyeSB7XG4gICAgICBjb25zdCBzYXZlZCA9IGF3YWl0IHdpbmRvdy5hcGkuc2V0QWxhcm1FbmFibGVkKGFsYXJtLmlkLCAhYWxhcm0uZW5hYmxlZCk7XG4gICAgICBzZXRUb2dnbGVGYWlsZWQoIXNhdmVkKTtcbiAgICB9IGNhdGNoIHtcbiAgICAgIHNldFRvZ2dsZUZhaWxlZCh0cnVlKTtcbiAgICB9IGZpbmFsbHkge1xuICAgICAgcGVuZGluZ1JlZi5jdXJyZW50ID0gZmFsc2U7XG4gICAgICBzZXRQZW5kaW5nSWQobnVsbCk7XG4gICAgfVxuICB9O1xuXG4gIHVzZUVmZmVjdCgoKSA9PiB7XG4gICAgbGV0IGNhbmNlbGxlZCA9IGZhbHNlO1xuICAgIGxldCB1cGRhdGVkID0gZmFsc2U7XG4gICAgY29uc3QgYXBwbHkgPSAodmFsdWU6IHVua25vd24pOiB2b2lkID0+IHtcbiAgICAgIGlmICghY2FuY2VsbGVkKSBzZXRBbGFybXMoQXJyYXkuaXNBcnJheSh2YWx1ZSkgPyBub3JtYWxpemVBbGFybXModmFsdWUpIDogW10pO1xuICAgIH07XG4gICAgY29uc3QgdW5zdWJzY3JpYmUgPSB3aW5kb3cuYXBpLm9uU2V0dGluZ3NDaGFuZ2VkKChjaGFubmVsOiBzdHJpbmcsIHZhbHVlOiB1bmtub3duKSA9PiB7XG4gICAgICBpZiAoY2hhbm5lbCAhPT0gYHN0b3JlOiR7U1RPUkVfS0VZfWApIHJldHVybjtcbiAgICAgIHVwZGF0ZWQgPSB0cnVlO1xuICAgICAgYXBwbHkodmFsdWUpO1xuICAgIH0pO1xuICAgIHdpbmRvdy5hcGkuc3RvcmVSZWFkKFNUT1JFX0tFWSkudGhlbigodmFsdWUpID0+IHsgaWYgKCF1cGRhdGVkKSBhcHBseSh2YWx1ZSk7IH0pLmNhdGNoKCgpID0+IHt9KTtcbiAgICByZXR1cm4gKCkgPT4geyBjYW5jZWxsZWQgPSB0cnVlOyB1bnN1YnNjcmliZSgpOyB9O1xuICB9LCBbXSk7XG5cbiAgY29uc3Qgc2VsZWN0ZWQgPSBhbGFybUlkcy5mbGF0TWFwKChpZCkgPT4ge1xuICAgIGNvbnN0IGFsYXJtID0gYWxhcm1zLmZpbmQoKGl0ZW0pID0+IGl0ZW0uaWQgPT09IGlkKTtcbiAgICByZXR1cm4gYWxhcm0gPyBbYWxhcm1dIDogW107XG4gIH0pO1xuXG4gIHJldHVybiAoXG4gICAgPGRpdiBjbGFzc05hbWU9XCJvdi1kYXNoLXdpZGdldCBvdi1kYXNoLWFsYXJtLXdpZGdldFwiPlxuICAgICAgPGRpdiBjbGFzc05hbWU9XCJvdi1kYXNoLXdpZGdldC1oZWFkZXJcIj5cbiAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9XCJvdi1kYXNoLXdpZGdldC10aXRsZSBvdi1kYXNoLXdpZGdldC10aXRsZS0tbGluayBvdi1kYXNoLWFsYXJtLXRpdGxlXCIgdHlwZT1cImJ1dHRvblwiIG9uQ2xpY2s9e29uT3BlbkFsYXJtUGFnZX0+XG4gICAgICAgICAge3QoJ292ZXJ2aWV3LmFsYXJtLnRpdGxlJyl9XG4gICAgICAgIDwvYnV0dG9uPlxuICAgICAgPC9kaXY+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cIm92LWRhc2gtd29ybGQtY2xvY2stbGlzdFwiPlxuICAgICAgICB7c2VsZWN0ZWQubGVuZ3RoID09PSAwICYmIDxzcGFuIGNsYXNzTmFtZT1cIm92LWRhc2gtd29ybGQtY2xvY2stZW1wdHlcIj57dCgnb3ZlcnZpZXcuYWxhcm0uZW1wdHknKX08L3NwYW4+fVxuICAgICAgICB7c2VsZWN0ZWQubWFwKChhbGFybSkgPT4gKFxuICAgICAgICAgIDxkaXYga2V5PXthbGFybS5pZH0gY2xhc3NOYW1lPXtgb3YtZGFzaC13b3JsZC1jbG9jay1pdGVtIG92LWRhc2gtYWxhcm0taXRlbSR7YWxhcm0uZW5hYmxlZCA/ICcnIDogJyBvdi1kYXNoLWFsYXJtLWl0ZW0tLWRpc2FibGVkJ31gfT5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LWRhc2gtd29ybGQtY2xvY2stY2l0eVwiPnthbGFybS5sYWJlbCB8fCB0KCdvdmVydmlldy5hbGFybS50aXRsZScpfTwvc3Bhbj5cbiAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cIm92LWRhc2gtd29ybGQtY2xvY2stdGltZVwiPntmb3JtYXRUaW1lKGFsYXJtLmhvdXIsIGFsYXJtLm1pbnV0ZSwgYWxhcm0uc2Vjb25kKX08L3NwYW4+XG4gICAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICAgIGNsYXNzTmFtZT17YGFsYXJtLXRvZ2dsZSBvdi1kYXNoLWFsYXJtLXRvZ2dsZSR7YWxhcm0uZW5hYmxlZCA/ICcgYWxhcm0tdG9nZ2xlLS1vbicgOiAnJ31gfVxuICAgICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgICAgcm9sZT1cInN3aXRjaFwiXG4gICAgICAgICAgICAgIGFyaWEtY2hlY2tlZD17YWxhcm0uZW5hYmxlZH1cbiAgICAgICAgICAgICAgYXJpYS1idXN5PXtwZW5kaW5nSWQgPT09IGFsYXJtLmlkfVxuICAgICAgICAgICAgICBhcmlhLWxhYmVsPXtgJHthbGFybS5sYWJlbCB8fCB0KCdvdmVydmlldy5hbGFybS50aXRsZScpfSAke2FsYXJtLmVuYWJsZWQgPyB0KCdtYXhFeHBhbmQuYWxhcm0udHVybk9mZicpIDogdCgnbWF4RXhwYW5kLmFsYXJtLnR1cm5PbicpfWB9XG4gICAgICAgICAgICAgIHRpdGxlPXthbGFybS5lbmFibGVkID8gdCgnbWF4RXhwYW5kLmFsYXJtLnR1cm5PZmYnKSA6IHQoJ21heEV4cGFuZC5hbGFybS50dXJuT24nKX1cbiAgICAgICAgICAgICAgZGlzYWJsZWQ9e3BlbmRpbmdJZCAhPT0gbnVsbH1cbiAgICAgICAgICAgICAgb25DbGljaz17KCkgPT4geyB2b2lkIHRvZ2dsZUVuYWJsZWQoYWxhcm0pOyB9fVxuICAgICAgICAgICAgPlxuICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJhbGFybS10b2dnbGUtdHJhY2tcIj48c3BhbiBjbGFzc05hbWU9XCJhbGFybS10b2dnbGUtdGh1bWJcIiAvPjwvc3Bhbj5cbiAgICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICAgIDwvZGl2PlxuICAgICAgICApKX1cbiAgICAgIDwvZGl2PlxuICAgICAge3RvZ2dsZUZhaWxlZCAmJiA8c3BhbiBjbGFzc05hbWU9XCJvdi1kYXNoLWFsYXJtLWVycm9yXCIgcm9sZT1cImFsZXJ0XCI+e3QoJ292ZXJ2aWV3LmFsYXJtLnN5bmNFcnJvcicpfTwvc3Bhbj59XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXX0=

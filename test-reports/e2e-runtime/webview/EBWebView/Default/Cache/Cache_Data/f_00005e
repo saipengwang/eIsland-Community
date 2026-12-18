@@ -1,0 +1,266 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/expand/pages/TranslationTab/components/TranslationTab.tsx");const _jsxDEV = __vite__cjsImport5_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file TranslationTab.tsx
+* @description Expanded 状态翻译页面组件。
+* @author 鸡哥
+*/
+import { useTranslation } from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react-i18next.js?v=c860625b";
+import { SvgIcon } from "/utils/SvgIcon/index.ts";
+import { TRANSLATE_LANGUAGES, TRANSLATE_TARGET_LANGUAGES } from "/components/states/maxExpand/components/tools/config/translateToolConfig.ts";
+import { useTranslateTool } from "/components/states/maxExpand/components/tools/hooks/useTranslateTool.ts";
+import { TranslationLangSelect } from "/components/states/expand/pages/TranslationTab/components/TranslationLangSelect.tsx";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/expand/pages/TranslationTab/components/TranslationTab.tsx";
+import __vite__cjsImport5_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+var _s = $RefreshSig$();
+/**
+* Expanded 翻译页面
+* @returns 翻译工作区
+*/
+export function TranslationTab() {
+	_s();
+	const { t } = useTranslation();
+	const { sourceLang, targetLang, sourceText, resultText, translating, setSourceLang, setTargetLang, setSourceText, handleSwapLanguages, handleTranslate, handleCopyResult, handleClearAll } = useTranslateTool();
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "translation-tab expand-tab-panel",
+		children: /* @__PURE__ */ _jsxDEV("div", {
+			className: "translation-workspace",
+			children: [
+				/* @__PURE__ */ _jsxDEV("section", {
+					className: "translation-pane translation-pane-source",
+					children: [/* @__PURE__ */ _jsxDEV("div", {
+						className: "translation-pane-toolbar",
+						children: /* @__PURE__ */ _jsxDEV("div", {
+							className: "translation-language-block",
+							children: /* @__PURE__ */ _jsxDEV(TranslationLangSelect, {
+								options: TRANSLATE_LANGUAGES,
+								value: sourceLang,
+								onChange: setSourceLang
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 61,
+								columnNumber: 15
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 60,
+							columnNumber: 13
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 59,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("textarea", {
+						className: "translation-editor-textarea",
+						placeholder: t("maxExpand.toolbox.translate.inputPlaceholder"),
+						value: sourceText,
+						onWheelCapture: (event) => event.stopPropagation(),
+						onWheel: (event) => event.stopPropagation(),
+						onChange: (event) => setSourceText(event.target.value)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 64,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 58,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("div", {
+					className: "translation-center-actions",
+					children: [
+						/* @__PURE__ */ _jsxDEV("button", {
+							className: "translation-swap-btn",
+							type: "button",
+							onClick: handleSwapLanguages,
+							disabled: sourceLang === "auto",
+							title: t("maxExpand.toolbox.translate.swap"),
+							"aria-label": t("maxExpand.toolbox.translate.swap"),
+							children: /* @__PURE__ */ _jsxDEV("img", {
+								className: "translation-action-icon",
+								src: SvgIcon.SWITCHING,
+								alt: "",
+								draggable: false
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 83,
+								columnNumber: 13
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 75,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("button", {
+							className: "translation-primary-btn",
+							type: "button",
+							disabled: !sourceText.trim() || translating,
+							onClick: handleTranslate,
+							title: translating ? t("maxExpand.toolbox.translate.translating") : t("maxExpand.toolbox.translate.translateBtn"),
+							"aria-label": translating ? t("maxExpand.toolbox.translate.translating") : t("maxExpand.toolbox.translate.translateBtn"),
+							children: /* @__PURE__ */ _jsxDEV("img", {
+								className: "translation-action-icon",
+								src: SvgIcon.LANGUAGE,
+								alt: "",
+								draggable: false
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 97,
+								columnNumber: 13
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 85,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("button", {
+							className: "translation-secondary-btn",
+							type: "button",
+							disabled: !sourceText && !resultText,
+							onClick: handleClearAll,
+							title: t("maxExpand.toolbox.translate.clear"),
+							"aria-label": t("maxExpand.toolbox.translate.clear"),
+							children: /* @__PURE__ */ _jsxDEV("img", {
+								className: "translation-action-icon",
+								src: SvgIcon.CANCEL,
+								alt: "",
+								draggable: false
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 107,
+								columnNumber: 13
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 99,
+							columnNumber: 11
+						}, this),
+						/* @__PURE__ */ _jsxDEV("button", {
+							className: "translation-copy-btn",
+							type: "button",
+							disabled: !resultText,
+							onClick: handleCopyResult,
+							title: t("maxExpand.toolbox.translate.copy"),
+							"aria-label": t("maxExpand.toolbox.translate.copy"),
+							children: /* @__PURE__ */ _jsxDEV("img", {
+								className: "translation-action-icon",
+								src: SvgIcon.COPY,
+								alt: "",
+								draggable: false
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 117,
+								columnNumber: 13
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 109,
+							columnNumber: 11
+						}, this)
+					]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 74,
+					columnNumber: 9
+				}, this),
+				/* @__PURE__ */ _jsxDEV("section", {
+					className: "translation-pane translation-pane-result",
+					children: [/* @__PURE__ */ _jsxDEV("div", {
+						className: "translation-pane-toolbar",
+						children: /* @__PURE__ */ _jsxDEV("div", {
+							className: "translation-language-block",
+							children: /* @__PURE__ */ _jsxDEV(TranslationLangSelect, {
+								options: TRANSLATE_TARGET_LANGUAGES,
+								value: targetLang,
+								onChange: setTargetLang
+							}, void 0, false, {
+								fileName: _jsxFileName,
+								lineNumber: 124,
+								columnNumber: 15
+							}, this)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 123,
+							columnNumber: 13
+						}, this)
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 122,
+						columnNumber: 11
+					}, this), /* @__PURE__ */ _jsxDEV("textarea", {
+						className: "translation-editor-textarea translation-editor-textarea-result",
+						placeholder: t("maxExpand.toolbox.translate.outputPlaceholder"),
+						value: resultText,
+						onWheelCapture: (event) => event.stopPropagation(),
+						onWheel: (event) => event.stopPropagation(),
+						readOnly: true
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 127,
+						columnNumber: 11
+					}, this)]
+				}, void 0, true, {
+					fileName: _jsxFileName,
+					lineNumber: 121,
+					columnNumber: 9
+				}, this)
+			]
+		}, void 0, true, {
+			fileName: _jsxFileName,
+			lineNumber: 57,
+			columnNumber: 7
+		}, this)
+	}, void 0, false, {
+		fileName: _jsxFileName,
+		lineNumber: 56,
+		columnNumber: 5
+	}, this);
+}
+_s(TranslationTab, "IZwFCzXNfBm/T32Mn8SYNCgOcIc=", false, function() {
+	return [useTranslation, useTranslateTool];
+});
+_c = TranslationTab;
+var _c;
+$RefreshReg$(_c, "TranslationTab");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/expand/pages/TranslationTab/components/TranslationTab.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/expand/pages/TranslationTab/components/TranslationTab.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/expand/pages/TranslationTab/components/TranslationTab.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/expand/pages/TranslationTab/components/TranslationTab.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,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LFVBQVUsVUFBVSxNQUFNLGdCQUFnQjtNQUMxQztLQUNEOzs7O2FBQ007Ozs7OztHQUNOOzs7Ozs7Q0FDRjs7Ozs7QUFFVCIsIm5hbWVzIjpbXSwic291cmNlcyI6WyJUcmFuc2xhdGlvblRhYi50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIGVJc2xhbmQgLSBBIHNsZWVrLCBBcHBsZSBEeW5hbWljIElzbGFuZCBpbnNwaXJlZCBmbG9hdGluZyB3aWRnZXQgZm9yIFdpbmRvd3MsIGJ1aWx0IHdpdGggRWxlY3Ryb24uXG4gKiBodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0vZUlzbGFuZFxuICpcbiAqIENvcHlyaWdodCAoQykgMjAyNiBKTlRNVE1UTVxuICogQ29weXJpZ2h0IChDKSAyMDI2IHB5aXNsYW5kLmNvbVxuICpcbiAqIE9yaWdpbmFsIGF1dGhvcjogSk5UTVRNVE1bXShodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0pXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnlcbiAqIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5XG4gKiB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvclxuICogKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi5cbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCxcbiAqIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mXG4gKiBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlXG4gKiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLlxuICovXG5cbi8qKlxuICogQGZpbGUgVHJhbnNsYXRpb25UYWIudHN4XG4gKiBAZGVzY3JpcHRpb24gRXhwYW5kZWQg54q25oCB57+76K+R6aG16Z2i57uE5Lu244CCXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IHVzZVRyYW5zbGF0aW9uIH0gZnJvbSAncmVhY3QtaTE4bmV4dCc7XG5pbXBvcnQgeyBTdmdJY29uIH0gZnJvbSAnLi4vLi4vLi4vLi4vLi4vLi4vdXRpbHMvU3ZnSWNvbic7XG5pbXBvcnQgeyBUUkFOU0xBVEVfTEFOR1VBR0VTLCBUUkFOU0xBVEVfVEFSR0VUX0xBTkdVQUdFUyB9IGZyb20gJy4uLy4uLy4uLy4uL21heEV4cGFuZC9jb21wb25lbnRzL3Rvb2xzL2NvbmZpZy90cmFuc2xhdGVUb29sQ29uZmlnJztcbmltcG9ydCB7IHVzZVRyYW5zbGF0ZVRvb2wgfSBmcm9tICcuLi8uLi8uLi8uLi9tYXhFeHBhbmQvY29tcG9uZW50cy90b29scy9ob29rcy91c2VUcmFuc2xhdGVUb29sJztcbmltcG9ydCB7IFRyYW5zbGF0aW9uTGFuZ1NlbGVjdCB9IGZyb20gJy4vVHJhbnNsYXRpb25MYW5nU2VsZWN0JztcbmltcG9ydCB0eXBlIHsgUmVhY3RFbGVtZW50IH0gZnJvbSAncmVhY3QnO1xuXG4vKipcbiAqIEV4cGFuZGVkIOe/u+ivkemhtemdolxuICogQHJldHVybnMg57+76K+R5bel5L2c5Yy6XG4gKi9cbmV4cG9ydCBmdW5jdGlvbiBUcmFuc2xhdGlvblRhYigpOiBSZWFjdEVsZW1lbnQge1xuICBjb25zdCB7IHQgfSA9IHVzZVRyYW5zbGF0aW9uKCk7XG4gIGNvbnN0IHtcbiAgICBzb3VyY2VMYW5nLFxuICAgIHRhcmdldExhbmcsXG4gICAgc291cmNlVGV4dCxcbiAgICByZXN1bHRUZXh0LFxuICAgIHRyYW5zbGF0aW5nLFxuICAgIHNldFNvdXJjZUxhbmcsXG4gICAgc2V0VGFyZ2V0TGFuZyxcbiAgICBzZXRTb3VyY2VUZXh0LFxuICAgIGhhbmRsZVN3YXBMYW5ndWFnZXMsXG4gICAgaGFuZGxlVHJhbnNsYXRlLFxuICAgIGhhbmRsZUNvcHlSZXN1bHQsXG4gICAgaGFuZGxlQ2xlYXJBbGwsXG4gIH0gPSB1c2VUcmFuc2xhdGVUb29sKCk7XG5cbiAgcmV0dXJuIChcbiAgICA8ZGl2IGNsYXNzTmFtZT1cInRyYW5zbGF0aW9uLXRhYiBleHBhbmQtdGFiLXBhbmVsXCI+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cInRyYW5zbGF0aW9uLXdvcmtzcGFjZVwiPlxuICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1wYW5lIHRyYW5zbGF0aW9uLXBhbmUtc291cmNlXCI+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1wYW5lLXRvb2xiYXJcIj5cbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidHJhbnNsYXRpb24tbGFuZ3VhZ2UtYmxvY2tcIj5cbiAgICAgICAgICAgICAgPFRyYW5zbGF0aW9uTGFuZ1NlbGVjdCBvcHRpb25zPXtUUkFOU0xBVEVfTEFOR1VBR0VTfSB2YWx1ZT17c291cmNlTGFuZ30gb25DaGFuZ2U9e3NldFNvdXJjZUxhbmd9IC8+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICA8dGV4dGFyZWFcbiAgICAgICAgICAgIGNsYXNzTmFtZT1cInRyYW5zbGF0aW9uLWVkaXRvci10ZXh0YXJlYVwiXG4gICAgICAgICAgICBwbGFjZWhvbGRlcj17dCgnbWF4RXhwYW5kLnRvb2xib3gudHJhbnNsYXRlLmlucHV0UGxhY2Vob2xkZXInKX1cbiAgICAgICAgICAgIHZhbHVlPXtzb3VyY2VUZXh0fVxuICAgICAgICAgICAgb25XaGVlbENhcHR1cmU9eyhldmVudCkgPT4gZXZlbnQuc3RvcFByb3BhZ2F0aW9uKCl9XG4gICAgICAgICAgICBvbldoZWVsPXsoZXZlbnQpID0+IGV2ZW50LnN0b3BQcm9wYWdhdGlvbigpfVxuICAgICAgICAgICAgb25DaGFuZ2U9eyhldmVudCkgPT4gc2V0U291cmNlVGV4dChldmVudC50YXJnZXQudmFsdWUpfVxuICAgICAgICAgIC8+XG4gICAgICAgIDwvc2VjdGlvbj5cblxuICAgICAgICA8ZGl2IGNsYXNzTmFtZT1cInRyYW5zbGF0aW9uLWNlbnRlci1hY3Rpb25zXCI+XG4gICAgICAgICAgPGJ1dHRvblxuICAgICAgICAgICAgY2xhc3NOYW1lPVwidHJhbnNsYXRpb24tc3dhcC1idG5cIlxuICAgICAgICAgICAgdHlwZT1cImJ1dHRvblwiXG4gICAgICAgICAgICBvbkNsaWNrPXtoYW5kbGVTd2FwTGFuZ3VhZ2VzfVxuICAgICAgICAgICAgZGlzYWJsZWQ9e3NvdXJjZUxhbmcgPT09ICdhdXRvJ31cbiAgICAgICAgICAgIHRpdGxlPXt0KCdtYXhFeHBhbmQudG9vbGJveC50cmFuc2xhdGUuc3dhcCcpfVxuICAgICAgICAgICAgYXJpYS1sYWJlbD17dCgnbWF4RXhwYW5kLnRvb2xib3gudHJhbnNsYXRlLnN3YXAnKX1cbiAgICAgICAgICA+XG4gICAgICAgICAgICA8aW1nIGNsYXNzTmFtZT1cInRyYW5zbGF0aW9uLWFjdGlvbi1pY29uXCIgc3JjPXtTdmdJY29uLlNXSVRDSElOR30gYWx0PVwiXCIgZHJhZ2dhYmxlPXtmYWxzZX0gLz5cbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1wcmltYXJ5LWJ0blwiXG4gICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgIGRpc2FibGVkPXshc291cmNlVGV4dC50cmltKCkgfHwgdHJhbnNsYXRpbmd9XG4gICAgICAgICAgICBvbkNsaWNrPXtoYW5kbGVUcmFuc2xhdGV9XG4gICAgICAgICAgICB0aXRsZT17dHJhbnNsYXRpbmdcbiAgICAgICAgICAgICAgPyB0KCdtYXhFeHBhbmQudG9vbGJveC50cmFuc2xhdGUudHJhbnNsYXRpbmcnKVxuICAgICAgICAgICAgICA6IHQoJ21heEV4cGFuZC50b29sYm94LnRyYW5zbGF0ZS50cmFuc2xhdGVCdG4nKX1cbiAgICAgICAgICAgIGFyaWEtbGFiZWw9e3RyYW5zbGF0aW5nXG4gICAgICAgICAgICAgID8gdCgnbWF4RXhwYW5kLnRvb2xib3gudHJhbnNsYXRlLnRyYW5zbGF0aW5nJylcbiAgICAgICAgICAgICAgOiB0KCdtYXhFeHBhbmQudG9vbGJveC50cmFuc2xhdGUudHJhbnNsYXRlQnRuJyl9XG4gICAgICAgICAgPlxuICAgICAgICAgICAgPGltZyBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1hY3Rpb24taWNvblwiIHNyYz17U3ZnSWNvbi5MQU5HVUFHRX0gYWx0PVwiXCIgZHJhZ2dhYmxlPXtmYWxzZX0gLz5cbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1zZWNvbmRhcnktYnRuXCJcbiAgICAgICAgICAgIHR5cGU9XCJidXR0b25cIlxuICAgICAgICAgICAgZGlzYWJsZWQ9eyFzb3VyY2VUZXh0ICYmICFyZXN1bHRUZXh0fVxuICAgICAgICAgICAgb25DbGljaz17aGFuZGxlQ2xlYXJBbGx9XG4gICAgICAgICAgICB0aXRsZT17dCgnbWF4RXhwYW5kLnRvb2xib3gudHJhbnNsYXRlLmNsZWFyJyl9XG4gICAgICAgICAgICBhcmlhLWxhYmVsPXt0KCdtYXhFeHBhbmQudG9vbGJveC50cmFuc2xhdGUuY2xlYXInKX1cbiAgICAgICAgICA+XG4gICAgICAgICAgICA8aW1nIGNsYXNzTmFtZT1cInRyYW5zbGF0aW9uLWFjdGlvbi1pY29uXCIgc3JjPXtTdmdJY29uLkNBTkNFTH0gYWx0PVwiXCIgZHJhZ2dhYmxlPXtmYWxzZX0gLz5cbiAgICAgICAgICA8L2J1dHRvbj5cbiAgICAgICAgICA8YnV0dG9uXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1jb3B5LWJ0blwiXG4gICAgICAgICAgICB0eXBlPVwiYnV0dG9uXCJcbiAgICAgICAgICAgIGRpc2FibGVkPXshcmVzdWx0VGV4dH1cbiAgICAgICAgICAgIG9uQ2xpY2s9e2hhbmRsZUNvcHlSZXN1bHR9XG4gICAgICAgICAgICB0aXRsZT17dCgnbWF4RXhwYW5kLnRvb2xib3gudHJhbnNsYXRlLmNvcHknKX1cbiAgICAgICAgICAgIGFyaWEtbGFiZWw9e3QoJ21heEV4cGFuZC50b29sYm94LnRyYW5zbGF0ZS5jb3B5Jyl9XG4gICAgICAgICAgPlxuICAgICAgICAgICAgPGltZyBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1hY3Rpb24taWNvblwiIHNyYz17U3ZnSWNvbi5DT1BZfSBhbHQ9XCJcIiBkcmFnZ2FibGU9e2ZhbHNlfSAvPlxuICAgICAgICAgIDwvYnV0dG9uPlxuICAgICAgICA8L2Rpdj5cblxuICAgICAgICA8c2VjdGlvbiBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1wYW5lIHRyYW5zbGF0aW9uLXBhbmUtcmVzdWx0XCI+XG4gICAgICAgICAgPGRpdiBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1wYW5lLXRvb2xiYXJcIj5cbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwidHJhbnNsYXRpb24tbGFuZ3VhZ2UtYmxvY2tcIj5cbiAgICAgICAgICAgICAgPFRyYW5zbGF0aW9uTGFuZ1NlbGVjdCBvcHRpb25zPXtUUkFOU0xBVEVfVEFSR0VUX0xBTkdVQUdFU30gdmFsdWU9e3RhcmdldExhbmd9IG9uQ2hhbmdlPXtzZXRUYXJnZXRMYW5nfSAvPlxuICAgICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPC9kaXY+XG4gICAgICAgICAgPHRleHRhcmVhXG4gICAgICAgICAgICBjbGFzc05hbWU9XCJ0cmFuc2xhdGlvbi1lZGl0b3ItdGV4dGFyZWEgdHJhbnNsYXRpb24tZWRpdG9yLXRleHRhcmVhLXJlc3VsdFwiXG4gICAgICAgICAgICBwbGFjZWhvbGRlcj17dCgnbWF4RXhwYW5kLnRvb2xib3gudHJhbnNsYXRlLm91dHB1dFBsYWNlaG9sZGVyJyl9XG4gICAgICAgICAgICB2YWx1ZT17cmVzdWx0VGV4dH1cbiAgICAgICAgICAgIG9uV2hlZWxDYXB0dXJlPXsoZXZlbnQpID0+IGV2ZW50LnN0b3BQcm9wYWdhdGlvbigpfVxuICAgICAgICAgICAgb25XaGVlbD17KGV2ZW50KSA9PiBldmVudC5zdG9wUHJvcGFnYXRpb24oKX1cbiAgICAgICAgICAgIHJlYWRPbmx5XG4gICAgICAgICAgLz5cbiAgICAgICAgPC9zZWN0aW9uPlxuICAgICAgPC9kaXY+XG4gICAgPC9kaXY+XG4gICk7XG59XG4iXX0=

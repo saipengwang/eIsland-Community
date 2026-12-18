@@ -1,0 +1,218 @@
+/*
+ * eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+ * https://github.com/JNTMTMTM/eIsland
+ *
+ * Copyright (C) 2026 JNTMTMTM
+ * Copyright (C) 2026 pyisland.com
+ *
+ * Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ *
+ * This program is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+ * GNU General Public License for more details.
+ */
+
+/**
+ * @file notification-icon.css
+ * @description 通知图标、标题、正文区域样式
+ */
+
+.notification-icon {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  margin-right: 12px;
+  background: transparent;
+  border-radius: 8px;
+
+}
+
+/* 剪贴板 URL 卡：矢量链接图标做底层兜底，favicon 加载成功后覆盖其上，
+   保证网络请求期间或站点无 favicon 时左侧始终有图标可见 */
+.notification-icon-overlay {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+
+}
+
+.notification-icon-img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  border-radius: 4px;
+  box-shadow: none;
+  filter: none;
+
+}
+
+.notification-icon-img--vector {
+  filter: brightness(0) invert(var(--icon-invert));
+
+}
+
+/* CLI 检测通知：图标更大且垂直居中 */
+.notification-icon--lg {
+  align-self: center;
+  width: 52px;
+  height: 52px;
+
+}
+
+.notification-icon--lg .notification-icon-img {
+  width: 44px;
+  height: 44px;
+
+}
+
+.notification-icon-vector {
+  width: 24px;
+  height: 24px;
+  background: rgb(var(--color-text-rgb), .86);
+  border-radius: 4px;
+  mask-image: var(--notification-icon-mask);
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+
+}
+
+.notification-icon-default {
+  width: 24px;
+  height: 24px;
+  background: rgb(var(--color-text-rgb), .2);
+  border-radius: 4px;
+
+}
+
+.notification-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+  overflow: hidden;
+
+}
+
+.notification-main-row--with-meta {
+  align-items: flex-start;
+
+}
+
+.notification-meta-right {
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
+  gap: 2px;
+  align-items: flex-end;
+  max-width: 92px;
+  margin-top: 10px;
+  margin-left: 8px;
+
+}
+
+.notification-meta-label {
+  font-size: 10px;
+  line-height: 1;
+  color: rgb(var(--color-text-rgb), .46);
+
+}
+
+.notification-meta-value {
+  overflow: hidden;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+  color: rgb(var(--color-text-rgb), .68);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.notification-title {
+  overflow: hidden;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-island-text);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+}
+
+.notification-body {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: 12px;
+  color: rgb(var(--color-text-rgb), .7);
+  text-overflow: ellipsis;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  -webkit-box-orient: vertical;
+
+}
+
+.notification-body-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+
+}
+
+.notification-body-row .notification-body {
+  flex: 1;
+  min-width: 0;
+
+}
+
+.notification-body--single-line {
+  display: block;
+  white-space: nowrap;
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+
+}
+
+.notification-official-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  font-size: 10px;
+  line-height: 1;
+  color: #0d6b1f;
+  background: rgb(70 200 100 / 20%);
+  border: 1px solid rgb(70 200 100 / 50%);
+  border-radius: 999px;
+
+}
+
+.notification-update-version {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--accent-color, #4fc3f7);
+
+}
+
+.notification-merged-badge {
+  flex-shrink: 0;
+  padding: 2px 6px;
+  margin-left: 4px;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--accent-color, #4fc3f7);
+  background: rgb(79 195 247 / 15%);
+  border: 1px solid rgb(79 195 247 / 40%);
+  border-radius: 999px;
+
+}

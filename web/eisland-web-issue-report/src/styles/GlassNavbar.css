@@ -1,0 +1,34 @@
+.glass-navbar {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 48px;
+  padding: 0 24px;
+  background: linear-gradient(180deg, rgb(180 210 255 / 10%), rgb(120 170 240 / 10%));
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 6%),
+    0 8px 32px rgb(0 0 0 / 20%);
+  border-bottom: 1px solid rgb(186 218 255 / 10%);
+  backdrop-filter: blur(40px) saturate(1.8) brightness(1.05);
+
+}
+
+.glass-navbar__logo {
+  display: block;
+  filter: drop-shadow(0 1px 8px rgb(96 154 242 / 30%));
+
+}
+
+.glass-navbar__brand {
+  display: block;
+  width: auto;
+  height: 24px;
+  opacity: .85;
+  filter: drop-shadow(0 1px 6px rgb(96 154 242 / 20%));
+
+}

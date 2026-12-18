@@ -1,0 +1,214 @@
+import { createHotContext as __vite__createHotContext } from "/@vite/client";import.meta.hot = __vite__createHotContext("/components/states/expand/pages/AgentUsageTab/components/MimoBalanceCard.tsx");const _jsxDEV = __vite__cjsImport3_react_jsxDevRuntime["jsxDEV"];/*
+* eIsland - A sleek, Apple Dynamic Island inspired floating widget for Windows, built with Electron.
+* https://github.com/JNTMTMTM/eIsland
+*
+* Copyright (C) 2026 JNTMTMTM
+* Copyright (C) 2026 pyisland.com
+*
+* Original author: JNTMTMTM[](https://github.com/JNTMTMTM)
+*
+* This program is free software: you can redistribute it and/or modify
+* it under the terms of the GNU General Public License as published by
+* the Free Software Foundation, either version 3 of the License, or
+* (at your option) any later version.
+*
+* This program is distributed in the hope that it will be useful,
+* but WITHOUT ANY WARRANTY; without even the implied warranty of
+* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+* GNU General Public License for more details.
+*/
+/**
+* @file MimoBalanceCard.tsx
+* @description Agent 用量页的小米 MiMo 余额卡片：账户可用状态、总可用余额与现金/赠金/授信明细。
+* @author 鸡哥
+*/
+import { MIMO_ERROR_KEYS, MIMO_UNKNOWN_ERROR_KEY } from "/components/states/expand/pages/AgentUsageTab/config/agentUsageConfig.ts";
+import { balanceCardState, formatBalanceAmount } from "/components/states/expand/pages/AgentUsageTab/utils/agentUsageUtils.ts";
+import { AgentIcon } from "/utils/SvgIcon/index.ts";
+var _jsxFileName = "D:/elsland/eIsland/src/renderer/components/states/expand/pages/AgentUsageTab/components/MimoBalanceCard.tsx";
+import __vite__cjsImport3_react_jsxDevRuntime from "/@fs/D:/elsland/eIsland/node_modules/.vite/deps/react_jsx-dev-runtime.js?v=c860625b";
+/**
+* 渲染 MiMo 余额卡片；未配置 Key 时提示前往 AI 配置填写。
+* @param props - 组件参数
+* @param props.balance - 余额快照
+* @param props.loading - 是否正在查询余额
+* @param props.failed - 是否查询失败
+* @param props.keyConfigured - 模型配置中是否存在 MiMo API Key
+* @param props.t - 翻译函数
+* @returns 余额卡片
+*/
+export function MimoBalanceCard({ balance, loading, failed, keyConfigured, t }) {
+	const state = balanceCardState(balance, loading, failed, keyConfigured);
+	const errorKey = balance?.code ? MIMO_ERROR_KEYS[balance.code] : undefined;
+	return /* @__PURE__ */ _jsxDEV("div", {
+		className: "au-card au-card--mimo",
+		children: [
+			/* @__PURE__ */ _jsxDEV("img", {
+				className: "au-card-icon",
+				src: AgentIcon.MIMO,
+				alt: "",
+				draggable: false
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 48,
+				columnNumber: 7
+			}, this),
+			/* @__PURE__ */ _jsxDEV("div", {
+				className: "au-card-head",
+				children: [
+					/* @__PURE__ */ _jsxDEV("span", {
+						className: "au-card-dot",
+						"aria-hidden": "true"
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 50,
+						columnNumber: 9
+					}, this),
+					/* @__PURE__ */ _jsxDEV("span", {
+						className: "au-card-name",
+						children: t("expanded.agentUsage.mimo.name", { defaultValue: "MiMo 余额" })
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 51,
+						columnNumber: 9
+					}, this),
+					state === "ready" && /* @__PURE__ */ _jsxDEV("span", {
+						className: `au-card-plan au-ds-state ${balance?.isAvailable ? "au-ds-state--ok" : "au-ds-state--bad"}`,
+						children: t(balance?.isAvailable ? "expanded.agentUsage.mimo.available" : "expanded.agentUsage.mimo.unavailable", { defaultValue: balance?.isAvailable ? "可用" : "不可用" })
+					}, void 0, false, {
+						fileName: _jsxFileName,
+						lineNumber: 53,
+						columnNumber: 11
+					}, this)
+				]
+			}, void 0, true, {
+				fileName: _jsxFileName,
+				lineNumber: 49,
+				columnNumber: 7
+			}, this),
+			state === "no-key" && /* @__PURE__ */ _jsxDEV("span", {
+				className: "au-card-hint",
+				children: t("expanded.agentUsage.mimo.noKey", { defaultValue: "在 AI 配置中保存 MiMo 模型配置后可查询余额" })
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 61,
+				columnNumber: 9
+			}, this),
+			state === "loading" && /* @__PURE__ */ _jsxDEV("span", {
+				className: "au-card-hint",
+				children: t("expanded.agentUsage.mimo.loading", { defaultValue: "正在查询余额..." })
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 66,
+				columnNumber: 9
+			}, this),
+			state === "error" && /* @__PURE__ */ _jsxDEV("span", {
+				className: "au-card-hint au-ds-error",
+				children: t(errorKey ?? MIMO_UNKNOWN_ERROR_KEY, { defaultValue: t("expanded.agentUsage.mimo.errors.unknown", { defaultValue: "余额查询失败" }) })
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 69,
+				columnNumber: 9
+			}, this),
+			state === "empty" && /* @__PURE__ */ _jsxDEV("span", {
+				className: "au-card-hint",
+				children: t("expanded.agentUsage.mimo.noData", { defaultValue: "暂无余额数据" })
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 74,
+				columnNumber: 9
+			}, this),
+			state === "ready" && /* @__PURE__ */ _jsxDEV("div", {
+				className: "au-ds-balances",
+				children: (balance?.balances ?? []).map((item) => /* @__PURE__ */ _jsxDEV("div", {
+					className: "au-ds-balance",
+					children: [
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "au-ds-total",
+							children: formatBalanceAmount(item.totalAvailable, item.currency)
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 80,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "au-ds-currency",
+							children: item.currency
+						}, void 0, false, {
+							fileName: _jsxFileName,
+							lineNumber: 81,
+							columnNumber: 15
+						}, this),
+						/* @__PURE__ */ _jsxDEV("span", {
+							className: "au-ds-detail",
+							children: [
+								t("expanded.agentUsage.mimo.cash", {
+									defaultValue: "现金 {{value}}",
+									value: item.cash
+								}),
+								" · ",
+								t("expanded.agentUsage.mimo.gift", {
+									defaultValue: "赠金 {{value}}",
+									value: item.gift
+								}),
+								" · ",
+								t("expanded.agentUsage.mimo.credit", {
+									defaultValue: "可用授信 {{value}}",
+									value: item.creditAvailable
+								}),
+								" · ",
+								t("expanded.agentUsage.mimo.frozen", {
+									defaultValue: "冻结 {{value}}",
+									value: item.frozen
+								})
+							]
+						}, void 0, true, {
+							fileName: _jsxFileName,
+							lineNumber: 82,
+							columnNumber: 15
+						}, this)
+					]
+				}, item.currency, true, {
+					fileName: _jsxFileName,
+					lineNumber: 79,
+					columnNumber: 13
+				}, this))
+			}, void 0, false, {
+				fileName: _jsxFileName,
+				lineNumber: 77,
+				columnNumber: 9
+			}, this)
+		]
+	}, void 0, true, {
+		fileName: _jsxFileName,
+		lineNumber: 47,
+		columnNumber: 5
+	}, this);
+}
+_c = MimoBalanceCard;
+var _c;
+$RefreshReg$(_c, "MimoBalanceCard");
+import * as RefreshRuntime from "/@react-refresh";
+const inWebWorker = typeof WorkerGlobalScope !== 'undefined' && self instanceof WorkerGlobalScope;
+import * as __vite_react_currentExports from "/components/states/expand/pages/AgentUsageTab/components/MimoBalanceCard.tsx";
+if (import.meta.hot && !inWebWorker) {
+  if (!window.$RefreshReg$) {
+    throw new Error(
+      "@vitejs/plugin-react can't detect preamble. Something is wrong."
+    );
+  }
+
+  const currentExports = __vite_react_currentExports;
+  queueMicrotask(() => {
+    RefreshRuntime.registerExportsForReactRefresh("D:/elsland/eIsland/src/renderer/components/states/expand/pages/AgentUsageTab/components/MimoBalanceCard.tsx", currentExports);
+    import.meta.hot.accept((nextExports) => {
+      if (!nextExports) return;
+      const invalidateMessage = RefreshRuntime.validateRefreshBoundaryAndEnqueueUpdate("D:/elsland/eIsland/src/renderer/components/states/expand/pages/AgentUsageTab/components/MimoBalanceCard.tsx", currentExports, nextExports);
+      if (invalidateMessage) import.meta.hot.invalidate(invalidateMessage);
+    });
+  });
+}
+function $RefreshReg$(type, id) { return RefreshRuntime.register(type, "D:/elsland/eIsland/src/renderer/components/states/expand/pages/AgentUsageTab/components/MimoBalanceCard.tsx" + ' ' + id); }
+function $RefreshSig$() { return RefreshRuntime.createSignatureFunctionForTransform(); }
+
+//# sourceMappingURL=data:application/json;base64,eyJtYXBwaW5ncyI6Ijs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7Ozs7O0FBMEJBLFNBQVMsaUJBQWlCLDhCQUE4QjtBQUN4RCxTQUFTLGtCQUFrQiwyQkFBMkI7QUFDdEQsU0FBUyxpQkFBaUI7Ozs7Ozs7Ozs7Ozs7QUFjMUIsT0FBTyxTQUFTLGdCQUFnQixFQUFFLFNBQVMsU0FBUyxRQUFRLGVBQWUsS0FBeUM7Q0FDbEgsTUFBTSxRQUFRLGlCQUFpQixTQUFTLFNBQVMsUUFBUSxhQUFhO0NBQ3RFLE1BQU0sV0FBVyxTQUFTLE9BQU8sZ0JBQWdCLFFBQVEsUUFBUTtDQUNqRSxPQUNFLHdCQUFDLE9BQUQ7RUFBSyxXQUFVO1lBQWY7R0FDRSx3QkFBQyxPQUFEO0lBQUssV0FBVTtJQUFlLEtBQUssVUFBVTtJQUFNLEtBQUk7SUFBRyxXQUFXO0dBQVE7Ozs7O0dBQzdFLHdCQUFDLE9BQUQ7SUFBSyxXQUFVO2NBQWY7S0FDRSx3QkFBQyxRQUFEO01BQU0sV0FBVTtNQUFjLGVBQVk7S0FBUTs7Ozs7S0FDbEQsd0JBQUMsUUFBRDtNQUFNLFdBQVU7Z0JBQWdCLEVBQUUsaUNBQWlDLEVBQUUsY0FBYyxVQUFVLENBQUM7S0FBUTs7Ozs7S0FDckcsVUFBVSxXQUNULHdCQUFDLFFBQUQ7TUFBTSxXQUFXLDRCQUE0QixTQUFTLGNBQWMsb0JBQW9CO2dCQUNyRixFQUFFLFNBQVMsY0FDUix1Q0FDQSx3Q0FBd0MsRUFBRSxjQUFjLFNBQVMsY0FBYyxPQUFPLE1BQU0sQ0FBQztLQUM3Rjs7Ozs7SUFFTDs7Ozs7O0dBQ0osVUFBVSxZQUNULHdCQUFDLFFBQUQ7SUFBTSxXQUFVO2NBQ2IsRUFBRSxrQ0FBa0MsRUFBRSxjQUFjLDZCQUE2QixDQUFDO0dBQy9FOzs7OztHQUVQLFVBQVUsYUFDVCx3QkFBQyxRQUFEO0lBQU0sV0FBVTtjQUFnQixFQUFFLG9DQUFvQyxFQUFFLGNBQWMsWUFBWSxDQUFDO0dBQVE7Ozs7O0dBRTVHLFVBQVUsV0FDVCx3QkFBQyxRQUFEO0lBQU0sV0FBVTtjQUNiLEVBQUUsWUFBWSx3QkFBd0IsRUFBRSxjQUFjLEVBQUUsMkNBQTJDLEVBQUUsY0FBYyxTQUFTLENBQUMsRUFBRSxDQUFDO0dBQzdIOzs7OztHQUVQLFVBQVUsV0FDVCx3QkFBQyxRQUFEO0lBQU0sV0FBVTtjQUFnQixFQUFFLG1DQUFtQyxFQUFFLGNBQWMsU0FBUyxDQUFDO0dBQVE7Ozs7O0dBRXhHLFVBQVUsV0FDVCx3QkFBQyxPQUFEO0lBQUssV0FBVTtlQUNYLFNBQVMsWUFBWSxDQUFDLEVBQUMsQ0FBRSxLQUFLLFNBQzlCLHdCQUFDLE9BQUQ7S0FBSyxXQUFVO2VBQWY7TUFDRSx3QkFBQyxRQUFEO09BQU0sV0FBVTtpQkFBZSxvQkFBb0IsS0FBSyxnQkFBZ0IsS0FBSyxRQUFRO01BQVE7Ozs7O01BQzdGLHdCQUFDLFFBQUQ7T0FBTSxXQUFVO2lCQUFrQixLQUFLO01BQWU7Ozs7O01BQ3RELHdCQUFDLFFBQUQ7T0FBTSxXQUFVO2lCQUFoQjtRQUNHLEVBQUUsaUNBQWlDO1NBQUUsY0FBYztTQUFnQixPQUFPLEtBQUs7UUFBSyxDQUFDO1FBQ3JGO1FBQ0EsRUFBRSxpQ0FBaUM7U0FBRSxjQUFjO1NBQWdCLE9BQU8sS0FBSztRQUFLLENBQUM7UUFDckY7UUFDQSxFQUFFLG1DQUFtQztTQUFFLGNBQWM7U0FBa0IsT0FBTyxLQUFLO1FBQWdCLENBQUM7UUFDcEc7UUFDQSxFQUFFLG1DQUFtQztTQUFFLGNBQWM7U0FBZ0IsT0FBTyxLQUFLO1FBQU8sQ0FBQztPQUN0Rjs7Ozs7O0tBQ0g7T0FaK0IsS0FBSzs7OztXQVlwQyxDQUNOO0dBQ0U7Ozs7O0VBRUo7Ozs7OztBQUVUIiwibmFtZXMiOltdLCJzb3VyY2VzIjpbIk1pbW9CYWxhbmNlQ2FyZC50c3giXSwidmVyc2lvbiI6Mywic291cmNlc0NvbnRlbnQiOlsiLypcbiAqIGVJc2xhbmQgLSBBIHNsZWVrLCBBcHBsZSBEeW5hbWljIElzbGFuZCBpbnNwaXJlZCBmbG9hdGluZyB3aWRnZXQgZm9yIFdpbmRvd3MsIGJ1aWx0IHdpdGggRWxlY3Ryb24uXG4gKiBodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0vZUlzbGFuZFxuICpcbiAqIENvcHlyaWdodCAoQykgMjAyNiBKTlRNVE1UTVxuICogQ29weXJpZ2h0IChDKSAyMDI2IHB5aXNsYW5kLmNvbVxuICpcbiAqIE9yaWdpbmFsIGF1dGhvcjogSk5UTVRNVE1bXShodHRwczovL2dpdGh1Yi5jb20vSk5UTVRNVE0pXG4gKlxuICogVGhpcyBwcm9ncmFtIGlzIGZyZWUgc29mdHdhcmU6IHlvdSBjYW4gcmVkaXN0cmlidXRlIGl0IGFuZC9vciBtb2RpZnlcbiAqIGl0IHVuZGVyIHRoZSB0ZXJtcyBvZiB0aGUgR05VIEdlbmVyYWwgUHVibGljIExpY2Vuc2UgYXMgcHVibGlzaGVkIGJ5XG4gKiB0aGUgRnJlZSBTb2Z0d2FyZSBGb3VuZGF0aW9uLCBlaXRoZXIgdmVyc2lvbiAzIG9mIHRoZSBMaWNlbnNlLCBvclxuICogKGF0IHlvdXIgb3B0aW9uKSBhbnkgbGF0ZXIgdmVyc2lvbi5cbiAqXG4gKiBUaGlzIHByb2dyYW0gaXMgZGlzdHJpYnV0ZWQgaW4gdGhlIGhvcGUgdGhhdCBpdCB3aWxsIGJlIHVzZWZ1bCxcbiAqIGJ1dCBXSVRIT1VUIEFOWSBXQVJSQU5UWTsgd2l0aG91dCBldmVuIHRoZSBpbXBsaWVkIHdhcnJhbnR5IG9mXG4gKiBNRVJDSEFOVEFCSUxJVFkgb3IgRklUTkVTUyBGT1IgQSBQQVJUSUNVTEFSIFBVUlBPU0UuICBTZWUgdGhlXG4gKiBHTlUgR2VuZXJhbCBQdWJsaWMgTGljZW5zZSBmb3IgbW9yZSBkZXRhaWxzLlxuICovXG5cbi8qKlxuICogQGZpbGUgTWltb0JhbGFuY2VDYXJkLnRzeFxuICogQGRlc2NyaXB0aW9uIEFnZW50IOeUqOmHj+mhteeahOWwj+exsyBNaU1vIOS9memineWNoeeJh++8mui0puaIt+WPr+eUqOeKtuaAgeOAgeaAu+WPr+eUqOS9memineS4jueOsOmHkS/otaDph5Ev5o6I5L+h5piO57uG44CCXG4gKiBAYXV0aG9yIOm4oeWTpVxuICovXG5cbmltcG9ydCB7IE1JTU9fRVJST1JfS0VZUywgTUlNT19VTktOT1dOX0VSUk9SX0tFWSB9IGZyb20gJy4uL2NvbmZpZy9hZ2VudFVzYWdlQ29uZmlnJztcbmltcG9ydCB7IGJhbGFuY2VDYXJkU3RhdGUsIGZvcm1hdEJhbGFuY2VBbW91bnQgfSBmcm9tICcuLi91dGlscy9hZ2VudFVzYWdlVXRpbHMnO1xuaW1wb3J0IHsgQWdlbnRJY29uIH0gZnJvbSAnLi4vLi4vLi4vLi4vLi4vLi4vdXRpbHMvU3ZnSWNvbic7XG5pbXBvcnQgdHlwZSB7IFJlYWN0RWxlbWVudCB9IGZyb20gJ3JlYWN0JztcbmltcG9ydCB0eXBlIHsgTWltb0JhbGFuY2VDYXJkUHJvcHMgfSBmcm9tICcuLi90eXBlcy9hZ2VudFVzYWdlVHlwZXMnO1xuXG4vKipcbiAqIOa4suafkyBNaU1vIOS9memineWNoeeJh++8m+acqumFjee9riBLZXkg5pe25o+Q56S65YmN5b6AIEFJIOmFjee9ruWhq+WGmeOAglxuICogQHBhcmFtIHByb3BzIC0g57uE5Lu25Y+C5pWwXG4gKiBAcGFyYW0gcHJvcHMuYmFsYW5jZSAtIOS9memineW/q+eFp1xuICogQHBhcmFtIHByb3BzLmxvYWRpbmcgLSDmmK/lkKbmraPlnKjmn6Xor6LkvZnpop1cbiAqIEBwYXJhbSBwcm9wcy5mYWlsZWQgLSDmmK/lkKbmn6Xor6LlpLHotKVcbiAqIEBwYXJhbSBwcm9wcy5rZXlDb25maWd1cmVkIC0g5qih5Z6L6YWN572u5Lit5piv5ZCm5a2Y5ZyoIE1pTW8gQVBJIEtleVxuICogQHBhcmFtIHByb3BzLnQgLSDnv7vor5Hlh73mlbBcbiAqIEByZXR1cm5zIOS9memineWNoeeJh1xuICovXG5leHBvcnQgZnVuY3Rpb24gTWltb0JhbGFuY2VDYXJkKHsgYmFsYW5jZSwgbG9hZGluZywgZmFpbGVkLCBrZXlDb25maWd1cmVkLCB0IH06IE1pbW9CYWxhbmNlQ2FyZFByb3BzKTogUmVhY3RFbGVtZW50IHtcbiAgY29uc3Qgc3RhdGUgPSBiYWxhbmNlQ2FyZFN0YXRlKGJhbGFuY2UsIGxvYWRpbmcsIGZhaWxlZCwga2V5Q29uZmlndXJlZCk7XG4gIGNvbnN0IGVycm9yS2V5ID0gYmFsYW5jZT8uY29kZSA/IE1JTU9fRVJST1JfS0VZU1tiYWxhbmNlLmNvZGVdIDogdW5kZWZpbmVkO1xuICByZXR1cm4gKFxuICAgIDxkaXYgY2xhc3NOYW1lPVwiYXUtY2FyZCBhdS1jYXJkLS1taW1vXCI+XG4gICAgICA8aW1nIGNsYXNzTmFtZT1cImF1LWNhcmQtaWNvblwiIHNyYz17QWdlbnRJY29uLk1JTU99IGFsdD1cIlwiIGRyYWdnYWJsZT17ZmFsc2V9IC8+XG4gICAgICA8ZGl2IGNsYXNzTmFtZT1cImF1LWNhcmQtaGVhZFwiPlxuICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJhdS1jYXJkLWRvdFwiIGFyaWEtaGlkZGVuPVwidHJ1ZVwiIC8+XG4gICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImF1LWNhcmQtbmFtZVwiPnt0KCdleHBhbmRlZC5hZ2VudFVzYWdlLm1pbW8ubmFtZScsIHsgZGVmYXVsdFZhbHVlOiAnTWlNbyDkvZnpop0nIH0pfTwvc3Bhbj5cbiAgICAgICAge3N0YXRlID09PSAncmVhZHknICYmIChcbiAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9e2BhdS1jYXJkLXBsYW4gYXUtZHMtc3RhdGUgJHtiYWxhbmNlPy5pc0F2YWlsYWJsZSA/ICdhdS1kcy1zdGF0ZS0tb2snIDogJ2F1LWRzLXN0YXRlLS1iYWQnfWB9PlxuICAgICAgICAgICAge3QoYmFsYW5jZT8uaXNBdmFpbGFibGVcbiAgICAgICAgICAgICAgPyAnZXhwYW5kZWQuYWdlbnRVc2FnZS5taW1vLmF2YWlsYWJsZSdcbiAgICAgICAgICAgICAgOiAnZXhwYW5kZWQuYWdlbnRVc2FnZS5taW1vLnVuYXZhaWxhYmxlJywgeyBkZWZhdWx0VmFsdWU6IGJhbGFuY2U/LmlzQXZhaWxhYmxlID8gJ+WPr+eUqCcgOiAn5LiN5Y+v55SoJyB9KX1cbiAgICAgICAgICA8L3NwYW4+XG4gICAgICAgICl9XG4gICAgICA8L2Rpdj5cbiAgICAgIHtzdGF0ZSA9PT0gJ25vLWtleScgJiYgKFxuICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJhdS1jYXJkLWhpbnRcIj5cbiAgICAgICAgICB7dCgnZXhwYW5kZWQuYWdlbnRVc2FnZS5taW1vLm5vS2V5JywgeyBkZWZhdWx0VmFsdWU6ICflnKggQUkg6YWN572u5Lit5L+d5a2YIE1pTW8g5qih5Z6L6YWN572u5ZCO5Y+v5p+l6K+i5L2Z6aKdJyB9KX1cbiAgICAgICAgPC9zcGFuPlxuICAgICAgKX1cbiAgICAgIHtzdGF0ZSA9PT0gJ2xvYWRpbmcnICYmIChcbiAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiYXUtY2FyZC1oaW50XCI+e3QoJ2V4cGFuZGVkLmFnZW50VXNhZ2UubWltby5sb2FkaW5nJywgeyBkZWZhdWx0VmFsdWU6ICfmraPlnKjmn6Xor6LkvZnpop0uLi4nIH0pfTwvc3Bhbj5cbiAgICAgICl9XG4gICAgICB7c3RhdGUgPT09ICdlcnJvcicgJiYgKFxuICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJhdS1jYXJkLWhpbnQgYXUtZHMtZXJyb3JcIj5cbiAgICAgICAgICB7dChlcnJvcktleSA/PyBNSU1PX1VOS05PV05fRVJST1JfS0VZLCB7IGRlZmF1bHRWYWx1ZTogdCgnZXhwYW5kZWQuYWdlbnRVc2FnZS5taW1vLmVycm9ycy51bmtub3duJywgeyBkZWZhdWx0VmFsdWU6ICfkvZnpop3mn6Xor6LlpLHotKUnIH0pIH0pfVxuICAgICAgICA8L3NwYW4+XG4gICAgICApfVxuICAgICAge3N0YXRlID09PSAnZW1wdHknICYmIChcbiAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiYXUtY2FyZC1oaW50XCI+e3QoJ2V4cGFuZGVkLmFnZW50VXNhZ2UubWltby5ub0RhdGEnLCB7IGRlZmF1bHRWYWx1ZTogJ+aaguaXoOS9memineaVsOaNricgfSl9PC9zcGFuPlxuICAgICAgKX1cbiAgICAgIHtzdGF0ZSA9PT0gJ3JlYWR5JyAmJiAoXG4gICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXUtZHMtYmFsYW5jZXNcIj5cbiAgICAgICAgICB7KGJhbGFuY2U/LmJhbGFuY2VzID8/IFtdKS5tYXAoKGl0ZW0pID0+IChcbiAgICAgICAgICAgIDxkaXYgY2xhc3NOYW1lPVwiYXUtZHMtYmFsYW5jZVwiIGtleT17aXRlbS5jdXJyZW5jeX0+XG4gICAgICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT1cImF1LWRzLXRvdGFsXCI+e2Zvcm1hdEJhbGFuY2VBbW91bnQoaXRlbS50b3RhbEF2YWlsYWJsZSwgaXRlbS5jdXJyZW5jeSl9PC9zcGFuPlxuICAgICAgICAgICAgICA8c3BhbiBjbGFzc05hbWU9XCJhdS1kcy1jdXJyZW5jeVwiPntpdGVtLmN1cnJlbmN5fTwvc3Bhbj5cbiAgICAgICAgICAgICAgPHNwYW4gY2xhc3NOYW1lPVwiYXUtZHMtZGV0YWlsXCI+XG4gICAgICAgICAgICAgICAge3QoJ2V4cGFuZGVkLmFnZW50VXNhZ2UubWltby5jYXNoJywgeyBkZWZhdWx0VmFsdWU6ICfnjrDph5Ege3t2YWx1ZX19JywgdmFsdWU6IGl0ZW0uY2FzaCB9KX1cbiAgICAgICAgICAgICAgICB7JyDCtyAnfVxuICAgICAgICAgICAgICAgIHt0KCdleHBhbmRlZC5hZ2VudFVzYWdlLm1pbW8uZ2lmdCcsIHsgZGVmYXVsdFZhbHVlOiAn6LWg6YeRIHt7dmFsdWV9fScsIHZhbHVlOiBpdGVtLmdpZnQgfSl9XG4gICAgICAgICAgICAgICAgeycgwrcgJ31cbiAgICAgICAgICAgICAgICB7dCgnZXhwYW5kZWQuYWdlbnRVc2FnZS5taW1vLmNyZWRpdCcsIHsgZGVmYXVsdFZhbHVlOiAn5Y+v55So5o6I5L+hIHt7dmFsdWV9fScsIHZhbHVlOiBpdGVtLmNyZWRpdEF2YWlsYWJsZSB9KX1cbiAgICAgICAgICAgICAgICB7JyDCtyAnfVxuICAgICAgICAgICAgICAgIHt0KCdleHBhbmRlZC5hZ2VudFVzYWdlLm1pbW8uZnJvemVuJywgeyBkZWZhdWx0VmFsdWU6ICflhrvnu5Mge3t2YWx1ZX19JywgdmFsdWU6IGl0ZW0uZnJvemVuIH0pfVxuICAgICAgICAgICAgICA8L3NwYW4+XG4gICAgICAgICAgICA8L2Rpdj5cbiAgICAgICAgICApKX1cbiAgICAgICAgPC9kaXY+XG4gICAgICApfVxuICAgIDwvZGl2PlxuICApO1xufVxuIl19

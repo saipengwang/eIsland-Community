@@ -1,0 +1,27 @@
+[
+  {
+    "label": "上海",
+    "order": 0,
+    "timezone": "Asia/Shanghai"
+  },
+  {
+    "label": "纽约",
+    "order": 1,
+    "timezone": "America/New_York"
+  },
+  {
+    "label": "伦敦",
+    "order": 2,
+    "timezone": "Europe/London"
+  },
+  {
+    "label": "东京",
+    "order": 3,
+    "timezone": "Asia/Tokyo"
+  },
+  {
+    "label": "悉尼",
+    "order": 4,
+    "timezone": "Australia/Sydney"
+  }
+]
