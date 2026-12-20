@@ -103,7 +103,7 @@
     "react-markdown": "^10.1.0",
     "remark-gfm": "^4.0.1",
     "stock-api": "^2.7.5",
-    "systeminformation": "^5.33.22",
+    "systeminformation": "^6.0.2",
     "tesseract.js": "^7.0.0",
     "uapi-sdk-typescript": "^0.1.18",
     "vosk-browser": "^0.0.8",
