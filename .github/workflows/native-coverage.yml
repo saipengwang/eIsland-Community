@@ -19,7 +19,7 @@ jobs:
       - run: npm ci
       - name: Frontend coverage
         run: node scripts/native/toolbox-coverage.mjs --scope refactor
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: frontend-coverage-report
@@ -72,7 +72,7 @@ jobs:
       - name: Cleanup temporary signing identity
         if: always()
         run: node scripts/test-signing.mjs cleanup
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: native-coverage-report
